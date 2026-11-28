@@ -15,6 +15,7 @@ export function createAssembly(registry) {
   let variant = null;
   let ghost = new Set();
   let tint = new Map();
+  let hidden = new Set();
   const target = new Vector3();
 
   function active(p) {
@@ -58,14 +59,23 @@ export function createAssembly(registry) {
     return anyAttached;
   }
 
+  function refreshVisibility() {
+    for (const p of registry.all()) {
+      const on = active(p);
+      p.object.visible = on && !hidden.has(p.system);
+      if (!on) detached.delete(p.id);
+    }
+  }
+
   return {
     setVariant(v) {
       variant = v;
-      for (const p of registry.all()) {
-        const on = active(p);
-        p.object.visible = on;
-        if (!on) detached.delete(p.id);
-      }
+      refreshVisibility();
+    },
+    /** Katman (sistem) gizleme. */
+    setHiddenSystems(set) {
+      hidden = new Set(set);
+      refreshVisibility();
     },
     getVariant: () => variant,
     setExplode(t) {

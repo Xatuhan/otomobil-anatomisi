@@ -177,8 +177,14 @@ export function createViewer(canvas, { onContextLost } = {}) {
   const box = new Box3();
   const size = new Vector3();
   const center = new Vector3();
-  function frameObject(obj, { keepDirection = true } = {}) {
-    box.setFromObject(obj);
+  const tmpBox = new Box3();
+  function frameObject(objs, { keepDirection = true } = {}) {
+    box.makeEmpty();
+    for (const o of [objs].flat()) {
+      if (!o.visible) continue;
+      tmpBox.setFromObject(o);
+      box.union(tmpBox);
+    }
     if (box.isEmpty()) return;
     box.getSize(size);
     box.getCenter(center);

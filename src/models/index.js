@@ -23,6 +23,23 @@ export const MODULES = {
 };
 
 /**
+ * Aracı modül modül kurar ve her modülden sonra ana iş parçacığını bırakır,
+ * böylece yükleme sırasında sayfa donmaz ve ilerleme gösterilebilir.
+ */
+export async function buildVehicleAsync(registry, onProgress = () => {}) {
+  const root = new Group();
+  root.name = 'arac';
+  const ctx = createContext(registry, root);
+  const entries = Object.entries(MODULES);
+  for (let i = 0; i < entries.length; i++) {
+    entries[i][1].build(ctx);
+    onProgress((i + 1) / entries.length);
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  return root;
+}
+
+/**
  * Tüm aracı kurar ve kayıt defterine ekler. `only` verilirse yalnızca o modüller kurulur
  * (geliştirmede tek sistem incelemek için).
  */
