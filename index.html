@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Otomobil Anatomisi — Etkileşimli Servis El Kitabı</title>
+    <meta name="description" content="Bir otomobilin kaportasını, iskeletini, motorunu ve tüm aksamını 3D olarak inceleyin. Parçaları söküp takın, motorun çalışmasını izleyin, arızaların araca etkisini görün. Benzinli, dizel, LPG ve elektrikli." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Otomobil Anatomisi" />
+    <meta property="og:description" content="Otomobilin tüm parçalarını 3D olarak söküp takarak öğrenin." />
+    <meta property="og:type" content="website" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#katalog">Parça listesine geç</a>
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Otomobil Anatomisi</h1>
+          <p>Etkileşimli servis el kitabı</p>
+        </div>
+      </div>
+      <nav class="modes" aria-label="Bölümler" id="modes"></nav>
+      <div class="variants" role="radiogroup" aria-label="Güç aktarma türü" id="variants"></div>
+    </header>
+
+    <main class="stage" id="stage">
+      <aside class="catalog" id="katalog" aria-label="Parça kataloğu"></aside>
+      <section class="viewport" id="viewport" aria-label="3D görünüm">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="viewport-notice" id="notice" hidden></div>
+        <div class="toolbar" id="toolbar"></div>
+        <div class="loader" id="loader">Model hazırlanıyor…</div>
+      </section>
+      <aside class="sheet" id="sheet" aria-live="polite" aria-label="Parça bilgisi"></aside>
+    </main>
+
+    <noscript>
+      <p class="noscript">Bu site etkileşimli 3D görünüm için JavaScript gerektirir.</p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
