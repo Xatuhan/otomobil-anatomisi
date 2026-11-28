@@ -1,0 +1,277 @@
+/**
+ * 3D görüntüleyici. Sahne yalnızca bir şey değiştiğinde çizilir (isteğe bağlı çizim):
+ * kamera hareketi, animasyon ya da requestRender çağrısı olmadıkça rAF döngüsü durur.
+ */
+import {
+  WebGLRenderer,
+  Scene,
+  PerspectiveCamera,
+  HemisphereLight,
+  DirectionalLight,
+  PMREMGenerator,
+  Box3,
+  Vector3,
+  EdgesGeometry,
+  LineSegments,
+  GridHelper,
+  Mesh,
+  PlaneGeometry,
+  MeshBasicMaterial,
+  CanvasTexture,
+  SRGBColorSpace,
+  NeutralToneMapping,
+  Color,
+} from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { EDGE, EDGE_GHOST } from './materials.js';
+
+const VIEWS = {
+  izometrik: { dir: [1, 0.55, 1.05], target: [0, 0.55, 0] },
+  on: { dir: [1, 0.12, 0], target: [0, 0.6, 0] },
+  yan: { dir: [0, 0.08, 1], target: [0, 0.6, 0] },
+  ust: { dir: [0.0001, 1, 0], target: [0, 0.5, 0] },
+  arka: { dir: [-1, 0.3, 0.55], target: [0, 0.55, 0] },
+};
+
+function contactShadowTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(0,0,0,0.42)');
+  grd.addColorStop(0.55, 'rgba(0,0,0,0.16)');
+  grd.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 128, 128);
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
+  return t;
+}
+
+export function createViewer(canvas, { onContextLost } = {}) {
+  let renderer;
+  try {
+    renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch {
+    throw new Error('webgl');
+  }
+  if (!renderer.getContext()) throw new Error('webgl');
+
+  let maxDpr = 2;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = NeutralToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new Scene();
+  const pmrem = new PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = envTex;
+  scene.environmentIntensity = 0.55;
+  pmrem.dispose();
+
+  scene.add(new HemisphereLight(0xffffff, 0x8a8478, 0.9));
+  const key = new DirectionalLight(0xffffff, 1.6);
+  key.position.set(4, 7, 5);
+  scene.add(key);
+  const rim = new DirectionalLight(0xdfe8ff, 0.6);
+  rim.position.set(-5, 3, -4);
+  scene.add(rim);
+
+  // Zemin: ince ızgara + yumuşak temas gölgesi (gerçek gölge hesabı yok → ucuz)
+  const grid = new GridHelper(14, 56, 0x8c877c, 0xc9c5ba);
+  grid.material.transparent = true;
+  grid.material.opacity = 0.45;
+  grid.material.depthWrite = false;
+  scene.add(grid);
+  const shadow = new Mesh(
+    new PlaneGeometry(5.4, 2.6),
+    new MeshBasicMaterial({ map: contactShadowTexture(), transparent: true, depthWrite: false }),
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.002;
+  scene.add(shadow);
+
+  const camera = new PerspectiveCamera(30, 1, 0.05, 60);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.12;
+  controls.minDistance = 0.6;
+  controls.maxDistance = 16;
+  controls.maxPolarAngle = Math.PI * 0.495;
+  controls.screenSpacePanning = true;
+
+  const animators = new Set();
+  let raf = 0;
+  let last = 0;
+  let frames = 0;
+  let camTween = null;
+
+  function resize() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
+      renderer.setSize(w, h, false);
+    }
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  function frame(now) {
+    raf = 0;
+    const dt = last ? Math.min((now - last) / 1000, 0.1) : 1 / 60;
+    last = now;
+    let keep = false;
+    if (camTween) keep = stepCamera(dt) || keep;
+    if (controls.update(dt)) keep = true;
+    for (const fn of animators) if (fn(dt)) keep = true;
+    renderer.render(scene, camera);
+    frames++;
+    if (keep) raf = requestAnimationFrame(frame);
+    else last = 0;
+  }
+
+  function requestRender() {
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+
+  function stepCamera(dt) {
+    const t = camTween;
+    t.k = Math.min(1, t.k + dt / t.dur);
+    const e = 1 - Math.pow(1 - t.k, 3);
+    controls.target.lerpVectors(t.fromT, t.toT, e);
+    camera.position.lerpVectors(t.fromP, t.toP, e);
+    if (t.k >= 1) camTween = null;
+    return true;
+  }
+
+  function flyTo(position, target, dur = 0.7) {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      camera.position.copy(position);
+      controls.target.copy(target);
+      requestRender();
+      return;
+    }
+    camTween = {
+      fromP: camera.position.clone(),
+      toP: position.clone(),
+      fromT: controls.target.clone(),
+      toT: target.clone(),
+      k: 0,
+      dur,
+    };
+    requestRender();
+  }
+
+  function setView(name, distance = 9.2) {
+    const v = VIEWS[name] ?? VIEWS.izometrik;
+    const dir = new Vector3(...v.dir).normalize();
+    const target = new Vector3(...v.target);
+    flyTo(target.clone().addScaledVector(dir, distance), target);
+  }
+
+  const box = new Box3();
+  const size = new Vector3();
+  const center = new Vector3();
+  function frameObject(obj, { keepDirection = true } = {}) {
+    box.setFromObject(obj);
+    if (box.isEmpty()) return;
+    box.getSize(size);
+    box.getCenter(center);
+    const radius = Math.max(size.length() / 2, 0.15);
+    const dist = Math.min(Math.max(radius / Math.sin((camera.fov * Math.PI) / 360) * 1.15, 0.9), 12);
+    const dir = keepDirection
+      ? camera.position.clone().sub(controls.target).normalize()
+      : new Vector3(1, 0.6, 1).normalize();
+    flyTo(center.clone().addScaledVector(dir, dist), center.clone());
+  }
+
+  /** Bir kökün altındaki her mesh'e teknik resim kenar çizgisi ekler. */
+  function addEdges(root, thresholdDeg = 32) {
+    root.traverse((o) => {
+      if (!o.isMesh || o.userData.noEdges || o.children.some((c) => c.userData.edge)) return;
+      const l = new LineSegments(new EdgesGeometry(o.geometry, thresholdDeg), EDGE);
+      l.userData.edge = true;
+      l.raycast = () => {};
+      o.add(l);
+    });
+  }
+
+  function setEdgesVisible(on) {
+    scene.traverse((o) => {
+      if (o.userData.edge) o.visible = on;
+    });
+    requestRender();
+  }
+
+  function setTheme(dark) {
+    const ink = new Color(dark ? 0xe7e4dc : 0x1d1f22);
+    EDGE.color.copy(ink);
+    EDGE_GHOST.color.copy(ink);
+    EDGE.opacity = dark ? 0.35 : 0.55;
+    grid.material.color = new Color(dark ? 0x3a3d42 : 0xc9c5ba);
+    requestRender();
+  }
+
+  /** Düşük güçlü cihazda piksel oranını düşürür. */
+  function lowerQuality() {
+    if (maxDpr <= 1.25) return;
+    maxDpr = 1.25;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+    resize();
+    requestRender();
+  }
+
+  const ro = new ResizeObserver(() => {
+    resize();
+    requestRender();
+  });
+  ro.observe(canvas);
+  controls.addEventListener('change', requestRender);
+
+  const lost = (e) => {
+    e.preventDefault();
+    cancelAnimationFrame(raf);
+    raf = 0;
+    onContextLost?.();
+  };
+  canvas.addEventListener('webglcontextlost', lost);
+
+  resize();
+  setView('izometrik');
+  camera.position.copy(camTween.toP);
+  controls.target.copy(camTween.toT);
+  camTween = null;
+
+  return {
+    scene,
+    camera,
+    controls,
+    renderer,
+    requestRender,
+    addAnimator(fn) {
+      animators.add(fn);
+      requestRender();
+      return () => animators.delete(fn);
+    },
+    frameObject,
+    setView,
+    addEdges,
+    setEdgesVisible,
+    setTheme,
+    lowerQuality,
+    info: () => ({ frames, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+    dispose() {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      canvas.removeEventListener('webglcontextlost', lost);
+      controls.dispose();
+      envTex.dispose();
+      renderer.dispose();
+    },
+  };
+}

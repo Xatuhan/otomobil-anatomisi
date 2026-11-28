@@ -1,0 +1,58 @@
+{
+  "system": "tekerlek",
+  "parts": {
+    "lastik": {
+      "ad": "Lastik",
+      "kisa": "Aracın yola değen tek parçası. Hızlanma, frenleme ve dönüşte bütün kuvvetler avuç içi büyüklüğündeki temas yüzeyinden geçer.",
+      "gorev": "Aracın ağırlığını taşır, yoldaki küçük darbeleri sönümler ve motorun, frenin ve direksiyonun kuvvetini yola aktarır. Diş kanalları ıslak zeminde suyu temas yüzeyinin dışına atar.",
+      "nasil": "Lastik, içindeki basınçlı havayla şeklini korur; yükü aslında hava taşır. Kauçuk sırt yolla sürtünme kurar, altındaki çelik kuşaklar sırtı düz tutar, yanaklardaki kord katları ise esneyerek konfor sağlar. 205/55 R16 ifadesi şunu anlatır: 205 mm kesit genişliği, yanak yüksekliği genişliğin yüzde 55'i, R radyal yapı, 16 inç jant çapı.",
+      "belirtiler": [
+        "Sırtın ortası ya da kenarları tek taraflı aşınıyor (yanlış hava basıncı ya da rot ayarı bozukluğu)",
+        "Belli bir hızda direksiyonda titreme (balans bozukluğu)",
+        "Araç bir tarafa çekiyor (basınç farkı ya da rot ayarı)",
+        "Yanakta kabarcık ya da çatlak: lastik içten hasar görmüş, değiştirilmeli"
+      ],
+      "bakim": "Hava basıncı ayda bir ve uzun yoldan önce, lastikler soğukken ölçülmeli; doğru değer sürücü kapısı direğindeki etikettedir. Diş derinliği yasal sınır olan 1,6 mm'ye inmeden, tercihen 3 mm'de değiştirilmesi önerilir. Yaşlanma nedeniyle tipik olarak 6–10 yılda bir yenilenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Radyal lastikte gövde kordları teker merkezinden dışa doğru (90°) uzanır, sırtın altında açılı çelik kuşaklar bulunur. Temas yüzeyi binek araçta tipik olarak 150–200 cm² civarındadır. Lastiğin üretim tarihi yanaktaki DOT kodunun son dört hanesinde (hafta ve yıl) yazar. Yük indeksi ve hız sembolü (ör. 91V) taşıyabileceği yükü ve en yüksek hızı gösterir."
+    },
+    "jant": {
+      "ad": "Jant",
+      "kisa": "Lastiğin oturduğu metal tekerlek gövdesi. Lastiği göbeğe bağlar ve havayı içeride tutan yüzeylerden biridir.",
+      "gorev": "Lastiği taşır ve teker göbeğine bijonlarla bağlanır. Lastik topuğunun oturduğu flanşlar havanın kaçmasını önler. Kollar arasındaki açıklıklar fren diskinin soğumasına yardım eder.",
+      "nasil": "Jant iki bölümden oluşur: lastiğin oturduğu namlu (çember) ve göbeğe bağlanan yüz. Namludaki çukur bölge, lastik takılırken topuğun içeri girebilmesi için vardır. Alaşım jantlar alüminyumdan dökülür; çelik jantlara göre hafiftir, bu da süspansiyonun yükünü ve yakıt tüketimini azaltır.",
+      "belirtiler": [
+        "Lastik sebepsiz yere yavaşça hava kaybediyor (flanşta çizik ya da korozyon)",
+        "Belli hızlarda titreme (darbe sonrası eğilmiş jant)",
+        "Kaldırıma çarpma sonrası flanşta ezik ya da çatlak"
+      ],
+      "bakim": "Düzenli bakım gerektirmez. Lastik değişiminde flanş ve göbek oturma yüzeyi temizlenmeli, darbe sonrası salgı (yalpa) kontrol ettirilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Ölçü örneği 6.5J x 16 ET45: 6,5 inç namlu genişliği, J flanş tipi, 16 inç çap, 45 mm ofset (jant orta düzlemi ile göbek oturma yüzeyi arasındaki mesafe). Bijon çemberi (PCD) bu araçta 5 delikli, yaklaşık 108 mm çaplıdır. Ofset değişirse tekerleğin dışarı ya da içeri taşması direksiyon geometrisini etkiler."
+    },
+    "bijon-somunlari": {
+      "ad": "Bijon somunları",
+      "kisa": "Jantı teker göbeğine bağlayan konik oturmalı somunlar. Her tekerlekte beş adet bulunur.",
+      "gorev": "Tekerleği göbeğe sabitler. Asıl görevleri tekerleği sıkıca göbeğe bastırmaktır; tekerlek, cıvatalara asılmaz, sürtünmeyle taşınır.",
+      "nasil": "Somunun konik ucu jant deliğindeki konik yuvaya oturur ve tekerleği göbeğin merkezine hizalar. Doğru torkla sıkılan saplamalar bir yay gibi gerilir; bu gerilme tekerleği göbeğe bastırır ve gevşemeyi önler.",
+      "belirtiler": [
+        "Tekerlekten tık tık sesi (gevşek somun)",
+        "Jant deliklerinde ovalleşme ya da parlak sürtünme izleri",
+        "Saplamada dişlerin bozulması (aşırı sıkma)"
+      ],
+      "bakim": "Lastik değişiminden sonra çapraz sırayla, belirtilen torkla sıkılmalı ve ilk 50–100 km sonunda tekrar kontrol edilmelidir. Binek araçlarda tork tipik olarak 100–120 Nm aralığındadır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çapraz (yıldız) sırayla sıkmak jantın göbeğe eşit basmasını sağlar; tek taraftan sıkmak disk yüzeyini eğebilir. Bazı araçlarda somun yerine bijon cıvatası kullanılır; çalışma prensibi aynıdır. Konik (60°), küresel ve düz oturmalı tipler birbirinin yerine kullanılmamalıdır."
+    },
+    "teker-gobegi": {
+      "ad": "Teker göbeği ve rulmanı",
+      "kisa": "Tekerleğin bağlandığı, rulman sayesinde az sürtünmeyle dönen flanş.",
+      "gorev": "Tekerleği ve fren diskini taşır, aracın ağırlığını aksa aktarır ve tekerleğin serbestçe dönmesini sağlar. Önden çekişli araçta ön göbekler aks milinden gelen dönme kuvvetini tekerleğe iletir.",
+      "nasil": "Göbek, içindeki çift sıralı rulmanla aks taşıyıcısına bağlanır. Rulmanın bilyeleri iç ve dış bilezik arasında yuvarlanarak sürtünmeyi en aza indirir. Modern göbeklerde ABS sensörünün okuduğu manyetik halka da rulmanın içindedir.",
+      "belirtiler": [
+        "Hızla artan uğultu, virajda bir yöne dönünce artıp diğerinde azalması",
+        "Tekerlekte boşluk (kaldırılmış araçta tekerlek 12 ve 6 yönünden sallanınca)",
+        "ABS uyarı lambasının yanması (rulmandaki sensör halkası hasarlı)"
+      ],
+      "bakim": "Modern göbek rulmanları kapalı ve yağlıdır; bakım gerektirmez, arızalandığında komple değiştirilir. Tipik ömür 150.000 km'nin üzerindedir, çukur ve kaldırım darbeleri bu süreyi kısaltır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bu nesil göbek ünitelerinde rulman, flanş ve sensör halkası tek parçadır (3. nesil). Ön göbekte aks milinin dişli (yivli) ucu göbeğe geçer ve göbek somunuyla yüksek torkta sıkılır. Rulman açısal temaslıdır; hem düşey yükü hem virajdaki yanal yükü taşır."
+    }
+  }
+}

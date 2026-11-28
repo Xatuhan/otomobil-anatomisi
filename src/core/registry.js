@@ -6,13 +6,17 @@ const isVec3 = (v) => Array.isArray(v) && v.length === 3 && v.every(Number.isFin
 
 /**
  * Parça kayıt defteri. Her parça bir Three.js nesnesi ve meta veriden oluşur.
- * PartDef = { id, system, variants, object, detach:[x,y,z], explode:[x,y,z], group? }
+ * PartDef = { id, system, variants, object, detach:[x,y,z], explode:[x,y,z], group?, info? }
+ * info: metin kaydının kimliği; verilmezse id. Dört lastik gibi tekrar eden parçalar
+ * ayrı kimlikle (lastik-on-sol …) ama tek bilgi kaydıyla (lastik) eklenir.
  */
 export function createRegistry() {
   const parts = new Map();
 
   function add(def) {
     const { id, system, variants, object, detach, explode, group } = def;
+    const info = def.info ?? id;
+    if (!ID_RE.test(info)) throw new Error(`Geçersiz bilgi kimliği (${id})`);
     if (typeof id !== 'string' || !ID_RE.test(id)) throw new Error(`Geçersiz parça kimliği: ${id}`);
     if (parts.has(id)) throw new Error(`yinelenen parça kimliği: ${id}`);
     if (!SYSTEM_IDS.has(system)) throw new Error(`Bilinmeyen sistem "${system}" (${id})`);
@@ -30,6 +34,7 @@ export function createRegistry() {
     });
     const part = {
       id,
+      info,
       system,
       variants: Object.freeze([...variants]),
       object,
@@ -49,5 +54,8 @@ export function createRegistry() {
     all: () => [...parts.values()],
     forVariant: (v) => [...parts.values()].filter((p) => p.variants.includes(v)),
     ids: () => new Set(parts.keys()),
+    /** Aynı bilgi kaydını paylaşan parçalar (ör. dört lastik → "lastik"). */
+    byInfo: (info) => [...parts.values()].filter((p) => p.info === info),
+    infoKeys: () => new Set([...parts.values()].map((p) => p.info)),
   };
 }

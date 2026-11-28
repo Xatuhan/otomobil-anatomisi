@@ -2,7 +2,11 @@
  * Paylaşılan malzemeler. Aynı malzemeyi kullanan her parça tek bir GPU programını paylaşır.
  * Ton ve vurgu kopyaları önbelleklidir; önbellek boyutu taban malzeme sayısıyla sınırlıdır.
  */
-import { MeshStandardMaterial, DoubleSide, Color } from 'three';
+import { MeshStandardMaterial, LineBasicMaterial, DoubleSide, Color } from 'three';
+
+/** Kenar çizgileri (teknik resim görünümü). Renkler tema değişince viewer tarafından güncellenir. */
+export const EDGE = new LineBasicMaterial({ color: 0x1d1f22, transparent: true, opacity: 0.55 });
+export const EDGE_GHOST = new LineBasicMaterial({ color: 0x1d1f22, transparent: true, opacity: 0.12, depthWrite: false });
 
 const std = (color, roughness, metalness, extra = {}) =>
   new MeshStandardMaterial({ color, roughness, metalness, ...extra });
