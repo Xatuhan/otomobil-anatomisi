@@ -1,0 +1,90 @@
+{
+  "system": "sogutma",
+  "parts": {
+    "radyator": {
+      "ad": "Radyatör",
+      "kisa": "Motorun ürettiği ısıyı soğutma sıvısından alıp havaya veren ısı eşanjörü. Aracın en önünde, tamponun hemen arkasında durur.",
+      "gorev": "Motorda ısınan soğutma sıvısını (su ve antifriz karışımı) soğutarak tekrar motora gönderir. Elektrikli araçta aynı görevi batarya, invertör ve motor devresi için yapar. Böylece parçalar çalışma sıcaklığında kalır.",
+      "nasil": "Sıcak sıvı üst depodan girer ve ince alüminyum boruların içinden geçerek karşı depoya akar. Borular arasındaki ince kanatçıklar yüzeyi çok büyütür; araç giderken ya da fan çalışırken dışarıdan geçen hava bu kanatçıklardan ısıyı alır. Soğuyan sıvı alt depodan çıkıp motora döner. Bu araçtaki radyatör çapraz akışlıdır: sıvı bir yandan girip öbür yandan çıkar.",
+      "belirtiler": [
+        "Sıcaklık göstergesi yüksek ya da ısınma uyarı lambası yanıyor",
+        "Park yerinde zeminde yeşil, mavi ya da pembe renkli damlalar var",
+        "Genleşme kabındaki sıvı seviyesi sık sık düşüyor",
+        "Kanatçıklar ezilmiş ya da çamur, böcek ve yaprakla tıkanmış",
+        "Motor çalışırken kaputun altından buhar çıkıyor"
+      ],
+      "bakim": "Sıvı seviyesi ve hortum bağlantıları düzenli kontrol edilmeli; ön yüzü arada basınçlı ama düşük basınçlı suyla arkadan öne doğru temizlenebilir. Soğutma sıvısı tipik olarak 4–5 yılda ya da üreticinin verdiği kilometrede yenilenir. Motor sıcakken kapağı açmayın, basınçlı sıcak sıvı yakabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek araç radyatörlerinde borular ve kanatçıklar alüminyumdur, depolar çoğunlukla cam elyaf katkılı plastiktir. Sistem tipik olarak 1,0–1,5 bar basınçla çalışır; basınç, sıvının kaynama noktasını yaklaşık 120 °C'ye çıkarır. Otomatik şanzımanlı araçlarda bazen radyatörün içinde ayrı bir şanzıman yağı soğutucusu da bulunur."
+    },
+    "radyator-fani": {
+      "ad": "Radyatör fanı",
+      "kisa": "Araç yavaşken ya da dururken radyatörden hava geçirmek için döner. Elektrik motoruyla çalışır ve davlumbaz denen plastik bir kanalın içinde durur.",
+      "gorev": "Radyatörün kanatçıklarından hava geçirerek soğutma sıvısının soğumasını sağlar. Klima çalışırken kondenseri de aynı fan soğutur. Yüksek hızda yola karşı gelen hava zaten yeterli olduğundan fan genellikle durur.",
+      "nasil": "Motor kontrol ünitesi, sıvı sıcaklık sensörünün değerine göre fanı rölesi ya da elektronik sürücüsü üzerinden devreye alır. Davlumbaz havanın radyatör yüzeyinin tamamından geçmesini sağlar. Klima basınç sensörü de fanı devreye alabilir.",
+      "belirtiler": [
+        "Trafikte ya da rölantide sıcaklık göstergesi yükseliyor",
+        "Klima durunca ve hareket edince soğuyor, beklerken ısınıyor",
+        "Fan sürekli yüksek hızda çalışıyor ya da hiç çalışmıyor",
+        "Fandan gürültü ya da titreşim geliyor"
+      ],
+      "bakim": "Düzenli bir bakım işlemi yoktur. Fan kanatlarında çatlak, ses ya da titreşim olup olmadığı ve konektör temizliği periyodik bakımda kontrol edilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek araç fanları tipik olarak 200–600 W gücünde, 12 V fırçalı ya da fırçasız motorludur. Birçok modelde iki hız kademesi ya da darbe genişlik ayarıyla (PWM) sürekli hız denetimi bulunur. Fan motoru, sigorta kutusundaki bir sigorta ve röle üzerinden beslenir."
+    },
+    "su-pompasi": {
+      "ad": "Su pompası",
+      "kisa": "Soğutma sıvısını motor, radyatör ve ısıtıcı arasında dolaştıran pompadır. Bu araçta V kayışıyla, krank kasnağından aldığı hareketle döner.",
+      "gorev": "Sıvıyı sürekli devridaim ettirir. Pompa durursa motor bloğundaki sıvı yerinde kalır, ısı taşınamaz ve motor kısa sürede aşırı ısınır.",
+      "nasil": "Kasnaktan dönen mil, gövdenin içindeki kanatlı çarkı çevirir. Çark sıvıyı merkezden dışa savurur ve basınç oluşturur. Mil, sıvının dışarı sızmasını önleyen bir salmastra ve bir rulman ile desteklenir. Bazı motorlarda pompa triger kayışıyla da döner; bu araçta kayış ayrı olduğundan bu bölümde yalnızca V kayışı anlatılır.",
+      "belirtiler": [
+        "Pompanın altından ya da kasnak çevresinden sıvı sızıyor (salmastra aşınması)",
+        "Motor devri değişirken ıslık ya da uğultu sesi geliyor (rulman aşınması)",
+        "Kasnak elle tutulduğunda oynuyor",
+        "Motor ani ısınıyor, üst hortum soğuk kalıyor"
+      ],
+      "bakim": "Soğutma sıvısıyla birlikte ve kayış değişiminde kontrol edilir; zorunlu bir periyodu yoktur ama sızıntı ya da rulman sesi görülürse beklemeden değiştirilir. Pompa triger kayışını döndüren motorlarda kayışla birlikte yenilenmesi tavsiye edilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek araç su pompaları tipik olarak dakikada 100 litrenin üzerinde sıvı basar; debi motor devriyle orantılıdır. Çark döküm alüminyum, sac ya da plastik olabilir. Elektrikli araçlarda ve bazı yeni motorlarda motor devrinden bağımsız çalışan elektrikli pompa kullanılır."
+    },
+    "termostat": {
+      "ad": "Termostat",
+      "kisa": "Motor soğukken radyatöre giden yolu kapatan, ısınınca açan sıcaklık valfidir. Üst hortumun motora bağlandığı gövdede bulunur.",
+      "gorev": "Motorun mümkün olduğunca çabuk çalışma sıcaklığına ulaşmasını ve sonra sabit kalmasını sağlar. Soğuk motorda yağ ve yakıt tüketimi ile aşınma artar, çok sıcak motorda ise hasar riski doğar.",
+      "nasil": "Valfin içinde balmumu gibi bir madde bulunan kapsül vardır. Sıvı ısındıkça madde erir, genleşir ve bir pistonu iterek valfi açar; açılma tipik olarak 85–95 °C civarında başlar. Kapalıyken sıvı radyatöre uğramadan motorun içinde dolaşır (küçük devre). Açılınca radyatör devreye girer (büyük devre).",
+      "belirtiler": [
+        "Termostat açık kalmışsa motor geç ısınır ya da hiç ısınmaz, kalorifer zayıf üfler",
+        "Yakıt tüketimi artar",
+        "Termostat kapalı kalmışsa motor çok çabuk ısınır, üst hortum sıcak olsa da radyatör alt hortumu soğuk kalır",
+        "Sıcaklık göstergesi dalgalı hareket eder"
+      ],
+      "bakim": "Sıvı yenilenirken ya da su pompası değişirken kontrol edilir; arıza durumunda yenilenir. Hatalı ya da çıkarılmış termostatla araç kullanılmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Sıcaklık eşiği motora göre değişir, tipik olarak 82–105 °C arasındadır. Birçok yeni motorda termostat, motor kontrol ünitesinin ısıtma elemanıyla yüke göre açma sıcaklığını değiştirebildiği elektronik denetimli tiptir. Üzerindeki sıcaklık sensörü, ünitenin sıvı sıcaklığını okuduğu yerdir."
+    },
+    "genlesme-kabi": {
+      "ad": "Genleşme kabı",
+      "kisa": "Soğutma sıvısının ısınınca genleşen hacmini karşılayan ve sıvı seviyesinin kontrol edildiği şeffaf plastik haznedir. Basınç kapağı bu kabın üzerindedir.",
+      "gorev": "Sıvı ısınınca genişler, soğuyunca daralır; kap bu hacim farkını emer. Aynı zamanda sistemde basıncı tutar, havayı ayırır ve sıvı seviyesinin görülmesini sağlar.",
+      "nasil": "Kap, MIN ve MAX çizgileri arasında dolu olmalıdır. Kapaktaki basınç valfi, belirli bir basıncın üzerinde sıvı ya da buharı dışarı bırakır; soğuyunca ikinci bir valf sıvıyı geri çeker. Soğuk motorda seviye MIN ile MAX arasında olmalıdır.",
+      "belirtiler": [
+        "Seviye MIN çizgisinin altına düşüyor (dışarı sızıntı ya da iç kaçak olabilir)",
+        "Kapağın çevresinde kuruyup kristalleşmiş sıvı izi var",
+        "Kabın içinde yağ benzeri kahverengi köpük ya da emülsiyon var (conta arızası belirtisi olabilir)",
+        "Kap çatlamış, altından sıvı sızıyor"
+      ],
+      "bakim": "Seviye en az ayda bir, motor soğukken kontrol edilir. Eksilen seviye tamamlanırken yalnızca üreticinin belirttiği tipte ve karışımda antifriz kullanın; musluk suyu tek başına kullanılmaz. Sıcak motorda kapak açılmaz. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Antifriz, tipik olarak yüzde 50 su ve yüzde 50 antifriz karışımında yaklaşık −35 °C'ye kadar donmayı önler ve kaynama noktasını yükseltir. Antifriz tipleri (renkleri) üreticiye göre farklıdır; farklı tipler birbirine karıştırılmamalıdır. Elektrikli araçlarda batarya devresinin kendi genleşme kabı bulunabilir."
+    },
+    "radyator-hortumlari": {
+      "ad": "Radyatör hortumları",
+      "kisa": "Soğutma sıvısını motordan radyatöre ve geri taşıyan kalın kauçuk hortumlar. Bir üst, bir alt hortum ve ince bir gaz alma hortumu vardır.",
+      "gorev": "Üst hortum sıcak sıvıyı termostat gövdesinden radyatöre, alt hortum soğuyan sıvıyı radyatörden su pompasına taşır. İnce hortum sistemdeki havayı genleşme kabına yönlendirir.",
+      "nasil": "Hortumlar katmanlı kauçuktur; içlerinde sıvıya ve basınca dayanıklı bir örgü bulunur. Uçlardaki kelepçeler ya da klipsler sızdırmazlığı sağlar. Alt hortum emme tarafında çalıştığı için içinde çökmeyi önleyen bir yay bulunabilir.",
+      "belirtiler": [
+        "Hortum yüzeyinde çatlak, kabarma ya da yumuşamış bölgeler var",
+        "Bağlantı yerlerinde sıvı sızıntısı ve kristalleşmiş antifriz izi",
+        "Motor sıcakken hortum çok sert ya da sıcaktan çökmüş",
+        "Aşırı ısınma ve sıvı kaybı"
+      ],
+      "bakim": "Her bakımda gözle ve elle (motor soğukken) kontrol edilir; sertleşen, çatlayan ya da kabaran hortum ve kelepçesi birlikte değiştirilir. Sıvı değişiminde hortum bağlantıları gözden geçirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Hortumlar tipik olarak EPDM kauçuktan yapılır ve yaklaşık 120–135 °C'ye dayanır. Sistem basıncı 1–1,5 bar civarındadır. Sıcaklık ve titreşim nedeniyle kauçuk zamanla içten çürüyebilir; dıştan sağlam görünen hortum içeriden dökülebilir."
+    }
+  }
+}

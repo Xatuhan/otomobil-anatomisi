@@ -1,0 +1,276 @@
+{
+  "system": "ev",
+  "parts": {
+    "batarya-paketi": {
+      "ad": "Yüksek gerilim batarya paketi",
+      "kisa": "Aracın tabanına yerleştirilmiş, enerjiyi depolayan büyük metal kasa. İçinde yüzlerce hücre, soğutma ve koruma elemanları bulunur.",
+      "gorev": "Aracı hareket ettiren elektrik enerjisini depolar ve istendiğinde yüksek gerilimle verir. Tabanda, iki aks arasında durması ağırlık merkezini düşürür; kasa ayrıca hücreleri çarpma, su ve toza karşı korur.",
+      "nasil": "Alüminyum taban sacı ve yan eşikler çarpışmada ezilmeyen sert bir çerçeve oluşturur; üstü contalı bir kapakla kapanır. Kasanın içinde seri bağlı modüller, bunları yöneten elektronik kart ve soğutma plakası yer alır. Kasa yan eşiklerin üstünden cıvatalarla gövdeye tutturulduğu için aracın yapısal bir parçası gibi de çalışır. Paket gerilimi tipik olarak 350–400 V civarındadır; bazı modellerde 800 V kullanılır. Enerji kapasitesi kWh (kilovatsaat), güç ise kW (kilovat) ile ifade edilir: kWh deponun büyüklüğünü, kW ise aynı anda verilebilecek gücü anlatır.",
+      "belirtiler": [
+        "Menzilin zamanla belirgin biçimde azalması (hücre yaşlanması)",
+        "Kontrol ekranında batarya ya da yüksek gerilim sistemi uyarısı",
+        "Şarjın beklenenden çok yavaş ilerlemesi ya da hiç başlamaması",
+        "Paket altında darbe izi, sıvı sızıntısı ya da kasada deformasyon"
+      ],
+      "bakim": "Paket kapağı kullanıcı tarafından açılmaz; yalnızca yetkili ve eğitimli servis çalışır. Taban darbelerinden (yüksek kaldırım, çukur) sonra paket altı kontrol ettirilmelidir. Günlük kullanımda şarjı çoğunlukla yüzde 20–80 arasında tutmak ömrü uzatır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tipik binek araç paketi 40–100 kWh enerji tutar ve yüzlerce hücreden oluşur. Garanti genellikle 8 yıl ve 160.000 km civarındadır; garantinin ölçüsü çoğunlukla ilk kapasitenin yüzde 70'i civarında kalmasıdır. Kasa IP67 gibi toz ve su geçirmezlik sınıfında tasarlanır. Hücre kimyasına göre NMC (nikel-mangan-kobalt) daha yüksek enerji yoğunluğu, LFP (lityum demir fosfat) ise daha uzun ömür ve düşük maliyet sunar."
+    },
+    "batarya-kapagi": {
+      "ad": "Batarya paketi kapağı",
+      "kisa": "Paketin üstünü kapatan, kenarları cıvatalı ve contalı çelik kapak.",
+      "gorev": "Hücre modüllerini su, toz ve yoldan gelebilecek cisimlerden korur. Paket içindeki basınç ve ısı olaylarında kontrollü bir kapalı hacim sağlar.",
+      "nasil": "Kapak, kasa duvarının üstündeki basamağa conta ile oturur ve çevresinden çok sayıda cıvatayla sıkılır. Üzerindeki kabartma kanalları ince saca sertlik verir; böylece hafif kalırken çarpışmada ve titreşimde sallanıp çatlamaz. Contalı yapı IP67 gibi su geçirmezlik sınıfının tutturulmasını sağlar.",
+      "belirtiler": [
+        "Kapak çevresinde nem, sızıntı ya da korozyon izi",
+        "Paket içinde yoğuşma sonrası yalıtım hatası uyarısı",
+        "Kapak cıvatalarında gevşeme ya da paslanma"
+      ],
+      "bakim": "Kapak kullanıcı tarafından sökülmez; açıldığında conta ve cıvatalar yenilenir, belirtilen torkla sıkılır. Yalıtım direnci uyarısı çıkarsa servise başvurulmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Kapak sacı tipik olarak 1–2 mm çeliktir. Contaların yeniden kullanılması suya karşı korumayı bozabilir. Bazı paketlerde kapakta basınç dengeleme valfi bulunur; sıcaklıkla değişen hava basıncını dışarı verirken suyu içeri almaz."
+    },
+    "batarya-modulleri": {
+      "ad": "Batarya modülleri",
+      "kisa": "Pakette yan yana dizilmiş hücre grupları. Elektrik enerjisini kimyasal olarak depolayan asıl parça budur.",
+      "gorev": "Aracın tüm enerjisini depolar. Hücreler seri ve paralel bağlanarak hem istenen gerilimi hem de gerekli akımı sağlar.",
+      "nasil": "Tek bir lityum-iyon hücre yaklaşık 3,2–4,2 V üretir. Yüksek gerilim için yüzlerce hücre seri dizilir; her modül birkaç hücreyi uç plakaları ve bakır baralarla birleştirir, modüller de birbirine seri bağlanır. Şarjda lityum iyonları bir elektrottan diğerine geçer, boşalmada geri döner. Şekildeki prizmatik hücrelerin yanı sıra silindirik ve poşet (pouch) hücre tipleri de vardır. Kimya olarak NMC ya da LFP kullanılır.",
+      "belirtiler": [
+        "Menzil ve güçte düşüş (kapasite kaybı)",
+        "Hücre dengesizliği uyarısı ya da şarjın erken bitmesi",
+        "Çok sıcakta ya da soğukta gücün sınırlanması",
+        "Paketten gelen yanık ya da tatlımsı kimyasal koku (derhal aracı terk edin, servise haber verin)"
+      ],
+      "bakim": "Modüller kullanıcı tarafından açılmaz ve onarılmaz; arızalı modül yalnızca yetkili serviste değiştirilir. Çok düşük şarjla uzun süre bekletmeyin, sürekli yüzde 100 şarjdan ve hızlı şarj alışkanlığından mümkün olduğunca kaçının. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Hücre başına tipik gerilim: NMC 3,6–3,7 V ortalama, LFP yaklaşık 3,2 V. 96 hücre seri bağlı bir paket yaklaşık 350 V verir. Enerji (kWh), gerilim (V) ile akım-saat kapasitesi (Ah) çarpımının 1000'e bölünmesidir. Kapasite, yaşlanmayla ve her tam şarj-boşalma döngüsüyle yavaşça azalır; LFP genellikle daha çok döngüye dayanır."
+    },
+    "bms": {
+      "ad": "Batarya yönetim sistemi (BMS)",
+      "kisa": "Pakete bakan elektronik beyin. Hücrelerin gerilimini ve sıcaklığını izler, kontaktörleri açıp kapatır.",
+      "gorev": "Her hücrenin gerilimini, paketin akımını ve sıcaklıklarını ölçer; şarj durumunu (SOC) hesaplar. Hücreleri dengeler, tehlikeli durumda yüksek gerilimi keser ve araç kontrol ünitesine sınır bilgilerini bildirir.",
+      "nasil": "Modüllerin üstündeki ölçüm kabloları hücre gerilimlerini karta taşır. En yüksek gerilimli hücre biraz boşaltılarak ya da enerjisi aktarılarak diğerlerine yaklaştırılır; buna hücre dengeleme denir. Kart, ana kontaktörleri (güçlü elektrikli anahtarlar), ön şarj devresini ve sigortayı yönetir. Aşırı akım, aşırı ısınma, yalıtım hatası ya da çarpışma bilgisi gelirse kontaktörleri açar ve paketi araçtan ayırır.",
+      "belirtiler": [
+        "Araç hazır olmuyor ya da hazır (ready) göstergesi yanmıyor",
+        "Menzil göstergesinde ani sıçramalar",
+        "Şarj sırasında normalden erken kesilme",
+        "Yüksek gerilim sistemi ya da servis uyarı lambası"
+      ],
+      "bakim": "BMS bakım gerektirmez; yazılım güncellemeleri servisten yapılır. Uyarı lambasını görmezden gelmeyin. Aracı çok boşalmış durumda uzun süre bırakmayın. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Kontaktör kapatılmadan önce ön şarj direnciyle invertördeki kondansatörler yavaşça doldurulur; aksi halde ani akım kontaktörün kaynak yapmasına yol açar. Şarj durumu (SOC), gerilim eğrisi ve akım toplamıyla tahmin edilir; kesin ölçü değildir. Yalıtım izleme, yüksek gerilim hattı ile gövde arasındaki direnci sürekli denetler."
+    },
+    "batarya-sogutma-plakasi": {
+      "ad": "Batarya soğutma plakası",
+      "kisa": "Modüllerin altındaki, içinden soğutma sıvısı geçen alüminyum plaka.",
+      "gorev": "Hücreleri ideal çalışma sıcaklığında (tipik olarak 20–40 °C aralığı) tutar. Hızlı şarjda ve ağır yükte oluşan ısıyı alır; soğuk havada ise sıvıyı ısıtarak paketi ısıtır.",
+      "nasil": "Plakanın içinde ince kanallar vardır; su-glikol karışımı bu kanallardan geçerek hücrelerin altından ısıyı toplar. Isıyı soğutucuya (chiller) ya da radyatöre taşır. Soğukta ise ısıtıcı ya da ısı pompası sıvıyı ısıtır. Isı hücreler arasında düzgün dağıldığı için bir hücrenin aşırı ısınması engellenir; bu da termal kaçağın (bir hücredeki ısınmanın zincirleme bütün pakete yayılması) önlenmesine yardım eder.",
+      "belirtiler": [
+        "Hızlı şarjda hızın çok erken düşmesi",
+        "Batarya aşırı ısındı ya da soğutma sistemi uyarısı",
+        "Paket altında soğutma sıvısı damlaması",
+        "Soğukta menzilin beklenenden fazla düşmesi"
+      ],
+      "bakim": "Soğutma sıvısı seviyesi ve değişim aralığı üreticiye göre değişir; tipik olarak 4–6 yılda bir ya da belirli km'de yenilenir. Sıvı yalnızca üreticinin belirttiği özellikte olmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Sıvı soğutmalı paketler hava soğutmalılara göre hızlı şarjı çok daha iyi destekler. Sıvı devresi motor devresinden ayrıdır ve çoğu araçta batarya pompası, soğutucu (chiller) ve ısıtıcıyla kapalı bir döngü oluşturur. Hücreler arasındaki sıcaklık farkı tipik olarak birkaç dereceyi geçmemelidir."
+    },
+    "servis-ayirici": {
+      "ad": "Servis ayırıcı (yüksek gerilim fişi)",
+      "kisa": "Yüksek gerilim devresini elle kesmeyi sağlayan turuncu çıkarılabilir fiş. Sökülürken paket akımı hatta ulaşamaz.",
+      "gorev": "Bakım ve kurtarma sırasında yüksek gerilimi paketin içinde keser. Bu fiş çıkarılmadan yüksek gerilim hattında hiçbir çalışma yapılmamalıdır.",
+      "nasil": "Turuncu kol kaldırılınca paketin bir seri bağlantısı kopar ve gerilim paket içinde bölünür. Kilit kolu ayrıca iki tarafın bağlantı devresini keser; böylece kontaktörler de açılır. Turuncu renk yüksek gerilimi gösteren standart uyarı rengidir.",
+      "belirtiler": [
+        "Araç hazır olmuyor (fiş takılı değil ya da yarım oturmuş)",
+        "Servis sonrası yüksek gerilim hatası uyarısı",
+        "Fiş çevresinde yanık, erimiş plastik ya da koku"
+      ],
+      "bakim": "Fişi yalnızca eğitimli teknisyen çıkarır; çıkardıktan sonra kondansatörlerin boşalması için üreticinin belirttiği süre (tipik olarak birkaç dakika) beklenir. Yüksek gerilim parçasına dokunmadan önce yalıtım eldiveni ve gerilim yokluğunu ölçen aygıt kullanılır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Fişte genellikle kilitleme kolu, HVIL denilen ayrı bir denetim devresi vardır. Fiş çıkarılırsa ya da yarım takılırsa HVIL devresi açılır ve kontaktörler kapanmaz. Çarpışmada pirotekniğe bağlı bazı sistemler de bu bağlantıyı kendiliğinden keser."
+    },
+    "elektrik-motoru": {
+      "ad": "Elektrik motoru (PMSM)",
+      "kisa": "Aracı hareket ettiren motor. Kalıcı mıknatıslı rotor, sargılı bir statorun yarattığı dönen alanı takip eder.",
+      "gorev": "Bataryanın elektrik enerjisini dönme hareketine çevirir; yavaşlarken ise tersine çalışıp araç hareketinden elektrik üretir (geri kazanım). Sıfır devirden itibaren yüksek tork verdiği için şanzıman gerekmez.",
+      "nasil": "Sabit bölüm olan statorda üç ayrı faz sargısı bulunur. İnvertör bu sargılara birbirinden 120° kaymış üç alternatif akım gönderir; bu akımlar dönen bir manyetik alan oluşturur. Rotor içindeki kalıcı mıknatıslar bu alanı kutuplarıyla yakalar ve onunla birlikte döner. Dönen alanın hızı akımın frekansıyla belirlenir; frekans arttıkça motor hızlanır. Dışarıdaki kanatçıklar ve sıvı ceketi motoru soğutur. PMSM (kalıcı mıknatıslı eşzamanlı motor) bu çalışma biçiminin adıdır.",
+      "belirtiler": [
+        "Hızlanırken ya da yavaşlarken yüksek tonlu uğultu ya da vızıltı",
+        "Güç düşüşü ve ekranda motor ya da güç aktarma uyarısı",
+        "Aşırı ısınma uyarısı",
+        "Aracın hiç hareket etmemesi (yüksek gerilim hattı kesik)"
+      ],
+      "bakim": "Fırça, kayış ya da yağ değişimi gerektirmez; bakım çoğunlukla soğutma sıvısı ve bağlantı kontrolünden ibarettir. Rulman sesi ya da sıvı kaçağı varsa servise başvurulmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek araç motorları tipik olarak 100–250 kW güç ve 250–450 Nm tork verir; verim yaklaşık yüzde 90–95'tir, içten yanmalının çok üstündedir. Mıknatıslar nadir toprak elementi (neodim) içerebilir; bazı üreticiler mıknatıssız motorlar da kullanır. Rotor konumu, motorun miline bağlı bir resolver (dönüş açısı ölçer) sensörüyle okunur ve invertör bu bilgiyle akımın zamanlamasını belirler."
+    },
+    "invertor": {
+      "ad": "İnvertör (evirici)",
+      "kisa": "Bataryadaki doğru akımı motor için üç fazlı alternatif akıma çeviren güç elektroniği ünitesi.",
+      "gorev": "Gaz pedalının isteğine göre motora giden akımın frekansını ve şiddetini ayarlar. Yavaşlamada ise motorun ürettiği alternatif akımı bataryaya doğru akıma çevirir (geri kazanım).",
+      "nasil": "İçinde güç yarı iletkenleri (IGBT ya da silisyum karbür MOSFET) vardır. Bu anahtarlar saniyede binlerce kez açılıp kapanarak bataryanın doğru akımını üç dilimli alternatif akıma çevirir. Anahtarlama genişliği oranı değişince motor gücü ve hızı değişir. Güç elektroniği ısındığı için sıvı soğutmalıdır; DA (doğru akım) ve AA (alternatif akım) arasındaki dönüşüm iki yönlüdür.",
+      "belirtiler": [
+        "Güç kaybı, aracın düşük güç moduna girmesi",
+        "Isı ya da invertör uyarısı",
+        "Motor devri dalgalanması ya da sarsıntı",
+        "Soğutma sıvısı kaybı sonrası aşırı ısınma"
+      ],
+      "bakim": "Kapak kullanıcı tarafından açılmaz; kondansatörler kapatıldıktan sonra da bir süre yüksek gerilim tutar. Bakım soğutma sıvısı seviyesi ve kablo bağlantı kontrolüyle sınırlıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Anahtarlama frekansı tipik olarak birkaç kHz ile 20 kHz arasındadır. Silisyum karbür anahtarlar kayıpları azaltır ve verimi artırır. Girişteki büyük kondansatör gerilimi düzler; çıkış akımı sensörleriyle ölçülür. Kapanışta kondansatör boşalma devresi güvenlik için kendiliğinden çalışır."
+    },
+    "reduktor": {
+      "system": "aktarma",
+      "ad": "Tek kademeli redüktör",
+      "kisa": "Elektrik motorunun çok yüksek devrini tekerleklere uygun düşük devre indiren sabit oranlı dişli kutusu.",
+      "gorev": "Motor milinin devrini azaltır, torku artırır ve diferansiyel aracılığıyla gücü iki tekerleğe paylaştırır. Vites değiştirmeye gerek yoktur; geri gitmek için motor ters yönde döner.",
+      "nasil": "Motordan gelen mil küçük bir dişliyi döndürür; bu dişli ara mildeki daha büyük dişliyi, o da diferansiyele bağlı çıkış dişlisini çevirir. Toplam oran tipik olarak 8:1 ile 10:1 arasındadır. Elektrik motoru sıfır devirden güçlü tork verdiği ve geniş devir aralığında çalıştığı için çok vitese ihtiyaç duyulmaz. Gövde, içindeki dişli yağını ve yatakları barındırır; park kilidi de çoğunlukla bu kutunun üstündeki bir mekanizmayla sağlanır.",
+      "belirtiler": [
+        "Hıza bağlı artan uğultu ya da ıslık",
+        "Gaz verip bırakırken tıkırtı ya da boşluk hissi",
+        "Gövdeden yağ sızması",
+        "Park konumunda araç sabit durmuyor"
+      ],
+      "bakim": "Çoğu araçta dişli yağı uzun ömürlüdür; tipik olarak 100.000–150.000 km aralıklarında değiştirilir ya da hiç değiştirilmez. Yağ tipi üreticiye özeldir, elektrik motoruna da temas edebilen özel yalıtkan yağlar vardır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tek kademeli redüktörlerde helisel dişliler kullanılır; ses ve verim için tercih edilir. Verim yaklaşık yüzde 97 civarındadır. Bazı yüksek performanslı modeller iki kademeli şanzıman kullanır. Aks milleri diferansiyel çıkışından doğrudan tekerleklere gider."
+    },
+    "arac-kontrol-unitesi": {
+      "system": "elektrik",
+      "ad": "Araç kontrol ünitesi (VCU)",
+      "kisa": "Elektrikli aracın ana bilgisayarı. Gaz pedalını, bataryayı, motoru ve şarjı birbiriyle konuşturur.",
+      "gorev": "Sürücünün isteğini (gaz, fren, sürüş modu) okur; BMS, invertör ve şarj cihazıyla görüşerek ne kadar güç verileceğine karar verir. Geri kazanım frenlemesini ve hidrolik frenle harmanlamayı da yönetir.",
+      "nasil": "Üniteler birbirleriyle CAN adı verilen veri hatlarında mesajlaşır. VCU gaz pedalı konumunu torka çevirir, bataryanın verebileceği güç sınırını BMS'den öğrenir ve invertöre tork komutunu iletir. Hata durumunda gücü sınırlar, araç düşük güçlü acil sürüş moduna girer ya da yüksek gerilimi keser. Sürüş modları (eko, normal, sport) buradaki yazılım ayarlarıdır.",
+      "belirtiler": [
+        "Gaz tepkisinde gecikme ya da güç sınırlaması",
+        "Çeşitli ünitelerle ilgili aynı anda birden çok uyarı lambası",
+        "Araç hazır olmuyor ya da şarj etmiyor",
+        "Ekranda yazılım ya da iletişim hatası"
+      ],
+      "bakim": "Donanım bakım istemez; yazılım güncellemeleri üreticinin servisinden ya da hava yoluyla yapılır. Arıza kodları servis cihazıyla okunur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Güvenlikle ilgili işlevler yedekli çalışır: iki ayrı pedal sensörü sinyali karşılaştırılır, tutarsızlıkta güç kesilir. Hızlı veri yolu olarak CAN (ya da CAN-FD) kullanılır. 12 V sistemden beslenir; bu yüzden 12 V akü zayıfsa araç hiç uyanmayabilir."
+    },
+    "arac-ustu-sarj-cihazi": {
+      "ad": "Araç üstü şarj cihazı (OBC)",
+      "kisa": "Evdeki ya da AA şarj istasyonundaki alternatif akımı bataryanın ihtiyacı olan doğru akıma çeviren dönüştürücü.",
+      "gorev": "Şebekeden gelen AA (alternatif akım) elektriğini yüksek gerilim DA'ya çevirerek bataryayı doldurur. Yalnızca AA şarjda çalışır; hızlı DA şarjda doğru akım zaten istasyonda üretilir ve OBC devreden çıkar.",
+      "nasil": "Şarj soketinden gelen AA önce doğrultulur, sonra yüksek frekanslı bir devreyle istenen gerilime yükseltilir ve doğru akıma çevrilir. Şarj gücünü OBC'nin kapasitesi ve kablonun akım sınırı belirler; binek araçlarda tipik olarak tek fazda 7 kW, üç fazda 11 kW civarındadır. Güç elektroniği ısındığı için sıvı soğutmalıdır.",
+      "belirtiler": [
+        "AA şarjda araç hiç şarj almıyor ya da çok yavaş şarj oluyor (DA hızlı şarj çalışıyor)",
+        "Şarj sırasında kablo ya da soketten sıcaklık uyarısı",
+        "Şarj bir süre sonra kendiliğinden kesiliyor",
+        "Şarj sırasında anormal ses ya da yanık kokusu"
+      ],
+      "bakim": "Kullanıcı bakımı yoktur; şarj kablosu ve soket temiz tutulmalı, hasarlı kablo kullanılmamalıdır. Evde şarj için tesisat ve sigorta uygunluğu bir elektrik teknisyenine kontrol ettirilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Verim tipik olarak yüzde 90–95 civarındadır. Güç kaybı ısıya dönüşür; bu yüzden aynı kWh için AA şarj istasyon gücünden biraz daha fazla enerji çeker. Bazı araçlar çift yönlü OBC ile aracın bataryasından eve elektrik verebilir (V2H)."
+    },
+    "dc-dc-donusturucu": {
+      "ad": "DC-DC dönüştürücü",
+      "kisa": "Yüksek gerilimi 12 V'a düşürerek araçtaki normal elektrik sistemini besleyen ve 12 V aküyü dolduran ünite.",
+      "gorev": "Alternatörün elektrikli araçtaki karşılığıdır: ışıkları, ekranları, pompaları ve diğer 12 V yükleri besler, 12 V aküyü şarjda tutar.",
+      "nasil": "Yüksek gerilim DA çok yüksek frekansla kıyılır, bir transformatörden geçirilir ve doğrultularak yaklaşık 13–14,5 V'a indirilir. Güç tipik olarak 1–3 kW civarındadır. Araç çalışırken sürekli devrededir; kontak kapatılınca 12 V akü zaten gerekli yükü taşır. Bu yüzden içten yanmalıdaki gibi kayışla dönen bir alternatör yoktur.",
+      "belirtiler": [
+        "12 V akü sık sık boşalıyor",
+        "Araç ışıkları sönükleşiyor, ekran titriyor",
+        "12 V sistem uyarı lambası",
+        "Çalışırken aracın aniden kapanması"
+      ],
+      "bakim": "Bakım gerektirmez; bağlantı ve akü kutup başları temiz ve sıkı olmalıdır. 12 V akü zayıfsa DC-DC sağlam olsa bile araç uyanmayabilir, önce akü kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Yüksek gerilim ve 12 V tarafları birbirinden elektriksel olarak yalıtılmıştır (galvanik izolasyon). Birçok araçta DC-DC ve şarj cihazı tek gövdede birleştirilir. Çıkış gerilimi akünün sıcaklığına ve doluluk durumuna göre ayarlanır."
+    },
+    "sarj-soketi": {
+      "ad": "Şarj soketi (CCS2)",
+      "kisa": "Aracın şarj fişinin takıldığı bağlantı noktası. Üst yarı AA, alt yarı hızlı DA şarj içindir.",
+      "gorev": "Şarj kablosunu araca bağlar. Hem günlük AA şarjı hem de hızlı DA şarjı tek soketten yapılmasını sağlar; kilit sayesinde şarj sırasında fiş çıkamaz.",
+      "nasil": "Avrupa'da yaygın CCS2 soketi iki bölümlüdür. Üstteki Tip 2 bölümünde tek fazlı ya da üç fazlı AA şarj için L1, L2, L3 ve N uçları, koruma toprağı (PE) ve iki küçük iletişim pini (PP ve CP) bulunur. Alttaki iki kalın pin DA şarj içindir. Fiş takılınca iletişim pinleri araçla istasyonun anlaşmasını sağlar; elektrik ancak bu anlaşma tamamlandıktan sonra verilir. Soketteki motorlu kilit fişi tutar.",
+      "belirtiler": [
+        "Fiş takılıyor ama şarj başlamıyor",
+        "Fiş yerine tam oturmuyor ya da kilitlenmiyor",
+        "Pinlerde yanık, renk değişimi ya da bükülme",
+        "Şarj sırasında soketin aşırı ısınması"
+      ],
+      "bakim": "Soket içi kuru ve temiz tutulmalı, kapak kapalı bırakılmalıdır. Pinlere sert cisimle dokunmayın; yanık izi ya da sıkışma varsa şarj etmeyin ve servise gidin. İstasyonun kendi güvenlik uyarılarına uyun. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "CCS2'de AA şarj tipik olarak 7–22 kW, DA hızlı şarj tipik olarak 50–350 kW aralığındadır; gerçek hız aracın bataryasına ve sıcaklığına göre sınırlanır. PP (yakınlık) pini fişin takılı olduğunu ve kablonun akım sınırını, CP (kontrol) pini ise araç ile istasyon arasındaki iletişimi taşır. Bazı bölgelerde CCS1 ya da başka soket standartları kullanılır."
+    },
+    "yuksek-gerilim-kablolari": {
+      "ad": "Yüksek gerilim kabloları",
+      "kisa": "Bataryayı, invertörü, motoru ve şarj cihazını birbirine bağlayan turuncu renkli, kalın ve yalıtımlı kablolar.",
+      "gorev": "Yüksek gerilimli elektriği paketten motora, şarj cihazına, DC-DC dönüştürücüye ve klima kompresörüne taşır. Turuncu renk, kabloya yüksek gerilim olduğunu gösterir.",
+      "nasil": "Kablolar kalın bakır iletkeni, çok katlı yalıtımı ve çoğu zaman örgülü metal ekranı olan özel kablolardır; ekran elektromanyetik gürültüyü tutar ve yalıtım kaçaklarında koruma sağlar. Güç dağıtım kutusu, sigortaları ve bağlantı baralarını barındırır; kabloların köküdür. Kablolar şasi boyunca bağlantı kelepçeleriyle gövdeye yalıtımlı olarak tutturulur. Fişler su geçirmez ve kilitli tiptedir.",
+      "belirtiler": [
+        "Yalıtım hatası ya da yüksek gerilim uyarısı",
+        "Araç hazır olmuyor ya da çalışırken aniden güç kesiliyor",
+        "Kablo kılıfında kesik, ezik ya da yanık",
+        "Bağlantı noktasında ısınma ya da eriyik izi"
+      ],
+      "bakim": "Turuncu kablolara kesinlikle dokunulmaz ve kullanıcı tarafından sökülmez. Kazadan sonra ya da yüksek kaldırım darbesinden sonra kabloların güzergâhı kontrol edilmelidir. Hasarlı kablo tamir edilmez, yenisiyle değiştirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Kablo kesiti, taşıyacağı akıma göre seçilir; tipik binek araç hatları 25–95 mm² aralığındadır. Hat ile gövde arasındaki yalıtım direnci sürekli izlenir; kaçak olursa sistem yüksek gerilimi keser. Yüksek gerilim güvenliği: bu sistemle yalnızca eğitimli teknisyen çalışır, gerilim yokluğu ölçülmeden hiçbir parçaya dokunulmaz."
+    },
+    "elektrikli-klima-kompresoru": {
+      "system": "klima",
+      "ad": "Elektrikli klima kompresörü",
+      "kisa": "Klima gazını sıkıştıran, motoru yüksek gerilimle çalışan kompresör. Motor kayışına bağlı değildir.",
+      "gorev": "Klima çevriminde soğutucu akışkanı sıkıştırarak yüksek basınçlı ve sıcak hale getirir. Böylece kabinin soğutulmasını ve ısı pompalı sistemlerde ısıtılmasını sağlar. Motor kapalıyken de çalışabildiği için araç dururken kabin ısıtılıp soğutulabilir.",
+      "nasil": "Kompresör, içindeki spiral (scroll) mekanizmayı elektrik motoruyla döndürür. Motor sürücüsü kompresörün üzerindedir ve yüksek gerilimden beslenir. Soğutucu akışkan (çoğunlukla R1234yf) düşük basınçlı buhar halinde girer, sıkıştırılıp sıcak ve yüksek basınçlı çıkar. Devir istenen soğutmaya göre ayarlanır; bu yüzden yalnızca gerektiği kadar enerji harcar.",
+      "belirtiler": [
+        "Klima soğutmuyor ya da yeterince ısıtmıyor",
+        "Çalışırken uğultu ya da vızıltı",
+        "Klima uyarısı ya da kompresör hatası",
+        "Klima açıkken menzilin beklenenden fazla düşmesi"
+      ],
+      "bakim": "Klima gazı kaybı ve filtre kontrolü için tipik olarak 2 yılda bir klima kontrolü önerilir. Elektrikli kompresörlerde yalnızca üreticinin belirttiği, yüksek gerilim yalıtkan yağı kullanılır; yanlış yağ yalıtım hatasına yol açar. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tipik elektrik gücü birkaç kW'a kadar çıkar; devri kabin ve batarya soğutma talebine göre ayarlanır.Yağ, yalıtkan türde (POE) olmalıdır. Kompresör aynı zamanda ısı pompası döngüsünde de çalıştığı için ısıtmada da devrededir."
+    },
+    "isi-pompasi": {
+      "system": "klima",
+      "ad": "Isı pompası modülü",
+      "kisa": "Klima çevrimini ters çalıştırarak soğuk havada kabini verimli şekilde ısıtan valf ve boru bloğu.",
+      "gorev": "Dışarıdaki havadan ya da motor ve batarya atığı ısıdan ısı alıp kabini ısıtır. Isıtıcı direnç (PTC) kullanmaya göre çok daha az elektrik harcar; bu da kış menzilini korur.",
+      "nasil": "Isı pompası, klimayla aynı döngüyü kullanır ama ısı akışı tersine çevrilebilir. Yön değiştirme valfi ve elektronik genleşme valfleri akışı yönlendirir. Isı dışarıdan alınıp iç kondansatörde verilir; ya da motor, invertör ve bataryanın atık ısısı toplanıp kabine aktarılır. Her harcanan 1 kWh elektrik karşılığında tipik olarak 2–3 kWh ısı taşınabilir. Bir PTC ısıtıcı ise doğrudan elektrik direncini ısıtır: 1 kWh elektrik yaklaşık 1 kWh ısı verir.",
+      "belirtiler": [
+        "Kışın ısıtma gecikiyor ya da zayıf",
+        "Kış menzilinde beklenenden büyük düşüş",
+        "Klima ya da ısıtma sistemi uyarısı",
+        "Vana ya da boru bağlantılarında tıslama sesi"
+      ],
+      "bakim": "Kullanıcı bakımı yoktur; klima gazı kaçağı ya da valf arızasında servise gidilir. Çok soğuk havada (yaklaşık −10 °C altı) ısı pompası verimi düşer ve araç ek ısıtıcıyı devreye alır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Isı pompasının performans katsayısı (COP) dış sıcaklık düştükçe azalır. Soğutucu akışkan R1234yf ya da CO2 (R744) olabilir. Bazı araçlar sıvı-sıvı ısı pompası kullanarak ısıyı soğutma devresinden aktarır; bu durumda ek bir su-soğutucu eşanjör bulunur."
+    },
+    "batarya-sogutucusu": {
+      "system": "sogutma",
+      "ad": "Batarya soğutucusu (chiller)",
+      "kisa": "Klima gazının batarya soğutma sıvısından ısı çektiği küçük eşanjör.",
+      "gorev": "Hızlı şarj ve ağır yük sırasında bataryaya ek soğutma sağlar. Dışarı atılamayan ısıyı klima çevrimine aktarır ve bataryayı güvenli sıcaklıkta tutar.",
+      "nasil": "Chiller, iki ayrı devrenin ısıyı paylaştığı plakalı bir eşanjördür: bir tarafından batarya soğutma sıvısı, diğer tarafından soğuk klima gazı geçer. Gaz sıvıdan ısıyı alır ve kompresör bu ısıyı dışarıya taşır. Elektronik genleşme valfi gaz akışını ayarlar. Böylece dış hava sıcakken bile batarya 40 °C civarının altında tutulabilir.",
+      "belirtiler": [
+        "Hızlı şarjda hız çok erken ve sert düşüyor",
+        "Sıcak havada batarya sıcaklığı uyarısı",
+        "Klimanın soğutma gücü şarj sırasında azalıyor",
+        "Eşanjör çevresinde sıvı ya da gaz kaçağı"
+      ],
+      "bakim": "Bakım gerektirmez; sıvı ve gaz devresi bağlantıları servis sırasında kontrol edilir. Klima gazı ile soğutma sıvısı karışmamalı, sızıntıda araç sürülmemelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çalışma gücü tipik olarak birkaç kW'tır. Batarya sıcaklık sensörlerinden gelen bilgiyle araç kontrol ünitesi genleşme valfini açar. Isı pompalı sistemlerde chiller, atık ısıyı kabin ısıtmasında kullanmak için de yön değiştirebilir."
+    },
+    "elektrikli-su-pompasi": {
+      "system": "sogutma",
+      "ad": "Elektrikli su pompası",
+      "kisa": "Soğutma sıvısını dolaştıran, kayış yerine elektrik motoruyla çalışan küçük pompa. Araçta batarya ve motor devreleri için iki adet bulunur.",
+      "gorev": "Batarya, motor, invertör ve şarj cihazının soğutma sıvısını dolaştırır. Elektrikli olduğu için motor devrinden bağımsız, yalnızca gerektiğinde ve gerektiği kadar çalışır.",
+      "nasil": "Pompa, içindeki çarkı fırçasız bir elektrik motoruyla döndürür. Araç kontrol ünitesi sıcaklığa göre devri ayarlar; şarjda ya da klima çalışırken araç dururken de sıvı dolaşabilir. İki ayrı devre vardır: biri bataryayı, diğeri motor ve invertörü soğutur. Böylece her parça kendi ideal sıcaklığında tutulur.",
+      "belirtiler": [
+        "Soğutma sıvısı uyarısı ya da aşırı ısınma",
+        "Pompa bölgesinden uğultu, tıkırtı ya da hiç ses gelmemesi",
+        "Hızlı şarj hızının düşmesi",
+        "Sıvı seviyesinin sürekli azalması"
+      ],
+      "bakim": "Pompa bakım gerektirmez; soğutma sıvısı değişimi sırasında hava alınmalıdır, aksi halde pompa kuru çalışıp zarar görür. Sıvı tipi yalnızca üreticinin belirttiğidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Gücü tipik olarak birkaç yüz watta kadar çıkar ve 12 V'tan beslenir. Devir, PWM (darbe genişlik ayarı) ya da LIN hattıyla kontrol edilir. Çarkın hasar görmesi ya da sızdırmazlık contası aşınması, pompa arızasının en yaygın nedenleridir."
+    },
+    "sogutma-hatlari-ev": {
+      "system": "sogutma",
+      "ad": "Soğutma hatları (EV)",
+      "kisa": "Pompaları, batarya plakasını, chiller'ı, invertörü, motoru ve radyatörü birbirine bağlayan hortumlar.",
+      "gorev": "Soğutma sıvısını bileşenler arasında taşır. Batarya devresi ve motor/invertör devresi ayrı hatlardan oluşur; böylece her biri kendi sıcaklık aralığında çalışır.",
+      "nasil": "Hortumlar kauçuktur ve kelepçelerle rakorlara tutturulur. Batarya devresinde pompa, soğutma plakası ve chiller sıralanır; motor devresinde ise radyatörden gelen sıvı pompa, invertör ve motordan geçip radyatöre döner. Genleşme kabı devreye basınç dengesi ve seviye payı sağlar. Isı pompalı sistemlerde valfler devreleri birleştirebilir ya da ayırabilir.",
+      "belirtiler": [
+        "Park yerinde yerde soğutma sıvısı lekesi",
+        "Sıvı seviyesinde sürekli düşme",
+        "Aşırı ısınma ya da soğutma sistemi uyarısı",
+        "Hortumlarda çatlak, şişme ya da kelepçe yerinde sızıntı"
+      ],
+      "bakim": "Sıvı seviyesi kontrol edilmeli; sıvı tipik olarak 4–6 yılda bir ya da üreticinin belirttiği km'de değiştirilir. Bataryaya yakın hatlarda sızıntı varsa aracı çalıştırmayın. Yanlış sıvı kullanımı parçalara zarar verir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Su ve glikol karışımı (tipik olarak yüzde 50) kullanılır. Elektrikli araç soğutma sıvısı, yüksek gerilim parçalarıyla temas ettiği için düşük elektriksel iletkenlik şartı taşıyabilir. Hatlar şasi ve yüksek gerilim kablolarından uygun uzaklıkta döşenir; sürtünmeyi önlemek için kelepçelerle sabitlenir."
+    }
+  }
+}

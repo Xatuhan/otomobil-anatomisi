@@ -1,0 +1,76 @@
+{
+  "system": "elektrik",
+  "parts": {
+    "aku": {
+      "ad": "Akü (12 V)",
+      "kisa": "Aracın 12 voltluk elektrik deposu. Motoru çalıştırır, motor kapalıyken elektronikleri besler. Elektrikli araçta da bulunur.",
+      "gorev": "İçten yanmalı araçta marş motoruna çok yüksek akım verir ve motor çalışmazken (saat, alarm, kilit) küçük akım sağlar. Alternatör çalışırken yükü paylaşır ve gerilimi dengeler. Elektrikli araçta ise yüksek gerilim paketinin kontaktörlerini kapatan ve sistemi uyandıran düşük gerilim ağını besler; yüksek gerilim bataryası bu akü olmadan devreye giremez.",
+      "nasil": "Kurşun-asit akü, altı hücreden oluşur; her hücre yaklaşık 2,1 volt üretir ve altısı seri bağlanınca yaklaşık 12,6 V elde edilir. Plakalarla sülfürik asit arasındaki kimyasal tepkime akımı üretir; şarjda tepkime ters yönde çalışır. Üzerindeki iki kutup başından kırmızı artı, siyah eksidir. Eksi kutup araç gövdesine bağlanır; gövde dönüş yolu olur.",
+      "belirtiler": [
+        "Marş motoru yavaş dönüyor ya da yalnızca tık sesi geliyor",
+        "Far ve gösterge ışıkları motor çalışırken soluk ya da titrek",
+        "Araç birkaç gün durunca çalışmıyor (kendiliğinden boşalma ya da kaçak akım)",
+        "Kutup başlarında beyaz ya da yeşilimsi oksit birikintisi var",
+        "Akü gövdesinde şişme ya da sızıntı"
+      ],
+      "bakim": "Kutup başları temiz ve sıkı olmalı. Motor durmuşken ölçülen gerilim tipik olarak 12,4 V üzerindeyse akü iyi şarjlıdır; 12 V altı zayıf demektir. Akü tipik olarak 4–6 yılda ömrünü tamamlar; sık kısa yolculuk ve uzun bekleme ömrü kısaltır. Akü sökülürken önce eksi, takılırken en son eksi kutup bağlanır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tipik değerler: kapasite 45–70 Ah, soğuk çalıştırma akımı yaklaşık 400–700 A. Alternatör çalışırken sistem gerilimi 13,8–14,7 V arasındadır. Start-stop sistemli araçlarda daha dayanıklı EFB ya da AGM tipi akü kullanılır; değiştirilirken aynı tip seçilmelidir. Birçok yeni araçta eksi kutup üzerinde akü durumunu izleyen bir akım sensörü bulunur."
+    },
+    "sigorta-kutusu": {
+      "ad": "Sigorta ve röle kutusu",
+      "kisa": "Aracın elektrik devrelerini aşırı akımdan koruyan sigortaların ve güçlü yükleri anahtarlayan rölelerin toplandığı kutu.",
+      "gorev": "Her devrenin akımını ona uygun bir sigortayla sınırlar; bir kısa devre olduğunda sigorta atar ve kablonun yanmasını önler. Röleler, ince kablolu anahtarın yüksek akımlı yükleri (fan, korna, far) kumanda etmesini sağlar.",
+      "nasil": "Sigorta, belirli bir akımın üzerinde eriyen ince bir şeritten oluşur. Röle, küçük bir elektromıknatıstır; küçük akım bobini enerjilendirince güçlü kontakları kapatır. Sigorta ve röle yerleri kapağın içindeki şemada gösterilir. Akünün artı kutbundan gelen kalın kablo bu kutuya bağlanır.",
+      "belirtiler": [
+        "Bir donanım (ör. çakmaklık, far, silecek) hiç çalışmıyor",
+        "Aynı sigorta tekrar tekrar atıyor (devrede kısa devre ya da aşırı yük vardır)",
+        "Rölenin tık sesi geliyor ama yük çalışmıyor",
+        "Sigorta yuvalarında yanık kokusu ya da renk değişimi"
+      ],
+      "bakim": "Atan sigortanın yerine mutlaka aynı amper değerinde sigorta takılır; daha yüksek değerli sigorta ya da tel kullanmak yangın riskidir. Sigorta rengi değerini gösterir. Sigorta kutusuna su girmemelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bıçak tipi sigortalarda renkler değeri gösterir: örneğin 10 A kırmızı, 15 A mavi, 20 A sarı, 25 A beyaz (şeffaf), 30 A yeşil. Güçlü devreler (alternatör, ana besleme) için büyük, cıvatalı sigortalar kullanılır. Bazı araçlarda kutu içinde elektronik anahtarlar ve gövde kontrol bilgisayarı bulunur."
+    },
+    "motor-kontrol-unitesi": {
+      "ad": "Motor kontrol ünitesi (ECU)",
+      "kisa": "Motorun beynidir. Sensörleri okur, yakıt, ateşleme ve diğer çıkışları hesaplayıp denetler. Yangın duvarında, motor bölmesinin kabinden ayrıldığı yerde durur.",
+      "gorev": "Her çevrimde ne kadar yakıt püskürtüleceğini, ateşlemenin ne zaman yapılacağını, rölanti devrini ve fan gibi yardımcı sistemleri belirler. Arızaları kaydeder ve uyarı lambasını yakar.",
+      "nasil": "Sensörlerden (hava miktarı, sıvı sıcaklığı, krank ve eksantrik konumu, lambda sondası) gelen sinyalleri işler. Yazılımındaki haritalara bakıp enjektör, bobin ve gaz kelebeğine komut gönderir. Diğer ünitelerle (ABS, şanzıman, gösterge) CAN hattı üzerinden konuşur. CAN, iki kablo üzerinde bütün ünitelerin veri paylaştığı ortak haberleşme hattıdır; böylece her ünite ayrı kabloyla bağlanmak zorunda kalmaz.",
+      "belirtiler": [
+        "Motor arıza lambası yanıyor",
+        "Motor düzensiz çalışıyor, güç kaybı oluyor, acil durum moduna giriyor",
+        "Araç çalışmıyor ve başka ünitelerle iletişim kurulamıyor",
+        "Konektörde oksit, nem ya da su girişi izi"
+      ],
+      "bakim": "Düzenli bakımı yoktur. Su ve nemden uzak tutulmalı, konektörlerin kilitleri sağlam olmalı. Arıza kodları tanı cihazıyla okunur; yazılım güncellemesi yalnızca yetkili servis tarafından yapılmalıdır. Aküyü sökerken ve takarken önce kontağın kapalı olması gerekir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Üniteler tipik olarak 32 bit işlemcilidir ve yüzlerce kilobayt ile birkaç megabayt arasında kalıcı bellek barındırır. Tanı soket (OBD-II) üzerinden CAN hattıyla okunur. Gövdesi, ısıyı atması ve titreşime dayanması için alüminyum olur. Elektrikli araçta karşılığı araç kontrol ünitesidir ve ayrı bir parça olarak anlatılır."
+    },
+    "kablo-demeti": {
+      "ad": "Kablo demeti",
+      "kisa": "Akü, sigorta kutusu, motor kontrol ünitesi, alternatör ve ön donanımı birbirine bağlayan bantlanmış kablo takımı.",
+      "gorev": "Elektrik gücünü ve sensör ile kumanda sinyallerini taşır. Her kablo belirli bir akıma ve devreye göre kesitlenmiştir. Demet; kabloları titreşim, sıcaklık ve sürtünmeden korur.",
+      "nasil": "Kablolar bakır iletkenin üzerine ısıya dayanıklı plastik yalıtımla kaplanır, renk ve numarayla işaretlenir. Aynı yöne giden kablolar bantlanır ve klipslerle gövdeye tutturulur. Kutup başından çıkan kalın artı kablo doğrudan sigorta kutusuna gider; devrenin dönüş yolu şasidir.",
+      "belirtiler": [
+        "Aralıklı arızalar: bir donanım bazen çalışıp bazen çalışmıyor",
+        "Konektörlerde yeşil oksit, erimiş plastik ya da yanık kokusu",
+        "Kablo yalıtımında sürtünme ya da çatlak, bakır görünüyor",
+        "Sigortalar sebepsiz atıyor"
+      ],
+      "bakim": "Kablolar çekilmemeli, sivri kenara sürtmemeli. Onarımda yalnızca aynı kesitte kablo ve lehimli, ısıyla büzüşen kılıflı bağlantı kullanılmalıdır; bantla sarılmış sıradan bağlantı güvenli değildir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bir binek aracın tüm kablo demetinin uzunluğu tipik olarak 1,5–3 km'ye ulaşabilir; toplam ağırlığı onlarca kilogramdır. Kablo kesiti akıma göre seçilir; örneğin 1 mm² civarı ince sinyal ve ışık kabloları için, 25–50 mm² ve üzeri marş ve akü kabloları için kullanılır. Birçok yeni araçta kabloları azaltmak için CAN ve LIN gibi veri hatları kullanılır."
+    },
+    "korna": {
+      "ad": "Korna",
+      "kisa": "Sürücünün diğer yol kullanıcılarını uyarmak için kullandığı elektrikli ses kaynağı. Ön tamponun arkasında, soğutma ünitelerinin yanında bulunur.",
+      "gorev": "Tehlike ve uyarı durumlarında yüksek sesli bir uyarı üretir. Yasal olarak çalışır durumda olması zorunludur ve muayenede kontrol edilir.",
+      "nasil": "Direksiyondaki düğme röleyi kapatır, korna bobini enerjilenir. Bobin, bir diyaframı hızla titreştirir; titreşen diyafram havayı hareket ettirerek ses üretir. Diyafram tipi kornalar, sesi güçlendirmek için bir ses borusuna ya da boynuza sahiptir.",
+      "belirtiler": [
+        "Düğmeye basınca ses çıkmıyor (sigorta, röle, korna ya da kablo arızası)",
+        "Ses cılız ya da çatlak çıkıyor (gerilim düşüklüğü, korozyon)",
+        "Düğme bırakılınca korna susmuyor (röle yapışması)",
+        "Kornanın üzerinde su ya da pas izi"
+      ],
+      "bakim": "Düzenli bakımı yoktur; muayenede çalışıp çalışmadığına bakılır. Kornaya su girmesi ve konektör oksidasyonu sesi bozar. Aracın birden fazla kornası varsa aynı anda çalışmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek araç kornaları tipik olarak 400–500 Hz civarında, 105–125 dB ses seviyesinde, 3–5 A akım çeker. Çift kornalı sistemlerde iki farklı frekans (bir alçak bir yüksek) birlikte tatlı bir ses oluşturur. Sesli uyarının yasal sınırları yönetmelikle belirlenir."
+    }
+  }
+}

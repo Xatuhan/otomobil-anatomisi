@@ -15,11 +15,14 @@ export const CSP = [
   "form-action 'none'",
 ].join('; ');
 
+// frame-ancestors <meta> içinde yok sayılır (tarayıcı uyarı verir); yalnızca HTTP başlığında gönderilir.
+const META_CSP = CSP.split('; ').filter((d) => !d.startsWith('frame-ancestors')).join('; ');
+
 const cspMeta = {
   name: 'csp-meta',
   apply: 'build',
   transformIndexHtml: () => [
-    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' },
+    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: META_CSP }, injectTo: 'head-prepend' },
   ],
 };
 

@@ -1,0 +1,91 @@
+{
+  "system": "egzoz",
+  "parts": {
+    "katalitik-konvertor": {
+      "ad": "Katalitik konvertör (katalizör)",
+      "kisa": "Egzoz gazındaki zararlı maddeleri kimyasal tepkimeyle zararsıza yakın gazlara çeviren, egzoz manifoldunun hemen arkasındaki bölme.",
+      "gorev": "Benzinli motorun egzozundaki üç zararlı maddeyi azaltır: karbon monoksit (CO, zehirli gaz), yanmamış hidrokarbonlar (HC, yakıt buharı) ve azot oksitler (NOx, hava kirliliği ve duman sisi yapar). Bu üçünü aynı anda dönüştürdüğü için üç yollu katalizör denir.",
+      "nasil": "Gövdenin içinde, petek yapılı seramik bir blok bulunur; yüzeyi platin, paladyum ve rodyum gibi değerli metallerle kaplıdır. Egzoz gazı bu peteğin kanallarından geçerken tepkime olur: CO ve HC oksijenle birleşerek karbondioksit (CO2) ve suya dönüşür, NOx ise azot (N2) ve oksijene ayrışır. Bu tepkime ancak yaklaşık 300 °C üzerinde verimlidir, bu yüzden katalizör motora yakın yerleştirilir. Karışımın hassas biçimde dengeli tutulması gerekir; bunu lambda sondaları ve motor kontrol ünitesi sağlar.",
+      "belirtiler": [
+        "Motor arıza lambası yanıyor ve katalizör verimi kodları kayıtlı",
+        "Güç düşüyor, motor yüksek devirde nefessiz kalıyor (tıkanma)",
+        "Egzozdan çürük yumurta (kükürt) kokusu geliyor",
+        "Altından tıngırtı sesi geliyor (seramik parçalanmış)",
+        "Emisyon muayenesinden geçemiyor"
+      ],
+      "bakim": "Düzenli bakımı yoktur; ömrü motorun sağlıklı yanma yapmasına bağlıdır. Yağ yakan motor, yanmamış yakıt gönderen ateşleme arızası ya da kurşunlu yakıt katalizörü kısa sürede bozar. Yakıt deposu boşalana kadar kullanmak ve arızalı bujiyle uzun süre sürmekten kaçının. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Seramik petek tipik olarak inç kare başına 400–600 hücre taşır. Çalışma sıcaklığı 400–800 °C, aşırı ısındığında (950 °C üzeri) seramik erir. Katalizör motor çalıştıktan sonra ısınana kadar verimsizdir; bu yüzden soğuk çalıştırma emisyonu yüksektir. LPG'li araçta aynı katalizör kullanılır."
+    },
+    "lambda-sondasi": {
+      "ad": "Lambda sondası (oksijen sensörü)",
+      "kisa": "Egzoz gazındaki oksijen miktarını ölçen sensör. Motor kontrol ünitesine yakıt-hava karışımının zengin mi fakir mi olduğunu bildirir.",
+      "gorev": "Karışımı sürekli doğru oranda tutmak için geri bildirim sağlar. Katalizörün önündeki sonda karışımı ayarlamak için, arkasındaki sonda ise katalizörün çalışıp çalışmadığını denetlemek için kullanılır.",
+      "nasil": "Sondanın ucu egzoz akışına girer; seramik bir elemanın iki yüzeyi arasındaki oksijen farkı bir gerilim üretir. Motor kontrol ünitesi bu gerilime göre püskürtmeyi biraz artırır ya da azaltır. Bu sürekli düzeltme sistemine kapalı döngü denir: ölçüm sonucu hemen komuta geri döner. Sonda ısınmadan çalışmaz; bu yüzden içinde ısıtıcı bir tel bulunur. Katalizör arkasındaki sonda, katalizör çalışırken sabit bir değer verir; verimi düşünce sinyal ön sondaya benzer.",
+      "belirtiler": [
+        "Motor arıza lambası yanıyor (sonda ya da ısıtıcı devresi kodu)",
+        "Yakıt tüketimi artıyor",
+        "Rölanti düzensiz, motor sarsıntılı çalışıyor",
+        "Egzozdan siyah duman ya da yakıt kokusu geliyor",
+        "Emisyon değerleri yüksek"
+      ],
+      "bakim": "Sondalar zamanla yaşlanır ve yavaşlar; üretici tarafından belirtilen aralıkta ya da arıza kodu görüldüğünde yenilenir. Sökerken dişine uygun anahtar kullanılır, takarken sonda dişine yağlı olmayan, üreticinin önerdiği yüksek ısı yağlayıcısı sürülür. Kabloya ve konektöre su ve yağ kaçmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Zirkonya (zirkonyum dioksit) tipi sondalar yaklaşık 300 °C üzerinde çalışır. İdeal karışımın lambda değeri 1'dir (benzin için yaklaşık 14,7 kg hava/1 kg yakıt). Geniş bantlı sondalar lambda değerini sürekli ölçer; basit sondalar yalnızca zengin/fakir bilgisi verir. Benzinli motorlarda ve çoğu dizel motorda da bulunur."
+    },
+    "egzoz-hatti": {
+      "ad": "Egzoz hattı",
+      "kisa": "Egzoz gazını motordan aracın arkasına taşıyan boru takımı. Taban altından, orta tünelin altından geçer; esnek bir bağlantı ve kauçuk askılarla gövdeye asılıdır.",
+      "gorev": "Sıcak ve zehirli egzoz gazını yolcu bölümünden uzakta, arkada atmosfere bırakır. Katalizör ve susturucuları bir araya getirir.",
+      "nasil": "Boru, manifold ve katalizör çıkışından başlayıp taban altı boyunca uzanır. Motor sarsıldığında hat kırılmasın diye başlangıcında örgülü, körüklü esnek bir bağlantı bulunur. Hat, kauçuk askılarla gövdeye asılıdır; askılar hem titreşimi emer hem de hattı ısıdan ve darbeden korur. Dizel araçlarda bu hattın düz bölümüne (orta tünel altında) SCR katalizörü yerleşir.",
+      "belirtiler": [
+        "Motorun yanından ya da altından patlama, tıkırtı ya da kaçak sesi geliyor",
+        "Egzoz sesi ansızın yükseldi (delinme ya da kopma)",
+        "Kabinde egzoz kokusu var (hayati tehlike olabilir, hemen kontrol edin)",
+        "Altından metalik ses geliyor (gevşemiş askı ya da ısı kalkanı)"
+      ],
+      "bakim": "Her bakımda altı gözle kontrol edilir; paslanma, delik ve kopmuş askı aranır. Kısa yolculuklar içeride su biriktirerek hattın içten paslanmasını hızlandırır; arada uzun yol yapmak yararlıdır. Kabinde egzoz kokusu alınırsa pencereyi açıp araçtan çıkın ve kontrol ettirin. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Borular tipik olarak 45–60 mm çapında, paslanmaz çelik ya da alüminyum kaplı çeliktir. Egzoz gazı manifoldda 800 °C'yi aşabilir; hat boyunca soğur. Karbon monoksit renksiz ve kokusuzdur; kaçaktan kabine girerse kısa sürede ölümcül olabilir."
+    },
+    "orta-susturucu": {
+      "ad": "Orta susturucu",
+      "kisa": "Egzoz hattının ortasında, taban altında duran oval gövdeli ilk susturucu. Sesi yüksek ve rahatsız edici frekanslarda azaltır.",
+      "gorev": "Motorun darbeli egzoz sesini ve basınç dalgalanmalarını söndürür. Arka susturucuyla birlikte sesi yasal sınırların altına indirir.",
+      "nasil": "Gövdenin içinde delikli borular ve bölmeler vardır. Gaz bu bölmelerden sırayla genişleyip daralarak geçer; ses dalgaları birbirini bastırır ve iç duvarlarda yutulur. Susturucu yalnızca sesi kısmak için gaz akışına direnç eklediğinden, tasarım motorun nefes almasını da sağlayacak şekilde dengelenmelidir.",
+      "belirtiler": [
+        "Egzoz sesi yükseldi, gürleme ya da hırıltı var",
+        "İçeriden çıngırak gibi metal parçaların sesi geliyor",
+        "Susturucunun altından su damlıyor (normal olabilir; yoğuşma suyu) ama pas ve delik varsa değil",
+        "Güç kaybı ve yakıt tüketiminde artış (içerisi tıkanmışsa)"
+      ],
+      "bakim": "Altı periyodik olarak kontrol edilir. Su damlıyorsa susturucunun altında boşaltma deliği olup olmadığına bakın; pas ve delik çıkarsa yenilenir. Susturucu ömrü kısa yolculuk yapan araçlarda azalır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Susturuculer yansımalı (bölmeli) ve yutmalı (cam yünü dolgulu) olmak üzere iki tiptir; çoğu binek araç ikisini birleştirir. Susturucu içinde birkaç yüz Hz'den birkaç kHz'e kadar sesin büyük kısmı bastırılır. Yönetmelikler araç gürültüsü için üst sınır koyar ve muayenede ölçülebilir."
+    },
+    "arka-susturucu": {
+      "ad": "Arka susturucu ve egzoz ucu",
+      "kisa": "Hattın en sonunda, arka tamponun altında bulunan susturucu. Gazı krom kaplı egzoz ucundan dışarı verir.",
+      "gorev": "Sesi son kez azaltır ve gazı aracın arkasından, yolcu bölümünden uzakta bırakır. Egzoz ucu şekil olarak aracın görünümüne de katkı yapar.",
+      "nasil": "Orta susturucuya benzer biçimde iç bölmelerden geçen gaz, kuyruk borusundan atmosfere çıkar. Egzoz ucu, kuyruk borusunun görünen kısmıdır; ses karakterini değiştirmez ve çoğunlukla krom ya da paslanmaz çelik kaplıdır.",
+      "belirtiler": [
+        "Egzoz sesi yüksek ya da gürültülü",
+        "Kuyruk borusundan siyah ya da mavi-beyaz duman çıkıyor (motor sorunu)",
+        "Susturucu gövdesinde pas, çatlak ve delik var",
+        "Askıdan kurtulmuş susturucu sarkıyor ya da yola sürtüyor"
+      ],
+      "bakim": "Pas, delik ve askıların durumu bakımlarda kontrol edilir. Susturucu altına biriken yoğuşma suyu içten pası artırır; özellikle kısa mesafeli kullanımda ömür kısalır. Tamponun altında bulunduğundan çarpma ve kaldırım darbeleriyle de zarar görebilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Arka susturucu hacmi tipik olarak 8–15 litredir. Sıcak gaz soğurken içeride su yoğuşur; tipik olarak küçük bir drenaj deliği bulunur. Egzoz ucundan çıkan duman rengi motorun durumunu anlatır: koyu duman fazla yakıt, mavi duman yağ yanması, beyaz buhar ise soğuk havada yoğuşan su buharıdır."
+    },
+    "isi-kalkani": {
+      "ad": "Isı kalkanı",
+      "kisa": "Egzoz borusunun üstünde, yolcu bölümünün tabanına ısı gitmesini önleyen ince oluklu alüminyum sac.",
+      "gorev": "Egzozun yaydığı ısıyı kabin tabanından, yakıt hatlarından ve gövde boyasından uzak tutar; yangın riskini ve kabin ısınmasını azaltır.",
+      "nasil": "Alüminyum sacın parlak yüzeyi ısıyı yansıtır. Oluklar sacı sertleştirir ve gövdeyle sac arasında ince bir hava aralığı bırakır; bu aralık ısıyı yalıtır. Birkaç cıvata ile taban sacına tutturulur.",
+      "belirtiler": [
+        "Aracın altından, özellikle belirli devirlerde çıngırak ya da titreşim sesi geliyor",
+        "Sac paslanmış, kırılmış ya da yerinden çıkmış",
+        "Taban halısı ya da zemin egzoz hattının üzerinde alışılmadık sıcak",
+        "Boru ile sac arasında yabancı madde (yaprak, kuru ot) birikmiş"
+      ],
+      "bakim": "Gevşek ya da çıngıldayan sac sökülmeden önce cıvata ve rondelalarla sıkılabilir. Kopmuş ısı kalkanı atılmamalı; yenisi takılmalıdır. Park ederken sıcak egzozun kuru ot ve yaprak üzerinde kalmamasına dikkat edin. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Isı kalkanları tipik olarak 0,3–0,8 mm kalınlığında alüminyum ya da alüminyum kaplı çeliktir. Egzoz borusu yüzeyi yüzlerce santigrat dereceye ulaşabilir; yansıtıcı kalkan ışıma ile geçen ısıyı kabaca yarıya kadar azaltabilir. Katalizörün çevresinde de benzer bir kalkan vardır."
+    }
+  }
+}

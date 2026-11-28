@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Group, Mesh, BoxGeometry } from 'three';
+import { Group, Mesh, BoxGeometry, Vector3 } from 'three';
 import { createRegistry } from '../src/core/registry.js';
 import { createAssembly } from '../src/core/assembly.js';
 import { M, ghostOf, tintOf } from '../src/core/materials.js';
@@ -77,6 +77,25 @@ describe('montaj durumu', () => {
     a.setTint(new Map());
     a.setGhost(new Set());
     expect(mesh.material).toBe(M.celik);
+  });
+
+  it('setInfoDetached açıkça söker ve takar (geçiş değil)', () => {
+    const { a } = setup();
+    a.setInfoDetached('buji', true);
+    a.setInfoDetached('buji', true);
+    expect(a.isInfoDetached('buji')).toBe(true);
+    a.setInfoDetached('buji', false);
+    expect(a.isInfoDetached('buji')).toBe(false);
+  });
+
+  it('geçici öteleme anında uygulanır, temizlenince parça yerine döner', () => {
+    const { r, a } = setup();
+    a.setOffset('krank-mili', new Vector3(0, 0.01, 0));
+    a.update(1 / 60);
+    expect(r.get('krank-mili').object.position.y).toBeCloseTo(0.41, 6);
+    a.clearOffsets();
+    settle(a);
+    expect(r.get('krank-mili').object.position.y).toBeCloseTo(0.4, 3);
   });
 
   it('bilinmeyen kimlik sessizce yok sayılır', () => {

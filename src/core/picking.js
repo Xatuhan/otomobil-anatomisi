@@ -23,6 +23,8 @@ export function createPicker(viewer, registry) {
   let pickCb = () => {};
   let hoverCb = () => {};
   let lastHover = null;
+  let enabled = true;
+  const pointers = new Set(); // aynı anda basılı parmaklar: iki parmak hareketi seçim sayılmaz
 
   function pickAt(clientX, clientY) {
     const r = canvas.getBoundingClientRect();
@@ -34,7 +36,7 @@ export function createPicker(viewer, registry) {
     for (const h of hits) {
       const o = h.object;
       if (!o.isMesh || !o.userData.partId) continue;
-      if (o.material?.name?.endsWith(':hayalet')) continue;
+      if (o.userData.ghosted) continue;
       if (!isShown(o)) continue;
       return o.userData.partId;
     }
@@ -42,17 +44,26 @@ export function createPicker(viewer, registry) {
   }
 
   const onDown = (e) => {
-    if (e.button !== 0) return;
-    down = { x: e.clientX, y: e.clientY };
+    pointers.add(e.pointerId);
+    if (e.button !== 0 || pointers.size > 1) {
+      down = null;
+      return;
+    }
+    down = { x: e.clientX, y: e.clientY, id: e.pointerId };
   };
   const onUp = (e) => {
-    if (!down || e.button !== 0) return;
+    pointers.delete(e.pointerId);
+    if (!down || e.button !== 0 || e.pointerId !== down.id) return;
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
     down = null;
-    if (moved < CLICK_TOLERANCE) pickCb(pickAt(e.clientX, e.clientY), e);
+    if (enabled && moved < CLICK_TOLERANCE) pickCb(pickAt(e.clientX, e.clientY), e);
+  };
+  const onCancel = (e) => {
+    pointers.delete(e.pointerId);
+    down = null;
   };
   const onMove = (e) => {
-    if (e.pointerType !== 'mouse' || e.buttons) return;
+    if (!enabled || e.pointerType !== 'mouse' || e.buttons) return;
     hoverPending = { x: e.clientX, y: e.clientY };
     if (!hoverRaf) {
       hoverRaf = requestAnimationFrame(() => {
@@ -74,17 +85,23 @@ export function createPicker(viewer, registry) {
   canvas.addEventListener('pointerup', onUp);
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerleave', onLeave);
+  canvas.addEventListener('pointercancel', onCancel);
 
   return {
     onPick: (cb) => (pickCb = cb),
     onHover: (cb) => (hoverCb = cb),
     pickAt,
+    setEnabled(on) {
+      enabled = on;
+      if (!on) onLeave();
+    },
     dispose() {
       cancelAnimationFrame(hoverRaf);
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointerup', onUp);
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerleave', onLeave);
+      canvas.removeEventListener('pointercancel', onCancel);
     },
   };
 }

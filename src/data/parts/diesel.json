@@ -1,0 +1,234 @@
+{
+  "system": "dizel",
+  "parts": {
+    "yuksek-basinc-pompasi": {
+      "ad": "Yüksek basınç pompası",
+      "kisa": "Depodan gelen dizeli common rail'in ihtiyaç duyduğu çok yüksek basınca çıkaran, triger kayışıyla dönen pompa.",
+      "gorev": "Yakıtı yaklaşık 1 600–2 500 bar gibi çok yüksek bir basınca çıkarıp common rail'e basar. Bu basınç, yakıtın silindirde çok ince zerrelere ayrılıp havayla iyi karışmasını sağlar.",
+      "nasil": "Pompa, motorun triger kayışıyla döner; içindeki eksantrik mili radyal dizilmiş küçük pistonları iter. Her itişte piston yakıtı sıkıştırıp rail'e gönderir. Pompanın üzerindeki debi ayar valfi, motor kontrol ünitesinin komutuyla ne kadar yakıtın sıkıştırılacağını belirler; böylece rail basıncı yüke göre ayarlanır, gereksiz basınç üretilmez.",
+      "belirtiler": [
+        "Motor çalışmıyor ya da uzun marştan sonra zor çalışıyor",
+        "Yolda giderken güç kaybı ve ani stop, ardından yeniden çalışmama",
+        "Motor arıza lambası, kontrol ünitesinde düşük rail basıncı hatası",
+        "Yakıtta su ya da kirlilik sonrası pompadan metalik ses ve metal talaşı"
+      ],
+      "bakim": "Yakıt filtresi aralıklarında değiştirilmeli ve kaliteli yakıt kullanılmalıdır; pompa yakıtın kendisiyle yağlanır, kirli ya da sulu yakıt pompayı çabuk bozar. Pompa onarılırken enjektör ve rail de kontrol edilmelidir, çünkü pompadan kopan metal parçacıkları tüm hatta yayılır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tipik çalışma basıncı 1 600–2 500 bar aralığındadır, bazı yeni sistemler daha yüksektir. Pompa silindir başına yakıt dozajını değil yalnızca rail basıncını belirler; dozaj enjektörlerin açık kalma süresiyle yapılır. Bu yapıda yakıt basıncı ile püskürtme zamanı birbirinden bağımsızdır; eski pompa-enjektör sistemlerinden farkı budur."
+    },
+    "common-rail": {
+      "ad": "Common rail (ortak yakıt borusu)",
+      "kisa": "Pompanın ürettiği yüksek basınçlı yakıtı depolayıp dört enjektöre dağıtan kalın çelik boru.",
+      "gorev": "Yüksek basınçlı yakıtı bir yastık gibi biriktirir ve basıncı enjektörlerin her açılışında dalgalanmadan sabit tutar. Sensörü basıncı ölçer, emniyet valfi aşırı basınçta yakıtı dönüş hattına boşaltır.",
+      "nasil": "Rail, içi yakıtla dolu tek bir kalın borudur; dört enjektör bu ortak borudan beslenir, ismi de buradan gelir (common rail: ortak boru). Basınç sensörü kontrol ünitesine anlık basıncı bildirir; ünite pompanın debi ayar valfini buna göre yönlendirerek basıncı hedefte tutar.",
+      "belirtiler": [
+        "Motor zor çalışıyor ya da çalışmıyor (rail basıncı yeterince yükselmiyor)",
+        "Güç kaybı, kontrol ünitesinde rail basıncı hatası",
+        "Rail çevresinde dizel kokusu ya da damla (bağlantı rakorunda kaçak)"
+      ],
+      "bakim": "Düzenli bakım gerektirmez. Basınç altındayken rakorlar gevşetilmemeli; motor durduktan sonra basıncın düşmesi beklenmeli, sistem yalnızca yetkili servis tarafından açılmalıdır. Yüksek basınçlı dizel deriden geçip vücuda girebilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Rail basıncı tipik olarak rölantide 300–500 bar civarında, yüksek yükte 1 600–2 500 bar aralığına çıkar. Basınç sınırlama valfi, ölçülen basınç tasarım sınırını aşarsa açılarak fazla yakıtı dönüş hattına verir. Rail'in hacmi, enjeksiyon darbelerinin basınçta yarattığı titreşimi yumuşatacak büyüklükte seçilir."
+    },
+    "dizel-enjektoru": {
+      "ad": "Dizel enjektörü",
+      "kisa": "Yakıtı çok yüksek basınçla ve ince zerreler hâlinde silindire püskürten, elektronik kumandalı meme.",
+      "gorev": "Doğru anda ve doğru miktarda yakıtı yanma odasına püskürtür. Tek bir çevrimde birkaç kez püskürterek yanmayı yumuşatır; böylece motor daha sessiz, daha temiz ve daha verimli çalışır.",
+      "nasil": "Enjektör, kontrol ünitesi bobine akım verdiğinde içindeki iğneyi kaldırır; rail'deki yüksek basınç yakıtı uçtaki mikroskobik deliklerden silindire iter. Bir çevrimde genellikle küçük bir ön püskürtme, ana püskürtme ve son püskürtme yapılır. Fazla yakıt, dönüş hattıyla depoya geri gider.",
+      "belirtiler": [
+        "Motor rölantide düzensiz çalışıyor, tekliyor ya da sert vuruntu sesi geliyor",
+        "Siyah ya da beyaz duman, yakıt tüketiminde artış",
+        "Soğukta zor çalışma, güç düşüklüğü",
+        "Enjektör çevresinde sızıntı ya da kurum izi"
+      ],
+      "bakim": "Enjektörler genellikle düzenli değiştirilen bir parça değildir; temiz yakıt ve zamanında yakıt filtresi değişimi ömrünü belirler. Söküldüklerinde conta ve ısı kalkanı yenilenmeli, tork değerine uyulmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Meme delikleri yaklaşık 0,1–0,2 mm çapındadır. Bazı sistemler solenoid, bazıları piezo kristalli enjektör kullanır; piezo tipi daha hızlı açılıp kapanır ve çevrim başına daha çok püskürtme yapabilir. Her enjektörün düzeltme (kalibrasyon) kodu vardır; yeni enjektör takıldığında kod kontrol ünitesine yazılmalıdır."
+    },
+    "kizdirma-bujisi": {
+      "ad": "Kızdırma bujisi",
+      "kisa": "Soğuk havada dizel motorun yanma odasını ısıtan ve çalıştırmayı kolaylaştıran elektrikli ısıtıcı.",
+      "gorev": "Dizel motor yakıtı kıvılcımla değil, sıkıştırılmış havanın ısısıyla tutuşturur (sıkıştırmayla ateşleme). Soğukta bu ısı yetmeyebilir; kızdırma bujisi yanma odasını önceden ısıtır, marşta ve ilk dakikalarda motorun düzgün çalışmasını sağlar.",
+      "nasil": "Buji ucundaki ısıtma teli akım geçince birkaç saniyede 900–1 000 °C'ye kadar kızar. Kontak açıldığında gösterge panelinde sarmal şeklindeki kızdırma lambası yanar, lamba söndüğünde marşa basılır. Motor çalıştıktan sonra bir süre daha ısıtmaya devam ederek beyaz dumanı ve sert çalışmayı azaltır.",
+      "belirtiler": [
+        "Soğuk havada marş uzun sürüyor ya da motor zor çalışıyor",
+        "İlk çalışmada beyaz duman ve düzensiz çalışma",
+        "Kızdırma lambası sürekli yanıyor ya da yanıp sönüyor",
+        "Bir ya da birkaç buji arızalı olduğunda soğukta motor tekliyor"
+      ],
+      "bakim": "Bakım gerektirmez, arızalandığında değiştirilir; tipik ömrü uzundur. Sökerken uç kırılabilir, bu nedenle yetkili serviste ya da doğru takımlarla, motor soğukken çıkarılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Seramik uçlu hızlı kızan tipler 2–3 saniyede çalışma sıcaklığına ulaşır. Her buji ayrı ayrı ölçülebilir: ısıtıcı teli sağlamsa direnci çok düşüktür (tipik olarak bir ohm civarı), kopuksa ölçüm sonsuz çıkar. Bujiler yüksek akım çektiği için akım, kontrol ünitesi tarafından bir güç rölesi üzerinden verilir."
+    },
+    "turbosarj": {
+      "ad": "Turboşarj",
+      "kisa": "Egzoz gazının enerjisiyle dönen bir çark, motora basınçlı hava basar ve aynı hacimden çok daha fazla güç çıkarır.",
+      "gorev": "Motora normalden daha yoğun hava gönderir; daha çok hava daha çok yakıtın yanması demektir. Böylece küçük hacimli bir dizel motor, büyük bir motorun gücünü ve çekişini verir.",
+      "nasil": "Turboşarjın iki çarkı tek milin iki ucundadır. Egzoz gazı türbin çarkını döndürür, aynı milin diğer ucundaki kompresör çarkı dışarıdan emdiği havayı sıkıştırıp ara soğutucuya gönderir. Yüksek devirlerde basıncın fazla çıkmaması için değişken kanatlı türbin ya da atık kapak kullanılır. Mil, motor yağıyla yağlanıp soğutulan kaygan yataklar üzerinde dakikada yüz binlerce devirle döner.",
+      "belirtiler": [
+        "Güç kaybı, ivmelenmede gecikme (turbo gecikmesi artar)",
+        "Mavi ya da gri duman, yağ tüketiminde artış (yağ kaçıyor)",
+        "Hızlanırken ıslık, uğultu ya da metalik ses",
+        "Motor arıza lambası, düşük şarj basıncı hatası"
+      ],
+      "bakim": "Turbo, düzenli yağ ve yağ filtresi değişimine bağlıdır: kirli ya da az yağ yatakları yok eder. Uzun ve sert sürüşten sonra motoru hemen kapatmak yerine kısa bir süre rölantide çalıştırmak, sıcak yağın yatakta yanmasını önler. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Türbin çarkı yaklaşık 700–900 °C egzoz gazına maruz kalır, mil dakikada 100 000–200 000 devir civarında döner. Tipik şarj basıncı atmosfer basıncının 1–2 bar üstündedir. Değişken geometrili turbolarda (VGT) kanatların açısı, düşük devirde gaz hızını artırıp daha erken şarj sağlamak için ayarlanır."
+    },
+    "intercooler": {
+      "ad": "Ara soğutucu (intercooler)",
+      "kisa": "Turbonun sıkıştırdığı sıcak havayı motora girmeden önce soğutan hava radyatörü.",
+      "gorev": "Sıkıştırılan hava ısınır ve genleşir; sıcak hava daha az oksijen taşır. Ara soğutucu havayı soğutarak yoğunluğunu artırır, motora daha çok oksijen girmesini ve daha az NOx (azot oksitleri) oluşmasını sağlar.",
+      "nasil": "Turbodan çıkan 100–150 °C'lik hava, kanatçıklı alüminyum bir radyatörün içinden geçer; araç hareket ederken dışarıdan akan hava kanatçıkları soğutur. Soğuyan hava hortumla emme manifolduna gider. Bu araçta ara soğutucu havayı havayla soğutan tiptir ve radyatörün önünde durur.",
+      "belirtiler": [
+        "Güç kaybı, turbo basıncı düşük hata kodu",
+        "Hortum bağlantılarında yağ sızıntısı, çevrede yağ lekesi",
+        "Gaz verirken hortumlardan hava kaçağı ıslığı",
+        "Yakıt tüketiminde artış"
+      ],
+      "bakim": "Hortum kelepçeleri ve bağlantılar periyodik olarak kontrol edilmeli; radyatör kanatçıkları böcek ve çamurdan temizlenmeli. Kaçak ya da yağ birikimi varsa iç kısım yıkanmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Soğutma, giren havanın sıcaklığını tipik olarak 30–60 °C kadar düşürür. Hava sıcaklığı 10 °C düştüğünde yoğunluğu yaklaşık yüzde 3 artar. Basınç kaybı küçük tutulur; fazla basınç düşüşü turbonun verimini azaltır."
+    },
+    "egr-valfi": {
+      "ad": "EGR valfi",
+      "kisa": "Egzoz gazının bir kısmını emme havasına karıştırarak yanma sıcaklığını ve NOx oluşumunu azaltan valf.",
+      "gorev": "Yanma sonrası kalan gazı (EGR: egzoz gazı geri dolaşımı) emme havasına karıştırır. Yanmış gaz oksijen içermez ve ısıyı emer; yanma sıcaklığı düşer, yüksek sıcaklıkta oluşan zararlı azot oksitleri (NOx) azalır.",
+      "nasil": "Valfi küçük bir elektrik motoru açıp kapatır. Kontrol ünitesi motor yükü, devri ve hava miktarına göre ne kadar egzoz gazı geri verileceğini hesaplar. Rölantide ve düşük yükte açıklık yüksek, tam yükte genellikle kapalıdır. Egzoz gazı önce EGR soğutucusundan geçer, sonra valften emme havasına karışır.",
+      "belirtiler": [
+        "Motor arıza lambası, EGR hata kodu",
+        "Güç kaybı, rölantide düzensiz çalışma ya da stop etme",
+        "Emme manifoldunda ve valfte yoğun kurum, yağlı birikinti",
+        "Siyah duman, yakıt tüketiminde artış"
+      ],
+      "bakim": "Kurum ve yağ birikintisi zamanla valfi tıkar ya da takılı bırakır; belirti varsa temizlenmeli ya da değiştirilmelidir. Kısa mesafe sürüşler birikimi artırır; zaman zaman uzun yolda motorun tam ısınması faydalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Valf konumu bir konum sensörüyle kontrol ünitesine geri bildirilir. Geri dolaşım oranı düşük yükte yüzde 30–50 mertebesine çıkabilir. Fazla EGR kurum üretimini artırır, bu nedenle oran NOx ile partikül arasında denge kurularak seçilir."
+    },
+    "egr-sogutucusu": {
+      "ad": "EGR soğutucusu",
+      "kisa": "Egzoz gazını emme havasına karışmadan önce motor suyuyla soğutan küçük ısı değiştirici.",
+      "gorev": "Çok sıcak egzoz gazı doğrudan karıştırılırsa emme havası fazla ısınır. Soğutucu gazı soğutarak hem NOx azaltma etkisini artırır hem de emme havasının yoğunluğunu korur.",
+      "nasil": "Soğutucunun içinden ince paslanmaz çelik borular geçer; borulardan içeride egzoz gazı, dışarıda motor soğutma suyu akar. Isı gazdan suya geçer. Bazı araçlarda soğutucuyu atlatan (bypass) bir klape bulunur; motor soğukken gazın soğutulması istenmez.",
+      "belirtiler": [
+        "Soğutma suyu seviyesi sebepsiz düşüyor (soğutucu içten sızdırıyor)",
+        "Egzozdan beyaz, tatlımsı kokulu duman",
+        "Motor arıza lambası, EGR soğutma hatası",
+        "Aşırı ısınma ya da sıcak havada güç kaybı"
+      ],
+      "bakim": "Düzenli bakım gerektirmez. Soğutma suyu seviyesi ve antifriz kalitesi düzenli kontrol edilmelidir; sızdıran soğutucu su kaybına ve ciddi motor hasarına yol açabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Soğutucunun içi zamanla kurumla kaplanır ve verimi düşer. Sızıntı varsa su silindire girebilir; sıvı sıkışmadığı için bu durumda hidrolik kilit (motorun ani durması, piston ya da biyel hasarı) oluşabilir. Bu nedenle sebepsiz soğutma suyu kaybı ciddiye alınmalıdır."
+    },
+    "vakum-pompasi": {
+      "ad": "Vakum pompası",
+      "kisa": "Dizel motorda fren servosuna ve turbo ayar aktüatörüne güç veren emme (vakum) pompası.",
+      "gorev": "Dizel motorda gaz kelebeği yoktur, bu nedenle emme manifoldunda benzinli motordaki gibi hazır vakum oluşmaz. Pompa fren servosunu ve vakumla çalışan aktüatörleri besleyen vakumu üretir.",
+      "nasil": "Pompa, silindir kapağının ucunda eksantrik milinden tahrik edilir; dönen kanatlar ya da piston, hacmi büyütüp küçülterek havayı emer. Hava çek valf üzerinden dışarı atılır, fren servosuna giden hatta vakum kalır. Pompa motor yağıyla yağlanır.",
+      "belirtiler": [
+        "Fren pedalı sertleşiyor, fren için daha fazla kuvvet gerekiyor",
+        "Servo hortumunda ıslık sesi",
+        "Pompa çevresinde yağ sızıntısı",
+        "Turbo aktüatörü çalışmıyor, güç kaybı"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; yağ değişim aralıklarına uyulması ömrünü uzatır. Fren pedalı sertleştiğinde araç kullanılmamalı, fren sistemi mutlaka kontrol ettirilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tipik pompalar servo vakumunu birkaç saniyede yaklaşık 0,7–0,8 bar'a (atmosfer basıncının altında) çeker. Vakum kesilirse fren hidroliği çalışmaya devam eder, fakat pedal kuvveti ciddi biçimde artar. Bazı araçlarda aynı iş küçük bir elektrikli vakum pompasıyla yapılır."
+    },
+    "dizel-yakit-filtresi": {
+      "ad": "Dizel yakıt filtresi",
+      "kisa": "Yakıttaki kir ve suyu ayıran, enjeksiyon sistemini koruyan filtre.",
+      "gorev": "Yüksek basınç pompasına ve enjektörlere zarar verebilecek mikroskobik kirleri tutar. Dizel yakıtta bulunan suyu ayırır; su, pompa ve enjektörlerde paslanmaya ve yağlama kaybına yol açar.",
+      "nasil": "Yakıt kâğıt filtre elemanından geçerken kir tutulur; su ağır olduğu için filtrenin altında toplanır. Alt kısımdaki sensör su seviyesi yükselince gösterge panelindeki lambayı yakar. Tahliye vidasıyla biriken su boşaltılır. Bazı filtreler kışın yakıtı ısıtan bir ısıtıcı da içerir, çünkü dizel çok soğukta parafin kristalleri oluşturup filtreyi tıkayabilir.",
+      "belirtiler": [
+        "Filtredeki su lambası yanıyor",
+        "Güç kaybı, özellikle yüksek hızda ya da yokuşta",
+        "Soğuk havada marş zor, motor çalışıp duruyor",
+        "Filtre çevresinde yakıt kokusu, damlama"
+      ],
+      "bakim": "Üretici aralıklarında (tipik olarak yaklaşık 30 000–60 000 km ya da yılda bir) değiştirilmelidir. Su lambası yandığında filtre tahliye edilmeli; değişimden sonra hat havadan arındırılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Filtreleme inceliği tipik olarak birkaç mikrometredir. Sistemde hava varsa yüksek basınç pompası yakıtla yağlanamaz ve zarar görebilir; bu nedenle yakıt bittikten sonra hat önce el pompasıyla ya da servis cihazıyla doldurulmalıdır."
+    },
+    "dizel-oksidasyon-katalizoru": {
+      "ad": "Dizel oksidasyon katalizörü (DOC)",
+      "kisa": "Egzozdaki karbon monoksit ve yanmamış yakıt buharını yükseltgeyen, partikül filtresinin önündeki katalizör.",
+      "gorev": "Karbon monoksit (CO) ve yanmamış hidrokarbonları (HC) karbondioksit ve suya çevirir. Ayrıca partikül filtresi temizlenirken (rejenerasyon) egzoz gazını ısıtır; filtredeki kurumun yanması için gereken sıcaklığı sağlar.",
+      "nasil": "Gövdenin içindeki petek yapı, platin ve paladyum gibi değerli metallerle kaplıdır. Gazlar peteğin kanalları arasından geçerken bu metaller kimyasal tepkimeyi hızlandırır. Rejenerasyon sırasında enjektörler fazladan yakıt püskürtür; bu yakıt DOC'ta yanıp gazı yaklaşık 600 °C'ye çıkarır.",
+      "belirtiler": [
+        "Egzozdan yoğun yakıt kokusu ya da beyaz duman",
+        "Motor arıza lambası, DPF rejenerasyon hataları",
+        "Partikül filtresi sık tıkanıyor, yakıt tüketimi artıyor",
+        "Egzoz emisyon ölçümünde başarısızlık"
+      ],
+      "bakim": "Düzenli bakım gerektirmez. Yağ ya da soğutma suyu yakan bir motor katalizörü zehirler; kök neden giderilmelidir. Katalizör çok sıcak olur, çalışırken ve hemen sonrasında dokunulmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Etkili çalışması için tipik olarak yaklaşık 200–250 °C üzerine ısınmış olması gerekir; bu nedenle motorun soğuk ve kısa sürüşleri verimini düşürür. Bu araçta DOC ve DPF, turbonun hemen arkasında, benzinli sürümdeki katalitik konvertörün yerinde durur.",
+      "system": "egzoz"
+    },
+    "dpf": {
+      "ad": "Dizel partikül filtresi (DPF)",
+      "kisa": "Egzozdaki kurum parçacıklarını tutan, dolunca kendini yakarak temizleyen seramik filtre.",
+      "gorev": "Dizel yanmasından çıkan çok ince kurum (partikül) parçacıklarının büyük bölümünü tutarak havaya karışmasını önler. Kurum dolunca filtre bir süre çok yüksek sıcaklıkta çalıştırılıp içindeki birikim yakılır.",
+      "nasil": "Filtre, kanalları dönüşümlü olarak tıkalı seramik bir petektir; gaz duvardan geçmek zorunda kalır ve kurum duvarda birikir. Filtrenin önü ve arkasındaki fark basınç hatları doluluğu ölçer. Kontrol ünitesi dolulukta rejenerasyon başlatır: son püskürtmelerle egzoz sıcaklığı yaklaşık 550–650 °C'ye çıkarılır ve kurum karbondioksite dönüşür. Yanmayan çok az miktar kül ise zamanla birikir.",
+      "belirtiler": [
+        "DPF uyarı lambası yanıyor ya da güç azaltma (limp) moduna giriliyor",
+        "Rejenerasyon sırasında rölanti yükseliyor, yakıt tüketimi artıyor",
+        "Yağ seviyesi yükseliyor (rejenerasyon yakıtı yağa karışıyor)",
+        "Sürekli kısa mesafe sürüşten sonra sık rejenerasyon"
+      ],
+      "bakim": "Uyarı lambası yandığında araç mümkünse sabit hızda, motor tam ısınmış hâlde yaklaşık 15–20 dakika yolda sürülerek rejenerasyonun tamamlanmasına izin verilmelidir. Üretici onaylı, düşük kül içerikli yağ kullanılmalıdır. Filtre tıkandığında temizlik ya da değişim yetkili serviste yapılır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tipik tutma verimi yüzde 95'in üzerindedir. Rejenerasyon sırasında egzoz çok sıcak olduğundan aracı kuru ot gibi yanıcı yüzeylerin üzerinde park etmemek gerekir. Kül birikimi nedeniyle filtre yüz binlerce kilometrede temizlik ya da değişim gerektirebilir. Doluluk, filtrenin önündeki ve arkasındaki basınç farkından tahmin edilir.",
+      "system": "egzoz"
+    },
+    "scr-katalizoru": {
+      "ad": "SCR katalizörü",
+      "kisa": "AdBlue'daki amonyakla azot oksitlerini zararsız azot ve suya çeviren katalizör.",
+      "gorev": "Egzozdaki azot oksitlerini (NOx), AdBlue çözeltisinden elde edilen amonyakla tepkimeye sokarak zararsız azot gazına (N₂) ve suya çevirir. SCR (Selective Catalytic Reduction), seçici katalitik indirgeme demektir.",
+      "nasil": "Dozaj ünitesi sıcak egzoz borusuna ince bir AdBlue spreyi püskürtür. Isı ve su, üreyi amonyağa (NH₃) dönüştürür. Amonyak ve NOx, katalizör peteğinin yüzeyinde tepkimeye girip azot ve suya dönüşür. Çalışması için egzoz gazının tipik olarak 200 °C üzerinde olması gerekir.",
+      "belirtiler": [
+        "NOx değeri yüksek hata kodu, SCR verimi düşük uyarısı",
+        "AdBlue tüketiminde anormal artış ya da hiç tüketim olmaması",
+        "Uyarı lambası ve çalıştırma sınırlaması uyarısı",
+        "Katalizör çevresinde beyaz kristal birikimi (üre kalıntısı)"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; yalnızca standarda uygun, temiz AdBlue kullanılmalıdır. Kalitesiz ya da yanlış sıvı katalizörü bozar. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tepkime özetle 4 NO + 4 NH₃ + O₂ → 4 N₂ + 6 H₂O şeklindedir. Dozaj ünitesi ile katalizör arasında amonyağın düzgün karışmasını sağlayan düz bir boru bölümü bulunur. Katalizörün arkasındaki NOx sensörü tepkimenin verimini ölçerek sistemin doğru çalıştığını denetler.",
+      "system": "egzoz"
+    },
+    "adblue-deposu": {
+      "ad": "AdBlue deposu",
+      "kisa": "SCR sisteminin kullandığı üre çözeltisini (AdBlue) taşıyan ayrı plastik depo.",
+      "gorev": "AdBlue sıvısını saklar. Sıvı, dozaj ünitesi tarafından egzoza püskürtülür. Dolum ağzı genellikle mavi kapaklıdır ve yakıt ağzından ayrı bir yerdedir; böylece yanlış karışma önlenir.",
+      "nasil": "Depo içinde bir pompa modülü, seviye ölçer ve soğukta sıvının donmasını önleyen ısıtıcı bulunur. AdBlue, suyla karıştırılmış yüzde 32,5'lik saf üre çözeltisidir ve yaklaşık -11 °C'de donar. Tüketim tipik olarak yakıt tüketiminin yüzde birkaçı kadardır. Seviye azaldığında gösterge panelinde uyarı çıkar; sıvı biterse geri sayım başlar ve sayım sonunda sistem, sıvı eklenene kadar motorun yeniden çalıştırılmasını engeller.",
+      "belirtiler": [
+        "Düşük AdBlue seviyesi uyarısı ve kalan menzil geri sayımı",
+        "Sıvı eklenmesine rağmen uyarının kalması (sensör ya da pompa arızası)",
+        "Soğukta ısıtıcı arızası, SCR sistem hatası",
+        "Deponun altında ya da çevresinde beyaz kristal birikinti (sızıntı)"
+      ],
+      "bakim": "Seviye uyarıda ve düzenli servis aralıklarında kontrol edilmeli, yalnızca standarda uygun AdBlue eklenmelidir. Yakıt deposuna AdBlue ya da AdBlue deposuna dizel kesinlikle konmamalıdır; hatalı doldurma olduysa motoru çalıştırmadan servise başvurulmalıdır. Sıvı ciltte tahriş yapabilir, taşarsa su ile yıkanmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Üre çözeltisi ISO 22241 standardıyla tanımlanır. Depo hacmi tipik olarak 10–20 litre civarındadır. Sıvı yüksek sıcaklıkta uzun süre bekletilirse bozulabilir; raf ömrü bu yüzden sınırlıdır.",
+      "system": "egzoz"
+    },
+    "adblue-dozaj-unitesi": {
+      "ad": "AdBlue dozaj ünitesi",
+      "kisa": "AdBlue'yu sıcak egzoz borusuna ince bir sprey olarak püskürten enjektör.",
+      "gorev": "SCR katalizörünün önünde, egzoz akımına ölçülü miktarda AdBlue püskürtür. Miktar NOx değerine göre ayarlanır; az verilirse NOx temizlenmez, fazla verilirse amonyak dışarı kaçar.",
+      "nasil": "Depodan hortumla gelen sıvı, ünitedeki valf açıldığında basınç altında sprey olarak boruya girer. Kontrol ünitesi motor yükü, egzoz sıcaklığı ve NOx sensörü değerleriyle dozajı hesaplar. Ünite sıcak egzozdan etkilendiği için soğutma kanatçıklarıyla korunur; motor durunca hattı donma ve kristalleşmeye karşı boşaltılır.",
+      "belirtiler": [
+        "SCR hata lambası, NOx yüksek uyarısı",
+        "Püskürtme deliğinde kristal birikimi (tıkanma)",
+        "AdBlue tüketimi çok az ya da çok fazla",
+        "Egzozdan keskin amonyak kokusu"
+      ],
+      "bakim": "Düzenli bakım gerektirmez. Püskürtme ucu zamanla kristalleşebilir; temizlik ya da değişim yetkili serviste yapılmalı, standart dışı sıvı kullanılmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Üre sıcak egzozda önce su kaybedip isosiyanik aside, sonra amonyağa dönüşür; bu nedenle enjektör ile katalizör arasında yeterli uzunlukta düz boru bulunur. Düşük egzoz sıcaklığında (tipik olarak yaklaşık 180 °C altı) üre birikinti yapacağından dozaj durdurulur.",
+      "system": "egzoz"
+    },
+    "nox-sensoru": {
+      "ad": "NOx sensörü",
+      "kisa": "Egzozdaki azot oksit miktarını ölçen, SCR sisteminin gözü olan sensör.",
+      "gorev": "SCR katalizörünün önünde ve arkasında NOx miktarını ölçer. Öndeki sensör ne kadar AdBlue verileceğini belirlemeye yardım eder, arkadaki sensör katalizörün işini ne kadar iyi yaptığını doğrular.",
+      "nasil": "Sensör, seramik bir elemanda NOx moleküllerini ayrıştırıp oluşan oksijen iyonu akımını ölçer. Sıcak boruda duran sensörün yanında, elektroniği koruyan ayrı bir kutu bulunur. Kontrol ünitesi iki sensörün farkından SCR verimini hesaplar; verim yetersizse hata verir.",
+      "belirtiler": [
+        "NOx sensörü ya da SCR verimi hata lambası",
+        "Çalıştırma sınırlaması uyarısı ve geri sayım",
+        "AdBlue tüketiminde bozulma",
+        "Emisyon testinde başarısızlık"
+      ],
+      "bakim": "Bakım gerektirmez, arızalanırsa değiştirilir. Sensör sıcakken sökülmemeli, seramik ucuna yağ ya da gres bulaştırılmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Sensör, seramik ısıtıcısıyla yaklaşık 800 °C çalışma sıcaklığına ulaşır; ısınması birkaç dakika sürer. Ölçüm aralığı birkaç ppm'den binlerce ppm'e kadardır (ppm: milyonda bir). Ön ve arka sensör aynı tiptedir; konumlarına göre kontrol ünitesi tarafından tanımlanır.",
+      "system": "egzoz"
+    }
+  }
+}

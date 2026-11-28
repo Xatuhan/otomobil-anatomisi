@@ -99,5 +99,5 @@ export function createSheet(container, handlers) {
     container.scrollTop = 0;
   }
 
-  return { showIntro, showPart };
+  return { showIntro, showPart, clear: () => clear(inner) };
 }

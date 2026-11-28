@@ -1,0 +1,145 @@
+{
+  "system": "lpg",
+  "parts": {
+    "lpg-tanki": {
+      "ad": "LPG tankı",
+      "kisa": "Sıvılaştırılmış petrol gazını (LPG) basınç altında taşıyan, genellikle stepne yuvasına yerleştirilen simit biçimli çelik tank.",
+      "gorev": "LPG'yi sıvı hâlde depolar. Simit (toroidal) biçimi, stepne yuvasına sığarak bagaj hacmini korur. Dolum sırasında tank hacminin en fazla yaklaşık yüzde 80'i doldurulur.",
+      "nasil": "LPG (propan ve bütan karışımı) tankın içinde, kendi buhar basıncıyla sıvı hâlde bekler; bu basınç sıcaklığa göre tipik olarak yaklaşık 5–10 bar civarındadır. Tankın üstündeki çoklu valf dolumu, çıkışı ve seviye ölçümünü yönetir. Yüzde 80 sınırı, sıcakta sıvının genleşerek tankı tamamen doldurmasını ve basıncın tehlikeli biçimde yükselmesini önlemek için bırakılan boşluktur.",
+      "belirtiler": [
+        "Tank ya da bağlantı çevresinde gaz kokusu (LPG kokusuz olduğu için kokulandırıcı katılır)",
+        "Gösterge seviyesi tutarsız, dolumda beklenenden az gaz alınıyor",
+        "Tank gövdesinde pas, ezik ya da çizik",
+        "Tank bağlama kayışlarında gevşeme, aracın altından takırtı"
+      ],
+      "bakim": "Tank belirli aralıklarla yasal düzenlemeye göre muayene ve basınç testinden geçirilmeli, süresi dolan tank kullanılmamalıdır. Bağlama kayışları ve bağlantılar periyodik kontrol edilmeli, tank hiçbir zaman yüzde 80'in üstünde doldurulmamalıdır. Gaz kokusunda araç açık alanda durdurulup motor kapatılmalı, ateşten uzak durulmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tank, taşıdığı basıncın birkaç katına dayanacak kalınlıkta çelikten üretilir; etiketinde seri numarası, hacim, test basıncı ve üretim tarihi yazar. Tipik toplam hacim 40–60 litre civarındadır; yüzde 80 sınırında kullanılabilir hacim buna göre azalır. Benzinden fark olarak LPG'nin enerji yoğunluğu hacimce düşüktür, bu nedenle aynı mesafe için daha çok litre tüketilir."
+    },
+    "multivalf": {
+      "ad": "Multivalf (çoklu valf)",
+      "kisa": "LPG tankının üzerinde dolumu, gaz çıkışını, seviye ölçümünü ve emniyeti bir arada sağlayan valf grubu.",
+      "gorev": "Gaz akışını ve emniyet işlevlerini tek gövdede toplar: dolum valfi, yüzde 80 dolum sınırlayıcı, çıkış solenoid valfi, aşırı akış valfi ve seviye sensörü. Arıza ya da kazada gazın kontrolsüz çıkmasını engeller.",
+      "nasil": "Dolum sırasında şamandıralı mekanizma sıvı seviyesi yüzde 80'e ulaşınca dolum yolunu kapatır. Motor çalışırken solenoid valf elektrikle açılır, gaz sıvı fazda hatta çıkar; kontak kapanınca ya da motor duruncaya kadar yay valfi kapatır. Hatta bir kopma olursa aşırı akış valfi, akış ani artınca kendiliğinden kapanarak tüm gazın boşalmasını önler. Sıcaklıkla basınç tehlikeli seviyeye çıkarsa emniyet valfi ya da termal sigorta açılır.",
+      "belirtiler": [
+        "Dolum yüzde 80'e gelmeden ya da hiç durmuyor",
+        "Gaz kesiliyor, araç benzine geçiyor ve gaza dönmüyor",
+        "Valf çevresinde gaz kokusu ya da buz tutma",
+        "Yakıt seviye göstergesi hatalı"
+      ],
+      "bakim": "Valf grubunun sızdırmazlığı her bakımda sabunlu su ya da gaz dedektörüyle kontrol edilmeli, söküm ve onarım yalnızca yetkili LPG servisinde yapılmalıdır. Valf grubu tank muayenesiyle birlikte yasal düzenlemeye göre denetlenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Aşırı akış valfi, normal çekişin üzerinde bir debi algıladığında kapanacak şekilde ayarlanmıştır; yeniden açılması için akışın kesilmesi ve basınçların eşitlenmesi gerekir. Emniyet valfi tipik olarak tankın test basıncının altında bir basınçta açılır. LPG kokusuz olduğu için üreticiler gaza karakteristik kokulandırıcı katar; kaçak böylece fark edilir."
+    },
+    "lpg-dolum-agzi": {
+      "ad": "LPG dolum ağzı",
+      "kisa": "Pompadaki tabancanın bağlandığı, arka tampon altında bulunan pirinç dolum rakoru.",
+      "gorev": "LPG'nin tanka doldurulduğu bağlantı noktasıdır. İstasyondaki tabanca bu ağıza kilitlenerek sızdırmaz bir bağlantı kurar; gaz borudan çoklu valfe iletilir.",
+      "nasil": "Ağız bir geri dönüşsüz valf içerir; tabanca takılıp basınç uygulanınca açılır, çıkarılınca kapanır ve gazı içeride tutar. Ülkeden ülkeye farklı tabanca standartları (ör. bağlantı çapı ve diş tipi) kullanıldığından seyahatlerde adaptör gerekebilir. Dolum hortumu çoklu valfin dolum girişine kadar bakır boruyla taşınır.",
+      "belirtiler": [
+        "Dolum sırasında ağız çevresinde gaz kaçağı sesi ya da buz",
+        "Tabanca kilitlenmiyor, dolum başlamıyor",
+        "Ağız dişlerinde ya da contasında hasar",
+        "Dolum sonrası kaçak ve gaz kokusu"
+      ],
+      "bakim": "Dolumdan önce ağız çevresi temizlenmeli, conta ve toz kapağı kontrol edilmelidir. Sıkma ve dolum sırasında motor kapalı olmalı, çevrede ateş ve kıvılcım kaynağı bulunmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Ağız tipik olarak pirinçten yapılır ve kıvılcım çıkarmayan bir malzemedir. Geri dönüşsüz valf, dolum tabancası çıkarıldığında hattaki basıncı içeride tutar. Dolum bitip tabanca sökülürken küçük miktarda gazın çıkması normaldir."
+    },
+    "lpg-hatti": {
+      "ad": "LPG hattı (bakır boru)",
+      "kisa": "Tank ile motor bölmesi arasında LPG'yi taşıyan ve taban altından geçen ince bakır borular.",
+      "gorev": "Tanktaki sıvı LPG'yi çoklu valfin çıkışından motor bölmesindeki redüktöre iletir. Ayrıca dolum ağzından tanka gelen dolum hattını da taşır.",
+      "nasil": "Borular bakırdan ve çok kısa bağlantıyla yapılır; bakır esnek olduğu için tamponlama ve yol titreşimine dayanır. Hat, araç tabanında ısıdan ve darbeden korunacak biçimde klipslerle sabitlenir. Boru, tanktan redüktöre sıvı hâlde yaklaşık 5–10 bar tank basıncıyla LPG taşır; gaz hâline geçiş redüktörde olur.",
+      "belirtiler": [
+        "Taban altında gaz kokusu",
+        "Boru üzerinde kırılma, ezilme ya da sürtme izi",
+        "Gaz tüketimi aniden artıyor",
+        "Boru bağlantılarında buzlanma ya da ıslak görünüm"
+      ],
+      "bakim": "Hat güzergâhı her bakımda gözle ve sızdırmazlık için sabunlu suyla ya da gaz dedektörüyle kontrol edilmeli, klips ve koruma kılıfları yerinde olmalıdır. Hatta çarpma ya da sürtme izi görülürse parça değiştirilmelidir; onarım yapılmaz. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Boru tipik olarak yaklaşık 6–8 mm dış çaplı bakırdır; bağlantılar sıkıştırmalı rakorlarla yapılır. Hat, egzozdan ve hareketli parçalardan güvenli mesafede tutulmalıdır. Araç kazaya karıştığında hattın kopması, çoklu valfteki aşırı akış valfi sayesinde gaz tahliyesini sınırlar."
+    },
+    "lpg-reduktoru": {
+      "ad": "Redüktör (buharlaştırıcı)",
+      "kisa": "Sıvı LPG'yi motor suyunun ısısıyla buharlaştırıp basıncını motorun kullanacağı seviyeye düşüren cihaz.",
+      "gorev": "Sıvı hâldeki LPG'yi gaza çevirir ve tank basıncını düşük, sabit bir çalışma basıncına indirir. Böylece sıralı gaz enjeksiyonu için kararlı gaz basıncı sağlanır.",
+      "nasil": "Sıvı LPG, redüktörün içine girdikçe basıncı düşer ve soğur; sıvının gaza dönüşmesi ısı ister. Bu ısıyı motor soğutma suyu verir; redüktörün üzerindeki iki hortum sıcak suyu getirir ve geri götürür. Isıtma olmazsa redüktör donar, gaz akışı kesilir. Diyafram ve yay, çıkış basıncını sabit tutar.",
+      "belirtiler": [
+        "Gazda çekiş kaybı, özellikle soğukta ya da yüksek yükte",
+        "Redüktör çevresinde buz ya da kırağı",
+        "Soğutma suyu seviyesinin düşmesi (diyafram ya da bağlantı sızdırması)",
+        "Rölantide dalgalanma, gazda çalışma sırasında stop"
+      ],
+      "bakim": "Redüktör filtresi ve diyaframı üretici aralıklarında değiştirilmeli, içinde birikmiş yağlı artıkların tahliyesi servis tarafından yapılmalıdır. Soğutma suyu seviyesi ve hortum bağlantıları kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Redüktör çıkış basıncı tipik olarak atmosfer basıncının yaklaşık 1–2 bar üstündedir. Isıtma devresi, motor bölmesindeki ısıtıcı devresine paralel bağlanır. Soğutma suyu devresine hava girerse ısıtma yetersiz kalabilir; yeterince ısınmamış motorda araç benzinle çalışmaya devam eder."
+    },
+    "gaz-faz-filtresi": {
+      "ad": "Gaz faz filtresi",
+      "kisa": "Buharlaştırıcıdan çıkan gazdaki kir, yağ ve artıkları süzen filtre.",
+      "gorev": "Gazdaki mikroskobik katı parçacıkları ve yağlı kalıntıları tutarak enjektör rampasını ve enjektörlerin hassas valflerini korur.",
+      "nasil": "Gaz filtre gövdesinden geçerken kâğıt ya da keçe eleman kirleri tutar. Filtre redüktörün hemen çıkışında, enjektör rampasından önce bulunur.",
+      "belirtiler": [
+        "Gazda güç kaybı, yokuşta ya da hızlanırken tekleme",
+        "Gazın yakıt tüketiminin artması",
+        "Filtre ya da bağlantılarında yağlı kalıntı",
+        "Motor gazda çalışırken sık sık benzine geçiyor"
+      ],
+      "bakim": "Filtre üretici aralıklarında (tipik olarak 10 000–20 000 km civarı) değiştirilmelidir; yağlı artık ya da kirlilik varsa daha sık. Değişimden sonra bağlantılar sızdırmazlık için kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Filtre inceliği tipik olarak birkaç mikrometredir. Kirli filtre, enjektörlere giden gaz basıncını düşürür; bu durum kontrol ünitesi tarafından ölçülür ve karışım zenginleştirilerek telafi edilmeye çalışılır, tüketim artar."
+    },
+    "lpg-enjektor-rampasi": {
+      "ad": "LPG enjektör rampası",
+      "kisa": "Her silindirin emme kanalına ayrı gaz püskürten, elektronik kumandalı küçük enjektör bloğu.",
+      "gorev": "Gazı silindirlerin emme kanalına sıralı olarak (her silindire ayrı, doğru zamanda) püskürtür. Sıralı gaz enjeksiyonu, karışımı silindir başına ayarlayarak güç ve temiz yanma sağlar.",
+      "nasil": "Rampa dört gaz enjektörünü bir arada taşır; her enjektörden bir hortum, emme manifoldundaki bir meme deliğine gider. LPG beyni, benzin enjektörü sinyalini dinleyerek aynı süreyi gaz enjektörlerine uygular. Böylece benzin enjektörleri devre dışı kalırken yakıt dozajı, motorun bildiği düzende gazla sağlanır.",
+      "belirtiler": [
+        "Gazda silindir tekleme, rölantide düzensizlik",
+        "Gazda güç kaybı, benzine göre belirgin yakıt farkı",
+        "Enjektör sesinde değişiklik ya da bir enjektörün hiç çalışmaması",
+        "Gaz hortumlarında çatlak ya da kaçak"
+      ],
+      "bakim": "Gaz filtresi zamanında değiştirilmeli, hortumlar ve memeler çatlak ve kaçak için kontrol edilmelidir. Enjektör temizliği ve ayarı yalnızca yetkili LPG servisinde yapılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Gaz enjektörleri tipik olarak yaklaşık 1–2 bar gaz basıncıyla çalışır ve milisaniye mertebesinde açılıp kapanır. Her silindirin hortumunun uzunluğu birbirine yakın tutulur ki gazın silindire varış süresi eşit olsun. Rampa üzerindeki bağlantı elemanları sızdırmaz olmalıdır; bir hortum gevşediğinde gaz emme kanalı yerine motor bölmesine kaçabilir."
+    },
+    "map-sensoru": {
+      "ad": "MAP sensörü (emme basıncı sensörü)",
+      "kisa": "Emme manifoldundaki basıncı ve gaz basıncını ölçen, LPG beynine bilgi veren sensör.",
+      "gorev": "LPG beynine motor yükünü ve gaz basıncını bildirir. Beyin bu bilgiyle, gaz basıncının manifold basıncına göre doğru farkta olup olmadığını ve ne kadar gaz verileceğini belirler.",
+      "nasil": "Sensörün iki hortumu vardır: biri emme manifolduna, diğeri enjektör rampasındaki gaz hattına bağlıdır. İçindeki basınç ölçer iki basıncı elektrik sinyaline çevirir. Beyin gaz basıncı ile manifold basıncının farkını izler; fark azalırsa gaz yetersiz akıyor demektir ve süre uzatılarak dengelenir.",
+      "belirtiler": [
+        "Gazda güç kaybı ya da hızlanırken tekleme",
+        "Gaz tüketiminde belirgin artış",
+        "Sensör hortumlarında çatlak ya da kaçak",
+        "LPG beyni hata göstergesi, sık benzine geçiş"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; hortumların kaçak ve tıkanıklık için kontrolü yeterlidir. Arızalıysa değiştirilir, tamir edilmez. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "MAP, mutlak manifold basıncı anlamına gelir (Manifold Absolute Pressure). Sensör çıkışı tipik olarak 0–5 V arasında basınçla orantılı bir gerilimdir. Çift girişli tipte tek gövde hem manifold hem gaz basıncını ölçer."
+    },
+    "lpg-beyni": {
+      "ad": "LPG beyni (kontrol ünitesi)",
+      "kisa": "Benzin enjektörü sinyalini dinleyip gaz enjektörlerini yöneten, yakıt geçişini kontrol eden elektronik kutu.",
+      "gorev": "Motor beynini bozmadan gaz enjeksiyonunu yönetir: benzin enjektörlerinin açık kalma süresini ölçer, buna uygun gaz süresini hesaplar, redüktör sıcaklığı ve gaz basıncına göre düzeltir ve benzin-gaz geçişini uygun anda yapar.",
+      "nasil": "Beyin, benzin enjektör sinyalini dinler ve gaz enjektörlerine eşdeğer süre hesaplar. Motor soğukken benzinle çalıştırılır; redüktör sıcaklığı yeterli seviyeye çıkınca (ve devir koşulları uygunsa) beyin gaza geçer. Gaz bittiğinde, redüktör donduğunda ya da hata olduğunda otomatik olarak benzine döner. Geçiş sırasında motorun kesintisiz çalışmasına dikkat edilir.",
+      "belirtiler": [
+        "Araç gaza geçmiyor, sürekli benzinde çalışıyor",
+        "Geçişlerde çekiş kaybı, silkelenme ya da kısa süreli tekleme",
+        "Gösterge anahtarında hata göstergesi, ışık yanıp sönüyor",
+        "Gaz tüketiminde belirgin artış"
+      ],
+      "bakim": "Beyin ayarı (kalibrasyon) yalnızca yetkili LPG servisinde, uygun yazılımla yapılmalıdır; kullanıcının müdahale etmesi motor hasarına yol açabilir. Bağlantı soketleri kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Gazın benzine göre enerji içeriği ve oktan sayısı farklı olduğundan beyin, çıkış süresi katsayılarını yakıt haritasında tutar. Gaz soğuk ve ıslak çalıştığında silindir sıcaklıkları değişir, bu nedenle supap ve buji koşulları benzinli çalışmaya göre daha zorludur; LPG'ye uygun supap oturağı ve buji kullanılması önerilir."
+    },
+    "yakit-secim-anahtari": {
+      "ad": "Yakıt seçim anahtarı",
+      "kisa": "Gösterge paneline monte edilen, gaz ile benzin arasında geçişi gösteren ve seçtiren anahtar.",
+      "gorev": "Sürücünün yakıtı manuel seçmesini sağlar ve LPG seviyesini gösterge ışıklarıyla bildirir. Araç benzinle çalıştırıldıktan sonra uygun koşulda gaza geçer; sürücü isterse sadece benzini seçebilir.",
+      "nasil": "Anahtar üzerindeki düğme yakıt modunu seçtirir; ışıklar tank doluluğunu ve hangi yakıtın kullanıldığını gösterir. Standart davranış şöyledir: soğuk motor önce benzinle çalışır, redüktör ısındığında sistem gaza geçer ve sürücü ışıklardan durumu izler. Gaz bitince ya da hata olunca sistem benzine döner ve anahtar uyarı verir; bu geçişte kısa bir çekiş değişimi hissedilebilir.",
+      "belirtiler": [
+        "Işıklar yanmıyor ya da sürekli yanıp sönüyor",
+        "Düğme basıldığında yakıt değişmiyor",
+        "Seviye göstergesi gerçek doluluğu göstermiyor",
+        "Gaza hiç geçilmiyor"
+      ],
+      "bakim": "Düzenli bakım gerektirmez. Anahtar bağlantısı gevşerse ya da ışıklar tutarsız davranırsa beyin ve çoklu valf seviye sensörü de kontrol edilmelidir. Uzun süre gaz kullanılmasa bile ara sıra gazla çalıştırmak, valf ve contaların kurumasını önler. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Seviye ışıkları tipik olarak dört kademelidir ve çoklu valftaki şamandıra sensörünün direnç değerinden beslenir. Bu değer ölçülür, yaklaşık yüzde değere çevrilir ve beyin tarafından göstergeye yazılır; sensör tankın simit biçiminden dolayı doğrusal olmayabilir, bu nedenle gösterge yalnızca yaklaşık bir değerdir."
+    }
+  }
+}

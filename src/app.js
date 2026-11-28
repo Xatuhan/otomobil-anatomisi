@@ -94,6 +94,16 @@ export async function startApp() {
     el('button', { role: 'tab', dataset: { tab: 'katalog' }, on: { click: () => setTab('katalog') } }, 'Katalog'),
   );
   stage.append(tabs);
+  const TAB_LABELS = {
+    arac: ['Parça bilgisi', 'Katalog'],
+    atolye: ['Çevrim ve parça', 'Parçalar'],
+    ariza: ['Gösterge ve olaylar', 'Arızalar'],
+  };
+  function setTabLabels(mode) {
+    const [a, b] = TAB_LABELS[mode];
+    tabs.children[0].textContent = a;
+    tabs.children[1].textContent = b;
+  }
   function setTab(t) {
     stage.dataset.tab = t;
     for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.tab === t));
@@ -113,7 +123,17 @@ export async function startApp() {
     toastTimer = setTimeout(() => (toast.hidden = true), 2200);
   }
 
-  const catalog = createCatalog(catalogEl, {
+  // Her mod kendi kabında çizilir; araç bileşenlerinin kabı mod değişince yalnızca gizlenir.
+  const catHost = el('div');
+  const catModeHost = el('div', { hidden: true });
+  const sheetHost = el('div');
+  const sheetModeHost = el('div', { hidden: true });
+  clear(catalogEl).append(catHost, catModeHost);
+  clear(sheetEl).append(sheetHost, sheetModeHost);
+  const status = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
+  document.body.append(status);
+
+  const catalog = createCatalog(catHost, {
     onSelect: (info, opts) => select(info, { frame: !!opts?.fromCatalog }),
     onToggleSystem: (sys) => {
       if (state.hidden.has(sys)) state.hidden.delete(sys);
@@ -124,7 +144,7 @@ export async function startApp() {
     },
   });
 
-  const sheet = createSheet(sheetEl, {
+  const sheet = createSheet(sheetHost, {
     onToggle: (info) => {
       assembly.toggleInfo(info);
       viewer?.requestRender();
@@ -169,8 +189,9 @@ export async function startApp() {
   if (!viewer) toolbar.setEnabled(false);
 
   // ── Seçim ────────────────────────────────────────────────────────
+  let picker = null;
   if (viewer) {
-    const picker = createPicker(viewer, registry);
+    picker = createPicker(viewer, registry);
     picker.onPick((partId) => {
       if (state.mode !== 'arac') return;
       const info = partId ? registry.get(partId).info : null;
@@ -241,6 +262,7 @@ export async function startApp() {
     if (frame && parts.length && viewer) viewer.frameObject(parts.map((p) => p.object));
     if (updateHash) syncHash();
     refresh();
+    if (state.selected) status.textContent = `Seçildi: ${contentOf(state.selected)?.ad ?? state.selected}`;
   }
 
   function setVariant(v, { updateHash = true } = {}) {
@@ -292,20 +314,41 @@ export async function startApp() {
     modeApi = null;
     state.mode = mode;
     tooltip.hidden = true;
+    picker?.setEnabled(mode === 'arac');
+    setTabLabels(mode);
+    clear(catModeHost);
+    clear(sheetModeHost);
+    const isCar = mode === 'arac';
+    catHost.hidden = !isCar;
+    sheetHost.hidden = !isCar;
+    catModeHost.hidden = isCar;
+    sheetModeHost.hidden = isCar;
     if (updateHash) syncHash();
-    if (mode === 'arac') {
+    if (isCar) {
       root.visible = true;
-      $('toolbar').hidden = false;
+      setBand(true);
       viewportEl.querySelector('.titleblock')?.removeAttribute('hidden');
       select(state.selected, { updateHash: false });
       viewer?.setView('izometrik');
       return;
     }
-    clear(catalogEl);
-    clear(sheetEl);
+    // Atölye ve laboratuvar kendi görünümünü kurar; araçtaki söküm/parçalama/gizleme sıfırlanır.
+    assembly.resetAll();
+    toolbar.setExplode(0);
+    state.hidden.clear();
+    assembly.setHiddenSystems(state.hidden);
     loader.hidden = false;
     loader.textContent = 'Bölüm yükleniyor…';
-    const mod = mode === 'atolye' ? await import('./workshop/workshop.js') : await import('./faults/lab.js');
+    let mod;
+    try {
+      mod = mode === 'atolye' ? await import('./workshop/workshop.js') : await import('./faults/lab.js');
+    } catch {
+      if (token !== modeToken) return;
+      loader.hidden = true;
+      say('Bölüm yüklenemedi; bağlantınızı kontrol edip yeniden deneyin.');
+      setMode('arac');
+      return;
+    }
     if (token !== modeToken) return;
     loader.hidden = true;
     modeApi = mod.mount({
@@ -314,9 +357,22 @@ export async function startApp() {
       assembly,
       vehicleRoot: root,
       variant: state.variant,
-      els: { catalog: catalogEl, sheet: sheetEl, toolbar: $('toolbar'), viewport: viewportEl, titleblock: viewportEl.querySelector('.titleblock') },
+      els: {
+        catalog: catModeHost,
+        sheet: sheetModeHost,
+        setBand,
+        viewport: viewportEl,
+        titleblock: viewportEl.querySelector('.titleblock'),
+      },
       say,
     });
+  }
+
+  /** Alt araç bandını gösterir/gizler; gizliyken sahne o alanı da kullanır. */
+  function setBand(on) {
+    $('toolbar').hidden = !on;
+    viewportEl.classList.toggle('no-band', !on);
+    viewer?.requestRender();
   }
 
   // ── Adres çubuğu ─────────────────────────────────────────────────

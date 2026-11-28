@@ -16,6 +16,7 @@ export function createAssembly(registry) {
   let ghost = new Set();
   let tint = new Map();
   let hidden = new Set();
+  const offsets = new Map(); // geçici öteleme (ör. titreşim): hedefe eklenir, yumuşatılmaz
   const target = new Vector3();
 
   function active(p) {
@@ -32,6 +33,8 @@ export function createAssembly(registry) {
       out.y += p.detach[1];
       out.z += p.detach[2];
     }
+    const o = offsets.get(p.id);
+    if (o) out.add(o);
     return out;
   }
 
@@ -46,6 +49,7 @@ export function createAssembly(registry) {
       if (!o.isMesh) return;
       const base = (o.userData.baseMaterial ??= o.material);
       o.material = kind ? tintOf(base, kind) : ghosted ? ghostOf(base) : base;
+      o.userData.ghosted = ghosted; // seçim ışını hayalet parçalardan geçer
     });
   }
 
@@ -97,6 +101,21 @@ export function createAssembly(registry) {
     toggleGroup(group) {
       return toggleMembers(registry.all().filter((p) => p.group === group));
     },
+    /** Bilgi kaydındaki parçaları açıkça söker (true) ya da takar (false). */
+    setInfoDetached(info, on) {
+      for (const p of registry.byInfo(info).filter(active)) {
+        if (on) detached.add(p.id);
+        else detached.delete(p.id);
+      }
+    },
+    /** Geçici öteleme; null kaldırır. Titreşim gibi her karede değişen etkiler için. */
+    setOffset(id, vec) {
+      if (vec) offsets.set(id, vec.clone());
+      else offsets.delete(id);
+    },
+    clearOffsets() {
+      offsets.clear();
+    },
     isInfoDetached(info) {
       const m = registry.byInfo(info).filter(active);
       return m.length > 0 && m.every((p) => detached.has(p.id));
@@ -133,6 +152,10 @@ export function createAssembly(registry) {
         const pos = p.object.position;
         if (pos.distanceToSquared(target) < EPS * EPS) {
           if (!pos.equals(target)) pos.copy(target);
+          continue;
+        }
+        if (offsets.has(p.id)) {
+          pos.copy(target); // titreşim yumuşatılmadan uygulanır
           continue;
         }
         pos.lerp(target, k);

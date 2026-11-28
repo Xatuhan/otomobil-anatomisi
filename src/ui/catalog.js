@@ -81,7 +81,7 @@ export function createCatalog(container, { onSelect, onToggleSystem }) {
           el('div', { class: 'sys-head' }, el('h2', { text: sys.ad }), el('span', { class: 'count', text: String(items.length) }), toggle),
           el(
             'ul',
-            { class: 'rows', role: 'listbox', 'aria-label': sys.ad },
+            { class: 'rows', 'aria-label': sys.ad },
             items.map((e) =>
               el(
                 'li',
@@ -90,8 +90,7 @@ export function createCatalog(container, { onSelect, onToggleSystem }) {
                   'button',
                   {
                     class: 'row' + (e.detached ? ' is-off' : ''),
-                    role: 'option',
-                    'aria-selected': String(e.info === selected),
+                    'aria-current': e.info === selected ? 'true' : null,
                     dataset: { info: e.info },
                     on: { click: () => onSelect(e.info, { fromCatalog: true }) },
                   },

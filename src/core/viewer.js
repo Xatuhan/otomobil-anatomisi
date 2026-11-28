@@ -108,12 +108,15 @@ export function createViewer(canvas, { onContextLost } = {}) {
   let last = 0;
   let frames = 0;
   let camTween = null;
+  const PROBE_FRAMES = 24;
+  const probe = { n: 0, sum: 0 };
 
   function resize() {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
-    if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
+    const pr = renderer.getPixelRatio();
+    if (canvas.width !== Math.floor(w * pr) || canvas.height !== Math.floor(h * pr)) {
       renderer.setSize(w, h, false);
     }
     camera.aspect = w / h;
@@ -130,6 +133,11 @@ export function createViewer(canvas, { onContextLost } = {}) {
     for (const fn of animators) if (fn(dt)) keep = true;
     renderer.render(scene, camera);
     frames++;
+    // Uyarlanır kalite: ilk sürekli karelerde ortalama kare süresi 1/30 s'yi aşarsa piksel oranını düşür.
+    if (probe.n < PROBE_FRAMES && last && dt < 0.1) {
+      probe.sum += dt;
+      if (++probe.n === PROBE_FRAMES && probe.sum / PROBE_FRAMES > 1 / 30) lowerQuality();
+    }
     if (keep) raf = requestAnimationFrame(frame);
     else last = 0;
   }
@@ -148,9 +156,10 @@ export function createViewer(canvas, { onContextLost } = {}) {
     return true;
   }
 
-  function flyTo(position, target, dur = 0.7) {
+  function flyTo(position, target, dur = 0.7, immediate = false) {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
+    if (reduce || immediate) {
+      camTween = null;
       camera.position.copy(position);
       controls.target.copy(target);
       requestRender();
@@ -167,11 +176,11 @@ export function createViewer(canvas, { onContextLost } = {}) {
     requestRender();
   }
 
-  function setView(name, distance = 9.2) {
+  function setView(name, distance = 9.2, immediate = false) {
     const v = VIEWS[name] ?? VIEWS.izometrik;
     const dir = new Vector3(...v.dir).normalize();
     const target = new Vector3(...v.target);
-    flyTo(target.clone().addScaledVector(dir, distance), target);
+    flyTo(target.clone().addScaledVector(dir, distance), target, 0.7, immediate);
   }
 
   const box = new Box3();
@@ -196,11 +205,17 @@ export function createViewer(canvas, { onContextLost } = {}) {
     flyTo(center.clone().addScaledVector(dir, dist), center.clone());
   }
 
-  /** Bir kökün altındaki her mesh'e teknik resim kenar çizgisi ekler. */
+  /**
+   * Bir kökün altındaki her mesh'e teknik resim kenar çizgisi ekler.
+   * Aynı geometriyi paylaşan mesh'ler (ör. dört lastik) aynı kenar geometrisini paylaşır.
+   */
+  const edgeCache = new WeakMap();
   function addEdges(root, thresholdDeg = 32) {
     root.traverse((o) => {
       if (!o.isMesh || o.userData.noEdges || o.children.some((c) => c.userData.edge)) return;
-      const l = new LineSegments(new EdgesGeometry(o.geometry, thresholdDeg), EDGE);
+      let eg = edgeCache.get(o.geometry);
+      if (!eg) edgeCache.set(o.geometry, (eg = new EdgesGeometry(o.geometry, thresholdDeg)));
+      const l = new LineSegments(eg, EDGE);
       l.userData.edge = true;
       l.raycast = () => {};
       o.add(l);
@@ -248,10 +263,7 @@ export function createViewer(canvas, { onContextLost } = {}) {
   canvas.addEventListener('webglcontextlost', lost);
 
   resize();
-  setView('izometrik');
-  camera.position.copy(camTween.toP);
-  controls.target.copy(camTween.toT);
-  camTween = null;
+  setView('izometrik', 9.2, true);
 
   return {
     scene,
