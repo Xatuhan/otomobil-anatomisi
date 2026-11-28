@@ -111,7 +111,7 @@ merkezleri dims'e 1 cm içinde.
 
 Dosyalar: `src/models/cooling.js` (KISMEN YAZILDI — devam edin), `electrical.js`, `exhaust.js`,
 `climate.js`, `src/data/parts/cooling.json`, `electrical.json`, `exhaust.json`, `climate.json`,
-`tests/models/aux.test.js`.
+`tests/models/yardimci-sistemler.test.js`.
 cooling.js — sogutma: radyator (V.ALL, dims.radyator, 0.64×0.42), radyator-fani (V.ALL),
 su-pompasi (V.ICE, dims.suPompasiKasnagi), termostat (V.ICE), genlesme-kabi (V.ALL, M.sivi seviye),
 radyator-hortumlari (V.ICE).
