@@ -354,7 +354,7 @@ export function build(ctx) {
     variants: V.ALL,
     at: dashAt,
     meshes: [mesh(toLocal(buildDashboard(S), dashAt), M.plastik)],
-    detach: [-0.38, 0.3, 0],
+    detach: [-0.1, 0.55, 0],
     explode: [0.12, 0.36, 0],
   });
 
@@ -391,7 +391,7 @@ export function build(ctx) {
     variants: V.ALL,
     at: [0.80, 0.42, 0.22],
     meshes: [mesh(buildPedal(S, { padW: 0.044, padH: 0.125, offsetX: 0.015, tall: true }), M.celikKoyu)],
-    detach: [-0.3, 0.2, 0],
+    detach: [-0.35, -0.04, 0],
     explode: [0.15, 0.2, 0.12],
   });
 
@@ -402,7 +402,7 @@ export function build(ctx) {
     variants: V.ALL,
     at: [0.78, 0.44, 0.34],
     meshes: [mesh(buildPedal(S, { padW: 0.088, padH: 0.058, offsetX: -0.01 }), M.celikKoyu)],
-    detach: [-0.3, 0.2, 0],
+    detach: [-0.35, -0.04, 0],
     explode: [0.15, 0.2, 0.14],
   });
 
@@ -413,7 +413,7 @@ export function build(ctx) {
     variants: V.ICE,
     at: [0.78, 0.44, 0.46],
     meshes: [mesh(buildPedal(S, { padW: 0.062, padH: 0.058, offsetX: -0.01 }), M.celikKoyu)],
-    detach: [-0.3, 0.2, 0],
+    detach: [-0.35, -0.04, 0],
     explode: [0.15, 0.2, 0.16],
   });
 

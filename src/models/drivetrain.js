@@ -18,7 +18,7 @@ const HALF = Math.PI / 2;
 
 const GRUP = 'sanziman-takimi';
 /** Şanzıman takımı bir bütün olarak sökülür (mars-motoru ile aynı vektör: aşağı ve sola). */
-const SOK = [0, -0.25, 0.45];
+const SOK = [0.2, -0.3, 0.12]; // öne-aşağı: sol ön teker göbeğine çarpmasın
 
 // Yerel ölçüler
 const Z_CAN = [0.088, 0.2155]; // çan gövdesi (debriyaj haznesi)

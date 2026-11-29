@@ -1033,8 +1033,8 @@ export function build(ctx) {
     variants: V.ALL,
     at: [0, 0.65, 0],
     meshes: [mesh(toLocal(lightGeo, [0, 0.65, 0]), M.celik), mesh(toLocal(darkGeo, [0, 0.65, 0]), M.celikKoyu)],
-    detach: [0, 0, 0],
-    explode: [0, 0, 0],
+    detach: [0, 0.95, 0],
+    explode: [0, 0.3, 0],
   });
 
   // 2. Tavan (+ köpekbalığı yüzgeci anten) — 1 mesh

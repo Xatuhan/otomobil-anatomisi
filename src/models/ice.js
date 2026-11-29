@@ -668,7 +668,7 @@ export function build(ctx) {
     part({
       id: 'motor-takozu-arka', info: 'motor-takozu', system: 'motor', variants: V.ICE, at,
       meshes: meshes(at, [[rod, M.aluminyum], [rub, M.kaucuk]]),
-      detach: [0, -0.12, 0], explode: [-0.2, -0.1, 0],
+      detach: [0, -0.3, 0], explode: [-0.2, -0.1, 0],
     });
   }
 

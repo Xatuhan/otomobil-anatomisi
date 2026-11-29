@@ -499,7 +499,7 @@ export function build(ctx) {
       variants: V.ALL,
       at: [REAR_SPRING_X, 0.40, side * REAR_SPRING_Z],
       meshes: [mesh(rearSpringGeo, M.celik)],
-      detach: [0, -0.30, side * 0.30],
+      detach: [0, -0.22, -side * 0.18],
       explode: [-0.20, 0.08, side * 0.32],
     });
   }
