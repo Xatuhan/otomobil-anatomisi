@@ -1,0 +1,177 @@
+{
+  "system": "ic",
+  "parts": {
+    "on-koltuk": {
+      "ad": "Ön koltuk",
+      "kisa": "Sürücü ve ön yolcuyu destekleyen, kızaklar üzerinde ayarlanabilen ve çarpışma güvenliğinin parçası olan koltuk.",
+      "gorev": "Uzun yolculuklarda omurgayı ve bacakları ergonomik olarak destekler, virajlarda yan yastıklarla gövdeyi sabit tutar. Arkadan çarpmalarda başlık (kafalık) yardımıyla boyun zedelenmesini (kamçı etkisi) önler.",
+      "nasil": "Yüksek dayanımlı çelik iskelet, şekillendirilmiş poliüretan sünger ve kumaş ya da deri döşemeden oluşur. Taban sacına cıvatalanan çift kızak rayı üzerinde ileri-geri kayar; sırtlık açısı ve yükseklik ayar mekanizmaları bulunur. Birçok araçta koltuğun dış yan sırtlığında göğüs kafesini koruyan yan hava yastığı da yer alır.",
+      "belirtiler": [
+        "Fren veya hızlanmada koltukta hafif ileri-geri oynama ve tıkırtı (aşınmış kızak kilidi)",
+        "Sırtlık ayarının kayması veya yükseklik kolunun tutmaması",
+        "Koltuk altından gelen hava yastığı veya emniyet kemeri uyarı lambası (gevşemiş koltuk altı soketi)"
+      ],
+      "bakim": "Koltuk başlığı üst kenarı başın tepe hizasına gelecek ve başa olabildiğince yakın olacak biçimde ayarlanmalıdır. Kızak raylarında bozuk para veya sert cisim birikmemesi kontrol edilmeli, yan hava yastıklı koltuklara uyumsuz kılıf takılmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Koltuk iskeleti yalnızca oturma ağırlığını değil, arkadan şiddetli bir çarpışmada yolcunun sırtıyla uyguladığı tonlarca anlık yükü de kırılmadan taşıyacak biçimde test edilir. Koltuk altı kablo demeti yan hava yastığı, emniyet kemeri tokası sensörü, ağırlık sensörü ve varsa ısıtma pedini besler."
+    },
+    "arka-koltuk": {
+      "ad": "Arka koltuk",
+      "kisa": "Arka yolcular için üç kişilik oturma alanı sunan, genellikle 60/40 oranında katlanabilen koltuk sırası.",
+      "gorev": "Arka yolculara güvenli oturma ve baş desteği sağlar; sırtlığı katlandığında bagaj hacmini genişletir. Aynı zamanda bagajdaki yüklerin ani frende kabine geçmesini engelleyen bir bariyer görevi görür.",
+      "nasil": "Arka taban yükseltisinin (yakıt deposu veya arka aks üstü) üzerine oturan minder ile gövde kilit mandallarına sabitlenen çelik çerçeveli sırtlıktan oluşur. Dış iki oturma yerinde çocuk koltuklarını doğrudan şasiye bağlayan ISOFIX demir kancaları ve arka sırtlıkta üst bağlantı (Top Tether) halkaları bulunur.",
+      "belirtiler": [
+        "Arka sırtlıktan bozuk yolda gelen tıkırtı (tam oturmamış katlama kilidi)",
+        "Emniyet kemeri tokalarının minderin altına kaçması",
+        "ISOFIX bağlantı noktalarının erişiminin engellenmesi"
+      ],
+      "bakim": "Katlanan arka sırtlık yerine kapatıldığında kilit mandalının tam oturduğu (kırmızı uyarı göstergesinin görünmediği) mutlaka doğrulanmalıdır; kilitlenmemiş sırtlık ani frende bagaj yüküyle öne savrulabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Arka koltuk sırtlığının içindeki çelik sac bölme, bagajdaki ağır eşyaların önden çarpışmada yolculara vurmasını önlemek üzere yüksek yüklere göre güçlendirilir. Üç başlık da kullanıldığında yolcu boyuna uygun yükseltilmelidir."
+    },
+    "emniyet-kemeri": {
+      "ad": "Emniyet kemeri",
+      "kisa": "Üç noktalı, ön gergili ve kuvvet sınırlayıcılı temel pasif güvenlik sistemi.",
+      "gorev": "Çarpışma veya ani frende yolcuyu koltukta sabit tutarak direksiyon, ön panel ve camlara çarpmasını ve araçtan fırlamasını önler. Hava yastıklarının doğru zamanlamayla etkili çalışması için temel koşuldur.",
+      "nasil": "B direğindeki makara (retraktör), normal kullanımda şeridi serbest bırakır; ancak ani yavaşlama veya hızlı çekme algıladığında mekanik bir sarkaç/santrifüj kilidi makarayı anında kilitler. Şiddetli bir çarpışmada piroteknik ön gergi (pretensioner) milisaniyeler içinde kemeri birkaç santimetre geri çekerek giysi bolluğunu alır. Ardından kuvvet sınırlayıcı (load limiter), burulma çubuğuyla şeridi kontrollü miktarda salarak göğüs kafesindeki basıncı güvenli sınırda tutar.",
+      "belirtiler": [
+        "Kemer şeridinde tüylenme, yırtık, kesik veya yanık izi",
+        "Bırakıldığında kemerin makaraya kendiliğinden sarılmaması (kirlenmiş şerit veya zayıflamış yay)",
+        "Tokanın zor kilitlenmesi ya da kemer takılıyken ikaz sesinin kesilmemesi",
+        "Kaza sonrası kemerin tamamen kilitli kalması (ön gergi ateşlenmiş)"
+      ],
+      "bakim": "Kemer şeridi yalnızca ılık su ve hafif sabunla silinmeli, kesinlikle çamaşır suyu veya kimyasal çözücü kullanılmamalıdır; kimyasallar polyester lifleri zayıflatır. Ön gergisi patlamış veya ciddi kazada yük binmiş kemerler mutlaka yenilenmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Üç noktalı emniyet kemeri, çarpışma kuvvetini insan vücudunun en güçlü iki kemik yapısına (kalça kemiği ve köprücük/göğüs kemiği) aktarır; bu yüzden alt şerit karın yerine kalça üzerinden, üst şerit ise boyun yerine omuz ortasından geçmelidir. Ön gergi tipik olarak çarpışmadan sonraki ilk 10–15 milisaniyede devreye girer."
+    },
+    "hava-yastigi": {
+      "ad": "Hava yastığı (sürücü, yolcu ve yan perde)",
+      "kisa": "Şiddetli çarpışmada milisaniyeler içinde şişerek baş ve göğsü sert yüzeylerden koruyan ek güvenlik sistemi (SRS).",
+      "gorev": "Emniyet kemeriyle birlikte çalışarak çarpışma anında baş, boyun ve göğüs kafesinin maruz kaldığı yavaşlama kuvvetini yumuşatır; yan perde hava yastıkları ise yandan darbelerde ve taklada başı cam ve direklerden korur.",
+      "nasil": "Aracın ön, yan ve merkezindeki ivme ve basınç sensörleri şiddetli bir çarpışma algıladığında hava yastığı kontrol ünitesi (ACU) piroteknik şişiriciyi (inflator) ateşler. Oluşan gaz, katlanmış naylon yastığı yaklaşık 20–40 milisaniyede (göz kırpma süresinin onda biri) şişirir. Sürücü yastığı direksiyon göbeğinden, yolcu yastığı ön panel üstündeki zayıflatılmış yırtılma hattından, yan perde yastıkları ise tavan kenar döşemesinin altından pencere boyunca açılır. Yastık, yolcu temas ettiğinde arka havalandırma deliklerinden kontrollü sönerek geri sekme darbesini azaltır.",
+      "belirtiler": [
+        "Gösterge tablosunda kırmızı hava yastığı (SRS) uyarı lambasının sürekli yanması (sistem devre dışı kalabilir)",
+        "Direksiyon çevrilirken çıtırtı sesiyle birlikte sürücü hava yastığı arızası (direksiyon sargısı / clockspring kopukluğu)",
+        "Yolcu hava yastığı iptal göstergesinin beklenmedik şekilde yanması"
+      ],
+      "bakim": "Hava yastığı (SRS) uyarı lambası yanarsa gecikmeden yetkili serviste arıza kaydı okutulmalıdır. Ön panelin yolcu hava yastığı üzerine telefon tutucu veya sert cisim yapıştırılmamalı; ön yolcu koltuğuna arkaya dönük bebek koltuğu takılacaksa yolcu hava yastığı mutlaka anahtarıyla kapatılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Hava yastığı kısaltması SRS (Supplemental Restraint System), bunun emniyet kemerinin yerine değil tamamlayıcısı olarak çalıştığını ifade eder. Kemersiz bir yolcu şişmekte olan hava yastığına (yaklaşık 250–320 km/sa açılma hızı) çok erken yaklaşarak ağır yaralanabilir; bu nedenle direksiyon göbeği ile göğüs arasında en az 25 cm mesafe önerilir."
+    },
+    "gosterge-paneli": {
+      "ad": "Gösterge paneli (torpido)",
+      "kisa": "Ön cam boyunca uzanan, göstergeleri, havalandırma kanallarını, multimedya ekranını ve yolcu hava yastığını barındıran ana kabin gövdesi.",
+      "gorev": "Sürücü kontrollerini ve bilgi ekranlarını ergonomik konumda toplar; altındaki klima (HVAC) ünitesini, kablo demetlerini ve yapısal destek borusunu gizler; çarpışma anında darbe emici yumuşak yüzey sağlar.",
+      "nasil": "Arkasında iki A direğini birbirine bağlayan çelik enine taşıyıcı boru (cross-car beam) bulunur; bu boru hem direksiyon kolonunu taşır hem de yandan darbelere karşı gövdeyi destekler. Dış kabuk darbe enerjisini emen yumuşak köpük ve mat yansıma önleyici kaplamayla üretilir; ön camda parlama yapmaması için koyu ve mat doku tercih edilir.",
+      "belirtiler": [
+        "Bozuk yolda ön panel içinden gelen tıkırtı veya gıcırtı (gevşemiş klips ya da hava kanalı)",
+        "Havalandırma menfezlerinden yönlendirme kanatçıklarının kırılması",
+        "Uzun süreli güneş maruziyeti sonrası yüzeyde çatlama veya yapışkanlaşma"
+      ],
+      "bakim": "Ön panel mat ve antistatik bakım ürünleriyle silinmeli; parlak silikon spreyler ön camda tehlikeli yansıma oluşturduğundan kullanılmamalıdır. Yolcu hava yastığı açılma bölgesine ağır veya sert eşya konulmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Ön panel tasarımı, ön camın alt kenarında buğu çözme kanallarını eşit dağıtacak biçimde şekillendirilir. Alt bölümdeki diz darbe panelleri, önden çarpışmada sürücü ve yolcu dizlerinin sert metal parçalara çarpmasını önleyecek ezilebilir plastik peteklerden yapılır."
+    },
+    "gosterge-tablosu": {
+      "ad": "Gösterge tablosu",
+      "kisa": "Direksiyonun arkasında yer alan, hız, devir/güç, yakıt/şarj seviyesi ve arıza uyarı lambalarını gösteren bilgi ünitesi.",
+      "gorev": "Sürücüye aracın anlık hızını, motor veya batarya durumunu ve güvenlik uyarılarını tek bakışta okunabilir biçimde aktarır.",
+      "nasil": "Araç içi veri ağı (CAN hattı: kontrol ünitelerinin saniyede yüzlerce kez bilgi paylaştığı dijital iletişim hattı) üzerinden motor, ABS, hava yastığı ve gövde kontrol ünitelerinden gelen verileri alır. Geleneksel kadranlı veya tam dijital ekranlı olabilir. Uyarı lambaları renk kodludur: yeşil/mavi bilgi, sarı/turuncu dikkat ve servis gereksinimi, kırmızı ise derhal durmayı gerektiren acil güvenlik veya mekanik risk anlamına gelir.",
+      "belirtiler": [
+        "Kırmızı yağ basıncı, hararet, fren veya şarj uyarı lambasının sürüş sırasında yanması",
+        "Hız veya yakıt ibresinin takılması ya da ekranın kararması",
+        "Kontak açıldığında bazı kritik uyarı lambalarının kontrol amaçlı hiç yanmaması"
+      ],
+      "bakim": "Kontak açıldığında tüm uyarı lambalarının birkaç saniye yanıp motor çalışınca sönmesi sistemin sağlıklı çalıştığını gösterir; kırmızı bir uyarı lambası yandığında sürüşe devam edilmemelidir. Şeffaf ön camı çizilmeye hassas olduğundan yumuşak mikrofiber bezle silinmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Yasal düzenlemeler gereği hız göstergesi hiçbir zaman gerçek hızdan daha düşük gösteremez; bu nedenle göstergeler tipik olarak gerçek GPS hızından %3–7 daha yüksek okur. Elektrikli araçlarda devir saatinin yerini anlık güç tüketimi ve geri kazanımlı frenleme (rejenerasyon) göstergesi alır."
+    },
+    "orta-konsol": {
+      "ad": "Orta konsol",
+      "kisa": "İki ön koltuk arasında orta tünel boyunca uzanan, klima kontrolleri, vites çevresi, bardaklıklar ve kol dayamayı içeren ünite.",
+      "gorev": "Sürücü ve ön yolcunun sık kullandığı kumandaları kolay erişilebilir bir merkezde toplar, kol desteği ile eşya saklama alanı sunar ve altındaki vites mekanizması ile kablo demetlerini örter.",
+      "nasil": "Tabandaki orta tünelin üzerine cıvatalanan modüler plastik gövdeden oluşur. Ön kısmı gösterge paneline birleşerek klima ve ses kumandalarını taşır; orta bölüm vites kolu ya da elektrikli araçlarda elektronik vites seçiciye yer açar; arka bölümde ise çoğu araçta arka koltuk yolcuları için havalandırma kanalı ve USB çıkışı uzanır.",
+      "belirtiler": [
+        "Kol dayama kapağı kilidinin kırılması veya gıcırdaması",
+        "İçecek dökülmesi sonucu orta konsoldaki düğmelerin yapışması veya kısa devre yapması",
+        "El freni veya vites çevresindeki trim çerçevesinin gevşemesi"
+      ],
+      "bakim": "Bardaklıklara açık içecek konulduğunda vites seçici ve elektronik düğmelere sıvı sızmamasına dikkat edilmelidir; modern araçlarda hava yastığı kontrol ünitesi çoğu zaman orta konsolun hemen altında tünele cıvatalı bulunur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "İçten yanmalı araçlarda orta konsolun altındaki yapısal tünel egzoz borusuna ve ısı kalkanına geçit verir. Elektrikli araçlarda düz batarya tabanı sayesinde tünel alçaltılabilir ve orta konsol altında ek açık saklama gözleri oluşturulabilir."
+    },
+    "gaz-pedali": {
+      "ad": "Gaz pedalı",
+      "kisa": "Sürücünün güç ve hızlanma talebini elektronik sinyalle motor veya elektrik motoru kontrol ünitesine ileten sağdaki pedal.",
+      "gorev": "Sürücünün ayak hareketini hassas tork talebine dönüştürür; böylece kalkış, hızlanma ve seyir hızı pürüzsüz kontrol edilir.",
+      "nasil": "Modern araçlarda eski telli sistemlerin yerini elektronik gaz pedalı (drive-by-wire) almıştır. Pedal menteşesinin içinde birbirini doğrulayan iki ayrı konum sensörü bulunur; iki sensörün okuduğu değerler tutarlı değilse kontrol ünitesi güvenlik için gücü kısıtlar (acil durum modu). Benzinli araçta gaz kelebeği açıklığını, dizelde yakıt enjeksiyon miktarını, elektrikli araçta ise invertörün motora verdiği akımı belirler.",
+      "belirtiler": [
+        "Gaza basıldığında tepkisizlik veya geç tepki verme",
+        "Motor arıza lambasının yanıp aracın belirli bir devrin üstüne çıkmaması (sensör uyumsuzluğu / koruma modu)",
+        "Pedalın basılı kalması veya takılması (yanlış yerleştirilmiş paspas tehlikesi)"
+      ],
+      "bakim": "Sürücü paspası mutlaka sabitleme klipslerine takılı olmalı ve üst üste iki paspas konulmamalıdır; kayan paspas gaz pedalını basılı tutarak ciddi güvenlik riski yaratır. Elektronik sensör kapalı ünitedir, bakım gerektirmez. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çift kanallı konum sensörlerinden biri tipik olarak diğerinin tam yarısı kadar gerilim (örneğin 0,5–4,5 V ve 0,25–2,25 V) üretir; kontrol ünitesi bu 2:1 oranını her milisaniye denetleyerek olası bir kısa devreyi anında yakalar."
+    },
+    "fren-pedali": {
+      "ad": "Fren pedalı",
+      "kisa": "Sürücünün ayak kuvvetini fren servosuna ve ana merkeze ileterek aracı yavaşlatan ortadaki pedal.",
+      "gorev": "Aracın güvenli biçimde yavaşlamasını ve durmasını başlatır; üzerindeki fren müşürüyle arka stop lambalarını yakar ve hız sabitleyiciyi devreden çıkarır.",
+      "nasil": "Üstten asılı sağlam çelik kaldıraç kolu, mekanik kaldıraç oranıyla (tipik 3:1–4:1) ayak kuvvetini katlayarak yangın duvarındaki fren servosuna ve hidrolik ana merkeze aktarır. Elektrikli ve hibrit araçlarda pedalın ilk basma aralığı elektrik motorunun geri kazanımlı frenlemesini (rejenerasyon) devreye alır; daha sert basıldığında hidrolik frenler devreye girerek kusursuz biçimde harmanlanır.",
+      "belirtiler": [
+        "Pedalın sünger gibi yumuşaması ve dibe yakın tutması (hidrolik hatta hava veya kaçak)",
+        "Pedalın alışılmadık biçimde taş gibi sertleşmesi (fren servosu veya vakum arızası)",
+        "Frene basınca pedalda titreşim (eğilmiş fren diski; panik frende hızlı darbe ise ABS'nin normal çalışmasıdır)",
+        "Frene basıldığında stop lambalarının yanmaması (arızalı fren müşürü)"
+      ],
+      "bakim": "Fren pedalının altında hareketi engelleyecek paspas veya cisim bulunmamalıdır. Pedal hissi aniden yumuşarsa veya uyarı lambası yanarsa araç kullanılmamalı, fren sistemi derhal kontrol ettirilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Önden ağır çarpışmalarda sürücünün ayak bileğini korumak için birçok araçta katlanabilir veya ayrılabilir (collapsible) fren pedalı mekanizması bulunur; yangın duvarı içeri itildiğinde pedal kolu sürücüye doğru gelmek yerine boşa düşer."
+    },
+    "debriyaj-pedali": {
+      "ad": "Debriyaj pedalı",
+      "kisa": "Manuel vitesli içten yanmalı araçlarda motor ile şanzıman arasındaki bağlantıyı geçici olarak kesen soldaki pedal.",
+      "gorev": "Kalkışta motor gücünü tekerleklere sarsıntısız aktarmayı ve vites değiştirirken dişliler üzerindeki yükü kaldırarak yumuşak geçiş yapmayı sağlar.",
+      "nasil": "Pedala basıldığında bağlı olduğu hidrolik debriyaj üst merkezi (veya eski tip araçlarda çelik halat), şanzıman içindeki ayırma rulmanını iterek baskı plakasını balatadan ayırır. Böylece motor dönmeye devam ederken şanzıman giriş mili boşa çıkar. Pedalı yavaşça bıraktıkça balata volana sürtünerek hızları eşitler. Elektrikli araçlarda çok kademeli manuel şanzıman olmadığı için debriyaj pedalı bulunmaz.",
+      "belirtiler": [
+        "Pedalın çok yukarıda kavraması ve gaza basınca devrin artıp aracın hızlanmaması (aşınmış debriyaj balatası)",
+        "Pedalın dipte kalıp geri gelmemesi (hidrolik üst/alt merkez kaçağı veya hava yapması)",
+        "Pedala basarken sertleşme veya gıcırtı sesi (aşınmış baskı yayı veya ayırma rulmanı)",
+        "Kalkışta titreme (yanmış balata veya aşınmış volan)"
+      ],
+      "bakim": "Sürüş sırasında sol ayak debriyaj pedalının üzerinde dinlendirilmemelidir; en hafif baskı bile ayırma rulmanını sürekli döndürür ve balatanın erken aşınmasına yol açar. Hidrolik debriyajlı araçlarda sistem genellikle fren hidroliği haznesini paylaştığından hidrolik sıvısı periyodik olarak yenilenmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern manuel araçların çoğunda debriyaj pedalında bir konum anahtarı bulunur; motoru çalıştırmak için pedala basılmasını şart koşarak araç vitesteyken marş basılmasını engeller ve hız sabitleyiciyi pedala basıldığı anda kapatır."
+    },
+    "vites-kolu": {
+      "ad": "Vites kolu",
+      "kisa": "Manuel şanzımanlı içten yanmalı araçlarda sürücünün vites oranını ve geri vitesi seçmesini sağlayan orta konsol kolu.",
+      "gorev": "Sürücünün yol eğimine ve hıza uygun vites dişlisini (1–6 ileri ve geri) seçmesini sağlayarak motoru verimli devir aralığında tutar.",
+      "nasil": "Orta konsoldaki küresel mafsal (gimbal) tabanı, kolun ileri-geri ve sağa-sola hareketlerini iki esnek çelik vites halatına (seçme ve geçirme halatı) aktarır. Bu halatlar yangın duvarından geçerek şanzıman üstündeki vites kulesine bağlanır. Geri vitese yanlışlıkla geçilmesini önlemek için aşağı bastırma, halka çekme veya yaylı kilit mekanizması bulunur. Elektrikli araçlarda vites kolu yerine elektronik vites seçici vardır.",
+      "belirtiler": [
+        "Viteslerin zor geçmesi veya cırtlama sesi (ayarsız halat, aşınmış senkromeç veya tam ayırmayan debriyaj)",
+        "Kolda aşırı boşluk ve vites aralıklarının belirsizleşmesi (aşınmış mafsal burçları)",
+        "Gaza basıp bırakınca vites kolunun belirgin sallanması (yıpranmış motor/şanzıman takozu)"
+      ],
+      "bakim": "Sürüş sırasında elin sürekli vites kolunun üzerinde bekletilmesi önerilmez; bu alışkanlık şanzıman içindeki vites çatallarına gereksiz sürtünme yükü bindirir. Vites değişimleri sakin ve debriyaja tam basılarak yapılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Altı ileri manuel şanzımanda alt vitesler (1–2) kalkış ve yokuş için yüksek tork katlaması, üst vitesler (5–6) ise otoyolda düşük motor devri ve yakıt ekonomisi sağlar. Esnek halatlı bağlantı, motor titreşiminin doğrudan sürücünün eline iletilmesini büyük ölçüde keser."
+    },
+    "vites-secici": {
+      "ad": "Elektronik vites seçici",
+      "kisa": "Elektrikli araçlarda P (Park), R (Geri), N (Boş) ve D (İleri) sürüş yönünü kablo bağlantısı olmadan elektronik olarak seçen kumanda.",
+      "gorev": "Elektrik motorunun dönüş yönünü (ileri veya geri), serbest yuvarlanma (boş) durumunu ve park kilidini tek hareketle güvenli biçimde seçer.",
+      "nasil": "Mekanik vites halatı kullanmayan elektronik seçici (shift-by-wire) sistemidir. Döner düğme veya kol çevrildiğinde içindeki Hall etkili (manyetik) sensörler seçilen konumu araç kontrol ünitesine bildirir. Elektrikli araçlarda geri vites için ayrı bir dişli bulunmaz; invertör elektrik motorunun dönme yönünü tersine çevirerek aracı geri hareket ettirir. Park (P) düğmesine basıldığında redüktördeki elektrikli park kilidi dili devreye girer.",
+      "belirtiler": [
+        "Seçilen konumun (P/R/N/D) gösterge tablosunda yanıp sönüp devreye girmemesi (fren pedalına basılmamış veya kapı açık)",
+        "Vites seçici arızası uyarısı ve aracın P konumundan çıkmaması (12 V akü düşüklüğü veya park kilidi aktüatör arızası)",
+        "Döner seçicinin takılması (içecek dökülmesi sonucu mekanik kirlenme)"
+      ],
+      "bakim": "Seçici çevresine sıvı dökülmemesine özen gösterilmelidir; elektronik kart içerir. Yön değiştirirken (D↔R) aracın tam durması redüktör ve aks milleri üzerindeki ani yükleri azaltır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Birçok elektrikli araçta seçicide ek bir B (Brake / yüksek geri kazanım) konumu da bulunur; ayağı gazdan çekince güçlü rejeneratif frenleme yaparak tek pedalla şehir içi sürüşe imkân tanır. Araç yüksek hızda giderken yanlışlıkla P veya R seçilirse yazılım bunu güvenlik gereği reddeder."
+    },
+    "el-freni": {
+      "ad": "El freni (park freni)",
+      "kisa": "Park hâlindeki aracın kaymasını önlemek için arka tekerlekleri mekanik olarak kilitleyen bağımsız fren kolu.",
+      "gorev": "Araç park edildiğinde özellikle eğimli zeminde hareketsiz kalmasını sağlar; hidrolik ana fren sisteminde nadir bir arıza yaşandığında acil yedek yavaşlatma aracı olarak görev yapar.",
+      "nasil": "Orta konsolun yanındaki kol yukarı çekildiğinde dişli bir cırcır (mandal) mekanizması kolu seçilen konumda kilitler. Kola bağlı çelik teller arka kampana pabuçlarını (veya arka diskli araçlarda kaliper içindeki mekanik kolu) sıkar. Hidrolik basınçtan tamamen bağımsız çalıştığı için araç uzun süre parkta kalsa bile tutma gücünü korur. Serbest bırakmak için kol hafifçe yukarı çekilir, uçtaki düğmeye basılır ve tamamen indirilir.",
+      "belirtiler": [
+        "El freninin çok fazla tık sesiyle (örneğin 7–8 dişten fazla) yukarı kalkması ve dik yokuşta aracı tutmaması (uzamış tel veya aşınmış arka pabuç)",
+        "Kolu indirdikten sonra arka tekerleklerin sürtmesi ve ısınması (paslanmış/sıkışmış el freni teli)",
+        "El freni tam inikken gösterge tablosundaki kırmızı (P) uyarı lambasının sönmemesi (anahtar ayarı veya düşük fren hidroliği)"
+      ],
+      "bakim": "El freni çekilirken kolun aşırı zorlanmasına gerek yoktur; tipik olarak 3–5 diş çekilmesi sağlıklı ayarı gösterir. Çok soğuk don olaylarında ıslak kampanaların yapışmaması için düz zeminde aracı vitese/P konumuna alıp takoz kullanmak gerekebilir. Tel gerginliği periyodik bakımda kontrol edilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bazı modern araçlarda mekanik kolun yerini orta konsoldaki küçük bir düğmeyle çalışan elektronik park freni (EPB) almıştır; arka kaliperlere entegre küçük elektrik motorları tekerlekleri kilitler ve kalkışta kendiliğinden bırakır. Mekanik ve elektronik tüm park frenleri, ana hidrolik devreden bağımsız tutma zorunluluğu taşır."
+    }
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "parts": {
+    "motor-blogu": {
+      "system": "motor",
+      "ad": "Motor bloğu",
+      "kisa": "Silindirleri ve krank milini bir arada tutan ana döküm gövde. Motorun bütün mekanik yüklerini taşıyan iskelettir.",
+      "gorev": "Pistonların içinde aşağı yukarı kaydığı dört silindir yuvasını barındırır, krank milini ana yataklarla taşır ve yanma ısısını soğutma suyu ceketleriyle dışarı aktarır. Yağ ve soğutma sıvısı kanallarının büyük bölümü bu gövdenin içinden geçer.",
+      "nasil": "Blok, içindeki yüksek yanma basıncına dayanacak biçimde dökme demir ya da çelik gömlekli alüminyum alaşımdan üretilir. Silindir duvarlarının çevresindeki boşluklarda soğutma sıvısı dolaşır; alt bölümdeki beş ana yatak köprüsü krank milini ekseninde tutar. Silindir çapı (iç çap) ile pistonun en üst ve en alt konumu arasındaki strok (kurs) mesafesi, motorun toplam hacmini belirler.",
+      "belirtiler": [
+        "Soğutma suyuna yağ karışması ya da suya sürekli eksilme (blok çatlağı veya silindir kapağı contası)",
+        "Egzozdan yoğun mavi duman ve yüksek yağ tüketimi (aşınmış silindir duvarları)",
+        "Kompresyon (sıkıştırma) kaybı, çekiş düşüşü ve tekleme",
+        "Motor bloğu dış yüzeyinde antifriz veya yağ sızıntısı"
+      ],
+      "bakim": "Blok düzenli bakım gerektirmez; ancak doğru antifriz karışımı ve zamanında yağ değişimi silindir duvarlarını korozyon ile aşınmadan korur. Motorun hararet yapması bloğun çarpılmasına ya da çatlamasına yol açabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bu kesitteki 1,6 litrelik sıra 4 silindirli motorda silindir çapı yaklaşık 79 mm, strok yaklaşık 80 mm olup toplam hacim tipik 1.560–1.600 cm³ aralığındadır. Silindir duvarları yağ tutması için mikroskobik çapraz çizgilerle (honlama) işlenir. Sıkıştırma oranı benzinli motorlarda tipik 10–12:1, dizel motorlarda yakıtın sıkıştırmayla tutuşması için tipik 15–18:1 aralığındadır."
+    },
+    "silindir-kapagi": {
+      "system": "motor",
+      "ad": "Silindir kapağı",
+      "kisa": "Motor bloğunun üstünü kapatan, yanma odasının tavanını, supapları ve eksantrik millerini taşıyan döküm parça.",
+      "gorev": "Silindirlerin üstünü sızdırmaz biçimde kapatır, emme ve egzoz kanallarıyla gaz akışını yönlendirir. Supaplar, eksantrik milleri, bujiler ya da enjektörler bu kapağın üzerine yerleşir.",
+      "nasil": "Yüksek ısı iletkenliği için çoğunlukla alüminyum alaşımdan dökülür ve bloğa çelik takviyeli silindir kapağı contasıyla yüksek torklu cıvatalarla bağlanır. İçindeki su kanalları yanma odası çevresindeki yoğun ısıyı soğutma sistemine aktarır. Bu modelde üstte iki eksantrik mili (DOHC — çift üstten eksantrik) bulunur; tek eksantrikli (SOHC) tasarımlara göre 16 supaplı yüksek verimli yerleşime olanak tanır.",
+      "belirtiler": [
+        "Egzozdan beyaz buhar çıkışı ve soğutma suyunun hızla eksilmesi (kapak contası yanığı)",
+        "Yağ kapağı altında sütlü kahverengi köpük oluşumu (su ve yağ karışması)",
+        "Motorun sık sık hararet yapması ve radyatör hortumlarının aşırı şişmesi",
+        "Silindirler arasında sıkıştırma basıncı düşüşü"
+      ],
+      "bakim": "Kapak yalnızca hararet ya da conta arızasında sökülür; tekrar takılmadan önce yüzey düzlüğü ölçülür ve gerekirse taşlanır. Soğutma sisteminin bakımlı tutulması kapağı korur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Yanma odasının şekli, sıkıştırma oranını ve yakıt-hava karışımının türbülansını belirler; benzinli motorlarda tipik 10–12:1, dizelde tipik 15–18:1 sıkıştırma oranına ulaşılacak biçimde tasarlanır. Kapak cıvataları merkezden dışa doğru belirli sırayla ve çoğu kez açı kontrollü olarak sıkılır; tek kullanımlık esneyen cıvatalar söküldüğünde yenilenir."
+    },
+    "kulbutor-kapagi": {
+      "system": "motor",
+      "ad": "Külbütör (üst) kapağı",
+      "kisa": "Silindir kapağının en üstünü örten, eksantrik millerini ve supap mekanizmasını yağ sızdırmaz biçimde kapatan kapak.",
+      "gorev": "Üstten eksantrikli supap düzeninin etrafa yağ sıçratmasını engeller, motor içine toz ve nem girmesini önler. Üzerinde yağ doldurma kapağı, buji kuyuları ve karter havalandırma çıkışı bulunur.",
+      "nasil": "Çevresindeki kauçuk conta ile silindir kapağına düşük torklu cıvatalarla oturur. Modern motorlarda ağırlığı ve sesi azaltmak için fiber takviyeli mühendislik plastiğinden ya da döküm alüminyumdan üretilir. İçindeki yağ ayırıcı bölmeler, karter havalandırma gazındaki yağ buharını ayrıştırıp tekrar kartere döndürür.",
+      "belirtiler": [
+        "Motorun üst kenarlarında yağ terlemesi ya da sıcak egzoz üzerine damlayan yağ kokusu",
+        "Buji kuyularının içinde yağ birikmesi ve buna bağlı ateşleme teklemeleri",
+        "Kapağa entegre havalandırma valfi bozulduğunda rölantide ıslık sesi veya dalgalanma"
+      ],
+      "bakim": "Kauçuk conta yüksek sıcaklık nedeniyle zamanla sertleşip sızdırabilir; tipik olarak 80.000–120.000 km aralığında veya sızıntı görüldüğünde yenilenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tarihsel olarak üstten iticili motorlarda külbütör kollarını örttüğü için bu adı taşır; modern DOHC (çift üstten eksantrikli) motorlarda doğrudan eksantrik milleri ile fincan iticileri örter. Plastik kapaklar aşırı sıkıldığında çatlayabileceğinden cıvatalar tipik 8–12 Nm gibi düşük torkla sıkılır."
+    },
+    "karter": {
+      "system": "motor",
+      "ad": "Karter (yağ haznesi)",
+      "kisa": "Motor bloğunun altını kapatan ve motor yağının toplandığı hazne.",
+      "gorev": "Motor çalışırken parçalardan süzülüp dönen yağı toplar, yağ pompasının emiş süzgecine hazırlar ve alt yüzeyinden hava akımıyla yağın bir miktar soğumasına yardım eder.",
+      "nasil": "Alüminyum döküm ya da preslenmiş çelikten üretilir ve bloğun alt flanşına conta veya sıvı conta ile bağlanır. İçindeki dalgakıran bölmeler, sert frenleme ya da hızlı virajlarda yağın bir köşeye toplanıp pompanın hava emmesini önler. En alt noktasında yağ değişimi için boşaltma tapası yer alır.",
+      "belirtiler": [
+        "Park edilen zeminde koyu renkli yağ damlaları",
+        "Karter tabanında kasis veya taş çarpmasına bağlı ezik ya da çatlak",
+        "Yağ seviye veya basınç uyarı lambasının yanması"
+      ],
+      "bakim": "Her yağ değişiminde boşaltma tapasının ezilebilir bakır ya da alüminyum pulu yenilenmeli, karter contası sızıntı açısından gözle kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek otomobil motorlarında ıslak karter düzeni yaygındır ve toplam yağ kapasitesi tipik 3,5–5,5 litre aralığındadır. Alüminyum karterler ısıyı daha iyi atar ve bloğun alt rijitliğini artırır, ancak sert darbede çelik sac gibi eğilmek yerine çatlayabilir."
+    },
+    "krank-mili": {
+      "system": "motor",
+      "ad": "Krank mili",
+      "kisa": "Pistonların yukarı aşağı doğrusal hareketini tekerleklere aktarılacak dönme hareketine çeviren ana mil.",
+      "gorev": "Dört silindirden sırayla gelen yanma itişini biyeller üzerinden alır ve sürekli bir dönme momentine (torka) dönüştürür. Aynı zamanda triger üzerinden eksantrik millerini, yağ pompasını ve yardımcı kayış donanımlarını tahrik eder.",
+      "nasil": "Ekseni etrafında dönen beş ana muylusu motor bloğundaki yataklara oturur; eksenden krank yarıçapı (strokun yarısı) kadar kayık dört biyel muylusu ise biyellere bağlanır. Karşı ağırlıklar, piston ve biyellerin yüksek hızdaki atalet kuvvetlerini dengeleyerek titreşimi azaltır. İçinden geçen eğik yağ delikleri ana yataklardan biyel yataklarına basınçlı yağ taşır.",
+      "belirtiler": [
+        "Motor devriyle artan, özellikle yük altında belirginleşen tok vuruntu sesi (ana veya biyel yatak aşınması)",
+        "Motor sıcakken rölantide yağ basıncı düşüşü ve uyarı lambası",
+        "Krank ön veya arka keçesinden yağ sızıntısı"
+      ],
+      "bakim": "Krank mili normal koşullarda motor ömrü boyunca çalışır; ömrünü belirleyen en kritik etken temiz ve doğru viskozitede motor yağıyla kesintisiz yağlamadır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Sıra 4 silindirli motorlarda krank muyluları 0°–180°–180°–0° düzlemsel açıyla yerleştirilir; 1 ile 4 birlikte, 2 ile 3 birlikte hareket eder. Ateşleme sırası 1–3–4–2 seçilir çünkü iki krank turunda (720°) her 180°'de bir güç vuruşu gelir ve ateşlemeler bloğun ön-arka uçları arasında dengeli dağılarak eğilme titreşimini en aza indirir."
+    },
+    "biyel": {
+      "system": "motor",
+      "ad": "Biyel (bağlantı) kolu",
+      "kisa": "Pistonu krank milinin biyel muylusuna bağlayan, itme ve çekme yüklerini aktaran dövme çelik kol.",
+      "gorev": "Yanma anında pistonun üzerine binen yüksek gaz basıncını krank miline iletir; emme ve egzoz zamanlarında ise pistonu silindir içinde yukarı aşağı taşır.",
+      "nasil": "Küçük ucu piston pimiyle pistona, büyük ucu ise iki parçalı kep ve kaymalı yatak kabuklarıyla krank miline bağlanır. Piston düz çizgide hareket ederken krank muylusu daire çizdiği için biyel kolu her turda iki yana salınım yapar. Hem yüksek basma kuvvetine hem de üst ölü noktadaki yüksek çekme ataletine dayanmak için I kesitli dövme çelikten üretilir.",
+      "belirtiler": [
+        "Devir arttıkça hızlanan keskin metalik tıkırtı (biyel yatak boşluğu)",
+        "Ağır yağsızlık ya da silindire su kaçması (hidrolik kilitlenme) sonrası kolun eğilmesi ve motorun kilitlenmesi",
+        "Motor yağında ince metal talaşı görülmesi"
+      ],
+      "bakim": "Ayrı bir bakım aralığı yoktur; motor yağının eksilmemesi ve zamanında yenilenmesi biyel yataklarını korur. Su birikintisinden hızlı geçmek hava emişinden silindire su girmesine ve biyelin eğilmesine yol açabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bu modelde merkezden merkeze biyel boyu yaklaşık 140 mm, krank yarıçapı 40 mm'dir (oran 3,5). Biyel boyu uzadıkça kolun yan salınım açısı küçülür ve pistonun silindir duvarına uyguladığı yan sürtünme kuvveti azalır. Modern üretimde kep ile gövde tek parçadan kırılıp ayrılır (kırma biyel); bu sayede montajda mikron hassasiyetinde hizalanır."
+    },
+    "piston": {
+      "system": "motor",
+      "ad": "Piston ve segmanlar",
+      "kisa": "Silindir içinde yukarı aşağı hareket ederek havayı sıkıştıran ve yanma gazının basıncını biyele aktaran hareketli gövde.",
+      "gorev": "Yanma odasının hareketli tabanını oluşturur; emme zamanında silindire hava çeker, sıkıştırmada basıncı yükseltir, ateşlemede genleşen gazın itişiyle mekanik iş üretir ve egzozda yanmış gazı dışarı iter.",
+      "nasil": "Hafiflik ve hızlı ısı iletimi için alüminyum alaşımdan üretilir. Gövdesindeki üç yuvada çelik segmanlar (sızdırmazlık halkaları) yer alır: üstteki iki kompresyon segmanı yanma gazının kartere kaçmasını engeller ve ısıyı silindir duvarına aktarır, alttaki yağ segmanı ise silindir duvarındaki fazla yağı sıyırarak yanma odasına yağ çıkmasını önler.",
+      "belirtiler": [
+        "Egzozdan mavi duman çıkışı ve sık yağ eksiltme (aşınmış ya da yapışmış yağ segmanı)",
+        "Karter havalandırmasından yoğun üfleme ve düşük sıkıştırma basıncı",
+        "Soğuk motorda hafif tıkırtı (piston eteği aşınması)"
+      ],
+      "bakim": "Pistonlar normal koşullarda motor ömrü boyunca değişmez; kaliteli yağ kullanımı segman yuvalarında kurum birikmesini ve segmanların yapışmasını önler. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Benzinli motorlarda piston tepesi çoğunlukla düz veya hafif çukurdur (sıkıştırma oranı tipik 10–12:1); dizel motorlarda ise yüksek basınçlı yakıt spreyini girdapla karıştırmak için piston tepesinde derin bir yanma çanağı bulunur (sıkıştırma oranı tipik 15–18:1). Piston, ısındığında daha çok genleştiği için soğukken hafif oval ve konik işlenir."
+    },
+    "emme-eksantrigi": {
+      "system": "motor",
+      "ad": "Emme eksantrik mili",
+      "kisa": "Üzerindeki yumurta biçimli kam loblarıyla emme supaplarını tam zamanında açan döner mil.",
+      "gorev": "Her silindirin emme zamanında iki emme supabını belirli bir kalkış eğrisiyle açar ve sıkıştırma başlamadan kapatır. Silindire girecek temiz hava miktarı bu milin profiline ve fazına bağlıdır.",
+      "nasil": "Triger kayışıyla krank milinden hareket alır; dört zamanlı çevrim iki krank turu (720°) sürdüğü için eksantrik mili krankın tam yarı hızında döner. Çift üstten eksantrikli (DOHC) düzende emme ve egzoz ayrı millere ayrılır; bu sayede tek eksantrikli (SOHC) motorlara kıyasla supap zamanlaması daha esnek ayarlanır ve değişken supap zamanlaması (VVT) kolayca uygulanır.",
+      "belirtiler": [
+        "Motor üst kısmından devirle artan şıkırtı veya vuruntu (aşınmış kam lobu veya itici)",
+        "Motor arıza lambası ve konum sensörü faz uyumsuzluğu hatası",
+        "Güç düşüşü, rölantide düzensizlik ve artan yakıt tüketimi"
+      ],
+      "bakim": "Özel bir değişim aralığı yoktur; kam yüzeyleri yüksek temas basıncında çalıştığı için üreticinin önerdiği yağ sınıfını kullanmak aşınmayı önler. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bu motorda emme supabı, egzoz zamanı bitmeden üst ölü noktadan yaklaşık 15° önce açılmaya başlar ve alt ölü noktadan yaklaşık 45° sonra kapanır. Emme ile egzoz supabının birlikte açık kaldığı yaklaşık 30°'lik aralığa supap bindirmesi (overlap) denir; bu aralık egzoz gazının çıkarken yarattığı vakumla temiz havanın silindire dolmasını kolaylaştırır."
+    },
+    "egzoz-eksantrigi": {
+      "system": "motor",
+      "ad": "Egzoz eksantrik mili",
+      "kisa": "Yanma sonrası egzoz supaplarını açarak yanmış gazların silindirden atılmasını yöneten döner mil.",
+      "gorev": "İş zamanının sonuna doğru egzoz supaplarını açıp silindirdeki yüksek basınçlı yanmış gazın egzoz manifolduna boşalmasını sağlar; emme başlarken supapları kapatır.",
+      "nasil": "Krank milinin tam yarı hızında dönen bu mil üzerindeki sekiz kam lobu, ateşleme sırası olan 1–3–4–2 düzenine göre fazlanmıştır. Kam burnu iticiye bastığında supap yayı sıkışır ve supap yanma odasına doğru iner; kam geçince yay supabı tekrar yuvaya oturtur. DOHC (çift üstten eksantrik) mimarisinde ayrı egzoz mili, egzoz zamanlamasının bağımsız kontrol edilmesini sağlar.",
+      "belirtiler": [
+        "Üst kapak bölgesinde metalik şıkırtı ve kam aşınmasına bağlı egzoz gazı tahliye düzensizliği",
+        "Yüksek devirde çekiş kaybı ve egzoz sıcaklığında artış",
+        "Eksantrik konum sensörü arızası nedeniyle zor çalışma veya arıza lambası"
+      ],
+      "bakim": "Düzenli yağ değişimi kam loblarını ve eksantrik yataklarını korur; triger kayışı değişiminde eksantrik faz işareti mutlaka kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Egzoz supabı, piston alt ölü noktaya varmadan yaklaşık 45° önce açılır ki iç basınç egzoz stroku başlamadan düşsün ve pistonun gazı iterken harcadığı iş azalsın. Üst ölü noktadan yaklaşık 15° sonra kapanarak emme supabıyla supap bindirmesi (overlap) oluşturur; bu bindirme silindirin yanmış gazdan daha iyi süpürülmesini sağlar."
+    },
+    "emme-supabi": {
+      "system": "motor",
+      "ad": "Emme supabı ve yayı",
+      "kisa": "Silindire temiz hava (ve port enjeksiyonlu motorda hava-yakıt karışımı) girişini açıp kapatan mantar biçimli kapakçık.",
+      "gorev": "Emme zamanında açılarak silindirin taze havayla dolmasını sağlar; sıkıştırma ve yanma zamanlarında ise yuvasına tam oturarak yüksek gaz basıncını sızdırmaz biçimde içeride tutar.",
+      "nasil": "Emme eksantrik milinin lobu supap sapının üstüne bastığında supap yayını sıkıştırarak aşağı iner ve kanal açılır. Lob geçince çelik sarmal yay supabı hızla yukarı çekip silindir kapağındaki oturma yuvasına bastırır. Her silindirde iki emme supabı bulunması (4 silindirde toplam 8 adet), tek büyük supaba göre daha geniş hava geçiş kesiti ve daha hafif hareketli kütle sunar.",
+      "belirtiler": [
+        "Rölantide tekleme ve silindirde kompresyon kaybı (eğilmiş ya da tam oturmayan supap)",
+        "Üst kapaktan tıkırtı sesi (supap boşluğu ayarsızlığı veya hidrolik itici arızası)",
+        "Motor çalışırken soğukta mavi duman (aşınmış supap sapı keçesi)"
+      ],
+      "bakim": "Modern motorların çoğunda hidrolik iticiler supap boşluğunu otomatik ayarlar; mekanik iticili motorlarda belirli aralıklarla supap ayarı yapılır. Triger kayışının zamanında değişmesi supapların eğilmesini önler. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Emme supapları içeri giren soğuk havayla sürekli serinlediği için egzoz supaplarına göre daha düşük sıcaklıkta (tipik 300–450 °C) çalışır ve akışı kolaylaştırmak adına çapları egzoz supaplarından biraz daha büyük yapılır. Azami supap kalkışı bu sınıftaki motorlarda tipik 8–10 mm aralığındadır."
+    },
+    "egzoz-supabi": {
+      "system": "motor",
+      "ad": "Egzoz supabı ve yayı",
+      "kisa": "Yanma sonunda kızgın egzoz gazlarının silindirden çıkmasını sağlayan, yüksek ısıya dayanıklı kapakçık.",
+      "gorev": "Egzoz zamanında açılarak yanmış gazları egzoz manifolduna bırakır; diğer zamanlarda kapalı kalarak sıkıştırma ve yanma basıncının kaçmasını önler.",
+      "nasil": "Egzoz eksantrik mili tarafından itilerek açılır ve güçlü çelik yay yardımıyla yuvasına kapatılır. Çevresinden sürekli çok sıcak gaz geçtiği için özel nikel-krom ısıya dayanıklı alaşımlardan üretilir; ısısının büyük bölümünü kapalı kaldığı anlarda silindir kapağındaki oturma yuvasına temas ederek soğutma suyuna aktarır.",
+      "belirtiler": [
+        "Belirgin tekleme ve ilgili silindirde düşük sıkıştırma (yanmış veya çatlamış egzoz supabı)",
+        "Egzozda pıtırdama ve düzensiz rölanti",
+        "LPG'li motorlarda uzun vadede yuva çekmesine bağlı zor çalışma ve çekiş düşüşü"
+      ],
+      "bakim": "Soğutma sisteminin sağlıklı çalışması ve hava-yakıt karışımının fakir (aşırı sıcak) kalmaması egzoz supaplarının ömrünü uzatır; LPG kullanan araçlarda supap boşluğu kontrolü daha önemlidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Egzoz supabı başı yüksek yükte tipik 650–850 °C sıcaklığa ulaşabilir; bazı yüksek güçlü motorlarda ısıyı sapa taşımak için içi sodyum dolgulu oyuk supap sapları kullanılır. Emme supabıyla birlikte egzoz üst ölü noktası çevresinde açık kaldığı kısa süreye supap bindirmesi denir."
+    },
+    "triger-kayisi": {
+      "system": "motor",
+      "ad": "Triger kayışı ve kasnakları",
+      "kisa": "Krank mili ile eksantrik millerini dişli senkronizasyonla birbirine bağlayan dişli kayış düzeni.",
+      "gorev": "Pistonların konumu ile supapların açılma-kapanma anlarını kusursuz bir faz ilişkisinde tutar. Eksantrik kasnakları krank kasnağının iki katı diş sayısına sahip olduğundan eksantrik milleri krankın tam yarı hızında döner.",
+      "nasil": "İç yüzeyindeki kauçuk dişler kasnak dişlerine geçerek kayma olmadan hareket aktarır; yaylı ya da eksantrik gergi rulmanı kayışın her sıcaklıkta doğru gerginlikte kalmasını sağlar. Çekme yükünü kauçuğun içine gömülü cam elyafı veya aramid kordlar taşır. Bazı motorlarda kayış yerine motor yağı içinde çalışan metal triger zinciri kullanılır.",
+      "belirtiler": [
+        "Kayış sırtında çatlaklar, kenarlarda saçaklanma ya da eksik dişler",
+        "Triger bölgesinden ıslık veya sürtme sesi (aşınmış gergi rulmanı)",
+        "Kayışın bir diş atlamasıyla ani çekiş kaybı, zor çalışma veya motorun hiç çalışmaması"
+      ],
+      "bakim": "Önleyici bakımın en kritik parçalarındandır; tipik olarak 60.000–120.000 km aralığında ya da yaklaşık 4–6 yılda bir (hangisi önce dolarsa) gergi ve avara rulmanlarıyla birlikte set hâlinde değiştirilir. Kilometre dolmasa bile kauçuk yaşlandığı için yıl sınırı ihmal edilmemelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Günümüz motorlarının neredeyse tamamı çarpışan (interference) motor tasarımındadır: açık bir supabın indiği bölge ile pistonun üst ölü noktası aynı alanı paylaşır. Bu yüzden triger kayışı koparsa eksantrik milleri durur, açık kalan supaplara yükselen pistonlar çarpar ve supap eğilmesi, piston çatlaması gibi çok ağır motor hasarı oluşur."
+    },
+    "volan": {
+      "system": "motor",
+      "ad": "Volan",
+      "kisa": "Krank milinin arkasına bağlı, motorun dönüşünü düzgünleştiren ve marş dişlisini taşıyan ağır döküm disk.",
+      "gorev": "Silindirlerden gelen kesikli yanma darbelerini dönme ataletiyle yumuşatarak motorun sarsıntısız dönmesini sağlar. Aynı zamanda debriyaj baskı-balata yüzeyini oluşturur ve dış çevresindeki dişli çemberle marş motorundan ilk hareketi alır.",
+      "nasil": "Yüksek atalet momenti elde etmek için kütlesi dış çemberde yoğunlaştırılmış ağır dökme demirden yapılır. İş zamanında hızlanma eğilimini enerji olarak depolar, sıkıştırma zamanında ise bu enerjiyi geri vererek krankın yavaşlamasını önler. Çevresindeki hassas dişli ya da çentik halkası, krank konum sensörüne devir ve üst ölü nokta bilgisini verir.",
+      "belirtiler": [
+        "Kalkışta titreme ve silkeleme (yanmış, eğilmiş veya aşınmış sürtünme yüzeyi)",
+        "Marşa basarken cızırtı veya boşa dönme sesi (aşınmış marş dişli çemberi)",
+        "Çift kütleli volanlarda rölantide ve stop ederken metalik tıkırtı"
+      ],
+      "bakim": "Normal koşullarda düzenli bakım gerektirmez; debriyaj değişiminde yüzeyi çatlak, mavi yanık izi ve boşluk açısından kontrol edilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Sıra 4 silindirli motorlarda krank her 180°'de bir güç darbesi aldığından volan olmadan özellikle düşük devirde belirgin devir dalgalanması yaşanır. Dizel ve modern turbo benzinli motorlarda burulma titreşimlerini daha iyi sönümlemek için yaylı çift kütleli volan (DMF) sıkça kullanılır."
+    },
+    "yag-pompasi": {
+      "system": "motor",
+      "ad": "Yağ pompası",
+      "kisa": "Karterdeki motor yağını emip basınçla tüm yataklara ve supap mekanizmasına gönderen pompa.",
+      "gorev": "Krank mili ana ve biyel yatakları, eksantrik milleri ve piston altları arasında ince bir yağ filmi oluşturarak metalin metale sürtünmesini önler ve sıcak parçalardan ısı taşır.",
+      "nasil": "Krank milinin ön ucundan doğrudan (ya da zincirle) tahrik edilen içten dişli veya gerotor (loblu rotor) yapısındadır. Dişler döndükçe karterdeki süzgeçten yağı emer, hacim daraldıkça yağı basınçlandırıp yağ filtresinden geçirerek ana yağ galerisine gönderir. İçindeki basınç tahliye valfi, soğuk yağda veya yüksek devirde basıncın aşırı yükselmesini sınırlar.",
+      "belirtiler": [
+        "Gösterge panelinde kırmızı yağ basıncı uyarı lambasının yanması (motor derhâl durdurulmalıdır)",
+        "Üst kapaktan ve alt bloktan gelen metalik sürtme veya vuruntu sesi",
+        "Motor sıcakken rölantide yağ basıncının düşmesi"
+      ],
+      "bakim": "Pompa motor yağının içinde çalıştığı için genelde motor ömrü boyunca dayanır; ancak aksatılan yağ değişimleri karterde tortu oluşturarak emiş süzgecini tıkayabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çalışma sıcaklığında tipik yağ basıncı rölantide yaklaşık 1–2 bar, yüksek devirde yaklaşık 3,5–5 bar aralığındadır. Yeni nesil motorlarda yakıt tasarrufu için devir ve yüke göre debisini ayarlayan değişken deplasmanlı yağ pompaları da kullanılmaktadır."
+    },
+    "emme-manifoldu": {
+      "system": "motor",
+      "ad": "Emme manifoldu",
+      "kisa": "Hava filtresinden ve gaz kelebeğinden gelen havayı dört silindirin emme kanallarına eşit dağıtan boru demeti.",
+      "gorev": "Her silindirin emme zamanında ihtiyaç duyduğu havayı en az akış direnciyle ve eşit miktarda iletir. Port enjeksiyonlu benzinli motorlarda yakıt enjektörleri de bu manifoldun çıkışlarına yerleşir.",
+      "nasil": "Girişteki toplama haznesi (plenum) gaz kelebeğinden gelen havayı dengeler; oradan ayrılan dört eşit uzunlukta kıvrımlı kol her silindirin emme portuna bağlanır. Kolların uzunluğu ve çapı, emme supapları açılıp kapandığında oluşan basınç dalgalarından yararlanıp silindir dolgusunu (hacimsel verimi) artıracak biçimde hesaplanır. Isı emmemesi ve pürüzsüz iç yüzey için çoğunlukla mühendislik plastiğinden üretilir.",
+      "belirtiler": [
+        "Düzensiz rölanti, yüksek rölanti devri veya stop etme (manifold contasında vakum kaçağı)",
+        "Motor bölmesinden tıslama sesi ve fakir karışım arıza kodu",
+        "Gaz tepkisinde gecikme ve yakıt tüketiminde artış"
+      ],
+      "bakim": "Düzenli değişim gerektirmez; hava filtresinin zamanında değiştirilmesi iç yüzeyin temiz kalmasını sağlar, bağlantı contaları sızıntı açısından kontrol edilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Benzinli motorlarda manifoldun girişinde sürücünün gaz pedalına göre açılan gaz kelebeği bulunur; rölantide kelebek neredeyse kapalı olduğundan manifold içinde atmosfer basıncının altında vakum oluşur. Dizel motorlarda ise güç hava değil yakıt miktarıyla ayarlandığı için geleneksel gaz kelebeği yoktur; turboşarjlı dizellerde manifold içi basınç altında çalışır."
+    },
+    "egzoz-manifoldu": {
+      "system": "motor",
+      "ad": "Egzoz manifoldu",
+      "kisa": "Dört silindirden çıkan kızgın egzoz gazlarını tek bir boruda toplayıp egzoz hattına ileten ısıya dayanıklı boru demeti.",
+      "gorev": "Egzoz supaplarından yüksek hız ve sıcaklıkta çıkan yanmış gazları silindirler arası geri basınç oluşturmadan toplayarak katalitik konvertöre veya turboşarja yönlendirir.",
+      "nasil": "Dört silindirin egzoz portlarına metal çok katmanlı contayla cıvatalanan kısa kollar bir toplayıcı boruda birleşir. Çok yüksek ısıl şoklara (soğuktan kızıl sıcağa) dayandığı için küresel grafitli dökme demir ya da paslanmaz çelik borulardan üretilir. Kol geometrisi, ateşleme sırasındaki gaz darbelerinin birbirini engellemeyeceği biçimde düzenlenir.",
+      "belirtiler": [
+        "Motor bölmesinden özellikle soğuk çalıştırmada duyulan pıt pıt egzoz kaçağı sesi",
+        "Kabin içine sızan yanmış egzoz gazı kokusu (sağlık açısından tehlikelidir)",
+        "Oksijen sensörü yanlış okuduğu için artan yakıt tüketimi ve arıza lambası"
+      ],
+      "bakim": "Ayrı bir bakım aralığı yoktur; çatlak, gevşek saplama veya yanık conta belirtisi görüldüğünde onarılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Egzoz manifoldu yüzey sıcaklığı ağır yük altında tipik 600–900 °C aralığına çıkabilir. Bu yüzden çevresindeki kablo ve hortumları korumak için araç üzerinde ısı kalkanlarıyla çevrelenir; bazı modern motorlarda soğutmayı hızlandırmak için manifold silindir kapağının içine bütünleşik dökülür."
+    },
+    "buji": {
+      "system": "yakit",
+      "ad": "Buji",
+      "kisa": "Sıkıştırılmış hava-yakıt karışımını elektrik kıvılcımıyla ateşleyen parça (benzinli ve LPG'li motorlarda).",
+      "gorev": "Ateşleme bobininden gelen yüksek gerilimi yanma odasına taşır ve iki elektrot arasındaki dar boşlukta kıvılcım oluşturarak yanmayı başlatır. Aynı zamanda ucundaki yanma ısısının bir kısmını silindir kapağına iletir.",
+      "nasil": "Yüksek gerilim, seramik yalıtkanın içindeki merkez elektrottan iner ve yanma odasında şase elektroduna atlayarak kıvılcım çakar. Kıvılcım, piston sıkıştırma üst ölü noktasına varmadan hemen önce (ateşleme avansı) çakar ki alev cephesi büyüdüğünde en yüksek basınç piston aşağı inmeye başlarken oluşsun. Dizel motorlarda sıkıştırmayla kendiliğinden tutuşma olduğu için buji bulunmaz.",
+      "belirtiler": [
+        "Rölantide titreme, hızlanmada tekleme ve silindir ateşleme hatası kodu",
+        "Özellikle soğuk havalarda zor çalışma",
+        "Yakıt tüketiminde artış ve egzozdan çiğ yakıt kokusu"
+      ],
+      "bakim": "Standart nikel elektrotlu bujiler tipik 30.000–45.000 km'de, iridyum veya platin uçlu bujiler tipik 60.000–100.000 km'de yenilenir. LPG kullanan motorlarda daha yüksek ateşleme sıcaklığı nedeniyle buji kondisyonu daha yakından izlenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Elektrot aralığı binek motorlarda tipik 0,7–1,1 mm aralığındadır ve yüksek gerilim yaklaşık 15.000–35.000 volt seviyesine çıkar. Bujinin ısı değeri (soğuk ya da sıcak buji), seramik burnun ısıyı silindir kapağına aktarma hızını belirler; yanlış ısı değeri erken ateşlemeye veya kurumlanmaya yol açar."
+    },
+    "atesleme-bobini": {
+      "system": "yakit",
+      "ad": "Ateşleme bobini",
+      "kisa": "Akünün 12 voltluk gerilimini bujide kıvılcım oluşturacak on binlerce volta yükselten küçük transformatör.",
+      "gorev": "Motor kontrol ünitesinin (ECU) verdiği hassas zamanlama sinyaliyle her silindirin bujisine tam ateşleme anında yüksek gerilimli elektrik darbesi gönderir.",
+      "nasil": "İçinde demir çekirdek etrafına sarılı az turlu birincil (primer) ve çok turlu ikincil (sekonder) bakır sargılar vardır. Birincil sargıdan geçen 12 V akım motor kontrol ünitesi tarafından aniden kesildiğinde manyetik alan hızla çöker ve ikincil sargıda tipik 20.000–35.000 volt gerilim indüklenir. Bu modeldeki gibi her bujinin tepesine doğrudan oturan kalem bobinler (buji üstü bobin) yüksek gerilim kablosu kayıplarını ortadan kaldırır.",
+      "belirtiler": [
+        "Ani başlayan şiddetli motor titremesi ve tek silindirde ateşleme kesilmesi",
+        "Gösterge panelinde yanıp sönen motor arıza lambası (katalizörü korumak için yüklenilmemelidir)",
+        "Yokuşta ya da ani gaz verişlerde silkeleme ve çekiş düşüşü"
+      ],
+      "bakim": "Düzenli değişim aralığı yoktur; ancak aşınmış bujiler elektrot aralığını büyüterek bobini aşırı zorlar ve ömrünü kısaltır. Buji değişimlerinde kauçuk başlıklar çatlak açısından incelenmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Motor kontrol ünitesi, ateşleme sırası olan 1–3–4–2 düzeninde her silindirin bobinini krank konum sensörüne göre milisaniyenin altında hassasiyetle tetikler. Ateşleme avansı motor devri, yük ve vuruntu sensörü verisine göre üst ölü noktadan yaklaşık 5°–40° önce arasında sürekli değişir."
+    },
+    "benzin-enjektoru": {
+      "system": "yakit",
+      "ad": "Benzin enjektörü",
+      "kisa": "Yakıtı ince sis hâlinde emme kanalına (veya doğrudan silindire) püskürten elektromanyetik valf.",
+      "gorev": "Motor kontrol ünitesinin hesapladığı tam yakıt miktarını doğru zamanda püskürterek havanın yakıtla homojen karışmasını sağlar.",
+      "nasil": "Yakıt pompasının sabit basınç altında tuttuğu yakıt hattına bağlıdır. İçindeki küçük elektromıknatıs (solenoid) elektrik sinyali aldığında iğne valfi milisaniyeler içinde yukarı çeker ve yakıt ucundaki mikro deliklerden ince damlacıklar hâlinde emme supabının hemen önüne püskürtülür. Püskürtülen yakıt miktarı, enjektörün açık kalma süresiyle (tipik 2–15 milisaniye) belirlenir.",
+      "belirtiler": [
+        "Rölantide düzensizlik, tekleme ve egzoz emisyon değerlerinin bozulması",
+        "Yakıt tüketiminde artış ve motorun sıcakken geç çalışması (damlatan enjektör)",
+        "Zengin veya fakir karışım arıza kodları"
+      ],
+      "bakim": "Temiz yakıt kullanımı ve yakıt filtresinin zamanında değişimi enjektör deliklerinin tıkanmasını önler; gerektiğinde ultrasonik temizlik ve debi testi yapılabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bu modeldeki port (emme kanalı) enjeksiyon sistemleri tipik 3–4 bar basınçta çalışır ve püskürtme emme zamanında gerçekleşir. Doğrudan benzin enjeksiyonlu (GDI) motorlarda ise enjektör silindir içine bakar ve tipik 100–350 bar gibi çok daha yüksek basınçla çalışır; LPG dönüşümlü araçlarda ayrıca LPG enjektörleri paralel çalışır."
+    },
+    "kizdirma-bujisi": {
+      "system": "dizel",
+      "ad": "Kızdırma (ısıtma) bujisi",
+      "kisa": "Dizel motorlarda soğuk çalıştırmada yanma odasındaki havayı ısıtan elektrikli direnç elemanı.",
+      "gorev": "Soğuk havalarda silindir içindeki sıkıştırılmış havanın sıcaklığı yakıtı kendiliğinden tutuşturmaya yetmediğinde, yanma odasını saniyeler içinde kızdırarak ilk tutuşmayı kolaylaştırır.",
+      "nasil": "Benzinli bujiden farklı olarak kıvılcım üretmez; ucundaki metal ya da seramik ısıtıcı eleman 12 V elektrikle birkaç saniyede kızıl sıcağa ulaşır. Kontak açıldığında gösterge panelindeki sarmal simge yanarken ön ısıtma yapılır; motor çalıştıktan sonra da soğuk rölantide sarsıntıyı ve beyaz dumanı azaltmak için bir süre daha düşük güçte devrede kalabilir (son ısıtma).",
+      "belirtiler": [
+        "Soğuk sabahlarda uzun marş süresi ve motorun zor çalışması",
+        "İlk çalıştırmada egzozdan yoğun beyaz-gri duman ve sarsıntılı rölanti",
+        "Gösterge panelinde kızdırma bujisi uyarı ışığının sönmemesi veya yanıp sönmesi"
+      ],
+      "bakim": "Düzenli değişim süresi yoktur; arızalı kızdırma bujisi direnç ölçümüyle tespit edilir ve genelde takım hâlinde değiştirilir. Sökülürken kurum nedeniyle sıkışabileceğinden dikkatli ve uygun torkla çıkarılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern hızlı tip kızdırma bujilerinin ucu tipik 2–4 saniye içinde yaklaşık 850–1.100 °C sıcaklığa ulaşır. Dizel motorlarda ayrıca partikül filtresi (DPF) rejenerasyonu sırasında egzoz sıcaklığını kararlı tutmak için kızdırma bujileri kısa süreli devreye alınabilir."
+    },
+    "dizel-enjektoru": {
+      "system": "dizel",
+      "ad": "Dizel enjektörü",
+      "kisa": "Çok yüksek basınçlı motorini doğrudan sıkıştırılmış sıcak havanın içine atomize ederek püskürten hassas valf.",
+      "gorev": "Piston sıkıştırma üst ölü noktasına yaklaşırken yakıtı mikron düzeyinde damlacıklara bölerek doğrudan yanma odasına püskürtür; yanmanın zamanlamasını, gücünü ve sessizliğini doğrudan belirler.",
+      "nasil": "Common rail (ortak hat) yakıt hattından gelen çok yüksek basınçlı motorini, elektronik kontrollü solenoid ya da piezo (elektrikle şekil değiştiren kristal) eyleyiciyle açılan iğne sayesinde püskürtür. Dizel motorda buji yoktur; yakıt, yüksek sıkıştırma oranıyla ısınmış (tipik 500–700 °C) havanın içine girdiği anda kendiliğinden tutuşur. Modern enjektörler tek bir yanma çevriminde ön, ana ve son olmak üzere birden fazla mikro püskürtme yapar.",
+      "belirtiler": [
+        "Hızlanmada siyah duman ve belirgin dizel vuruntu (şakırtı) sesi",
+        "Zor çalışma, rölantide dalgalanma ve yakıt tüketiminde artış",
+        "Enjektör çevresinde kurum veya mazot sızıntısı ve arıza lambası"
+      ],
+      "bakim": "Dizel yakıt filtresinin zamanında değiştirilmesi ve sudan arındırılması enjektör ömrü için hayati önem taşır; su veya kir mikron hassasiyetindeki iğneyi hızla aşındırır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern common rail sistemlerinde püskürtme basıncı tipik 1.600–2.500 bar aralığına ulaşır ve nozul uçlarındaki 6–8 deliğin çapı saç telinden ince (yaklaşık 0,10–0,15 mm) olabilir. Bu yüksek basınç ve ön püskürtme sayesinde eski nesil dizellere göre hem gürültü hem de kurum emisyonu büyük ölçüde azaltılır."
+    },
+    "motor-govdesi": {
+      "system": "ev",
+      "ad": "Elektrik motoru gövdesi",
+      "kisa": "Statoru taşıyan, su soğutma ceketi ve dış kanatçıklarla motor ısısını uzaklaştıran alüminyum dış kasa.",
+      "gorev": "Stator çekirdeğini tam ekseninde sabitler, motorun iç elektrik bileşenlerini su, toz ve darbeden korur; sargılarda ve sac pakette oluşan ısıyı soğutma sıvısı kanallarıyla dışarı atar.",
+      "nasil": "Hafiflik ve yüksek ısı iletkenliği için alüminyum alaşımdan dökülür. Kesitte görülen iç ve dış duvarlar arasındaki halka biçimli kanallardan (soğutma ceketi) sıvı soğutucu dolaşır; dış yüzeydeki kanatçıklar da hava akımıyla ısı atımına destek olur. Üstteki bağlantı kutusuna (klemens) invertörden gelen üç fazlı turuncu yüksek gerilim kabloları girer.",
+      "belirtiler": [
+        "Gövde bağlantılarında soğutma sıvısı sızıntısı",
+        "Yüksek yükte motor aşırı sıcaklık uyarısı ve güç kısıtlaması",
+        "Yüksek gerilim kablo rakorlarında hasar veya yalıtım hatası uyarısı"
+      ],
+      "bakim": "Gövde bakım gerektirmez; ancak elektrikli tahrik soğutma devresinin sıvı seviyesi ve yüksek gerilim kablo bağlantılarının sızdırmazlığı periyodik bakımda kontrol edilir. Yüksek gerilim bileşenlerine yalnızca yetkili teknisyen müdahale etmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Otomotiv çekiş motorları tipik %90–96 verimle çalışsa da 100–200 kW güç düzeyinde birkaç kilovatlık ısı kaybı oluşur; bu ısıyı kompakt bir hacimden atmak için sıvı soğutmalı ceket zorunludur. Gövde aynı zamanda elektromanyetik girişimi (EMI) ekranlayarak aracın diğer elektronik sistemlerini korur."
+    },
+    "stator": {
+      "system": "ev",
+      "ad": "Stator çekirdeği",
+      "kisa": "Üç fazlı sargıların yerleştiği olukları barındıran ve dönen manyetik akıyı rotora yönlendiren sabit sac paket.",
+      "gorev": "Sargılardan geçen akımın ürettiği manyetik alanı güçlendirip küçük hava aralığı üzerinden rotora odaklayarak yüksek tork üretilmesini sağlar.",
+      "nasil": "Tek parça masif demir yerine, her biri ince yalıtkan kaplı yüzlerce silisli elektrik çeliği sacın üst üste preslenmesiyle (laminasyon) oluşturulur. İnce katmanlı bu yapı, değişken manyetik alanın demir içinde oluşturduğu girdap (fuko) akımlarını ve buna bağlı ısınma kayıplarını en aza indirir. İç çevresindeki diş ve oluk geometrisi, manyetik akının hava aralığında düzgün dağılmasını sağlar.",
+      "belirtiler": [
+        "Yüksek yük altında olağandışı vızıltı veya manyetik uğultu",
+        "Stator sıcaklığının normale göre hızla yükselmesi ve güç düşüşü",
+        "Sargı-çekirdek arası yalıtım arızası nedeniyle yüksek gerilim sisteminin devreyi kesmesi"
+      ],
+      "bakim": "Stator hareketli parça içermediği için düzenli mekanik bakım gerektirmez; soğutma devresinin verimli çalışması sargı ve sac yalıtımını korur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Elektrikli otomobil motorlarında silisli sac kalınlığı tipik 0,25–0,35 mm aralığındadır; sac inceldikçe yüksek devirlerdeki demir kayıpları düşer. Stator iç çapı ile rotor dış çapı arasındaki hava aralığı tipik 0,8–1,5 mm kadar dardır; boşluk ne kadar hassas ve küçükse manyetik akı o kadar verimli aktarılır."
+    },
+    "stator-sargilari": {
+      "system": "ev",
+      "ad": "Stator sargıları (üç faz)",
+      "kisa": "Stator oluklarına yerleştirilen ve üç fazlı alternatif akımla dönen manyetik alan üreten bakır iletkenler.",
+      "gorev": "İnvertörden gelen üç fazlı (U, V, W) akımı taşıyarak stator içinde rotorun etrafında dönen bir manyetik alan oluşturur. Yavaşlamada ise tersine çalışarak geri kazanımlı frenlemede elektrik enerjisi üretir.",
+      "nasil": "Üç ayrı faz sargısı (modelde kırmızı U, sarı V, mavi W) stator çevresine aralarında 120° elektriksel faz farkı olacak biçimde dağıtılır. İnvertör bu üç faza zamanla kaydırılmış sinüs akımları verdiğinde, fiziksel olarak hiçbir parça kıpırdamadan statorun içinde düzgün hızla dönen bir manyetik alan (turuncu ok) doğar. Modern elektrikli araçlarda oluk doluluk oranını artırmak için yuvarlak tel yerine dikdörtgen kesitli bakır saç tokası (hairpin) iletkenler sık kullanılır.",
+      "belirtiler": [
+        "Araç gösterge panelinde yüksek gerilim yalıtım hatası ve sürüşe geçememe",
+        "Aşırı ısınma uyarısı ve performans kısıtlaması",
+        "Faz dengesizliğine bağlı titreşimli kalkış veya çekiş kaybı"
+      ],
+      "bakim": "Bakır sargılar kapalı gövde içinde bakım gerektirmez; aşırı ısınma emaye yalıtımını yaşlandıracağından soğutma sisteminin bakımı önemlidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Kalıcı mıknatıslı senkron motorda (PMSM) en yüksek tork, dönen manyetik alan vektörü rotorun manyetik kutup ekseninden 90° elektriksel açı önde tutulduğunda elde edilir. Geri kazanımlı frenlemede invertör alan açısını rotorun gerisine çeker; böylece motor jeneratör gibi çalışıp kinetik enerjiyi elektriğe çevirerek bataryayı şarj eder."
+    },
+    "rotor": {
+      "system": "ev",
+      "ad": "Rotor (kalıcı mıknatıslı)",
+      "kisa": "İçine V düzeninde güçlü kalıcı mıknatıslar gömülmüş, dönen manyetik alanı izleyerek tork üreten döner çekirdek.",
+      "gorev": "Statorun oluşturduğu dönen manyetik alanla etkileşime girerek dönme kuvveti (tork) üretir ve bu gücü ortasındaki motor miline aktarır.",
+      "nasil": "Lamine silisli çelik sacların içine, kuzey (kırmızı) ve güney (mavi) kutupları ardışık dizilen güçlü nadir toprak (neodimyum) mıknatıslar gömülür. Statorun dönen manyetik alanı rotorun mıknatıslarını sürekli çekip iterek rotoru alanla tam aynı senkron hızda döndürür; bu nedenle bu motor türüne kalıcı mıknatıslı senkron motor (PMSM) denir. Fırça ya da bilezik bulunmadığı için sürtünme ve kıvılcım kaybı yoktur.",
+      "belirtiler": [
+        "Yüksek devirde belirgin titreşim (rotor balans bozukluğu)",
+        "Aşırı sıcaklık sonrası kalıcı tork ve verim düşüşü (mıknatısların kısmen mıknatıslığını kaybetmesi)",
+        "Stator-rotor temasına bağlı sürtme sesi (ağır rulman arızası sonucu)"
+      ],
+      "bakim": "Fırçasız yapısı sayesinde aşınan elektrik kontağı yoktur ve düzenli bakım gerektirmez; yalnızca soğutma sınırları içinde çalışması mıknatısları termal hasardan korur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Mıknatısların rotor yüzeyine yapıştırılmak yerine içine V biçiminde gömülmesi (IPM — içten mıknatıslı yapı) iki büyük avantaj sağlar: 15.000 d/dk üzerindeki merkezkaç kuvvetine karşı mıknatısları güvenle tutar ve mıknatıs torkuna ek olarak sac geometrisinden kaynaklanan relüktans torku kazandırır. Kutup çifti sayısı (bu kesitte 3 çift / 6 kutup; otomotivde tipik 3–4 çift) elektriksel frekans ile mekanik devir arasındaki oranı belirler."
+    },
+    "motor-mili": {
+      "system": "ev",
+      "ad": "Motor mili",
+      "kisa": "Rotorun ürettiği dönme kuvvetini dışarıdaki tek kademeli redüktöre (dişli kutusuna) aktaran çelik çıkış mili.",
+      "gorev": "Rotoru tam merkezinde taşır, iki ucundaki rulmanlarla dönme eksenini sabitler ve freze dişli çıkış ucundan çekiş torkunu aktarma organlarına iletir.",
+      "nasil": "Yüksek dayanımlı alaşımlı çelikten kademeli olarak tornalanır; ortadaki geniş bölüme rotor sac paketi sıkı geçme ya da kama ile sabitlenir. Ön uçtaki ince freze (yiv) dişleri redüktör giriş dişlisine boşluksuz geçer; arka uçta ise rotorun açısal konumunu ölçen resolver hedef diski yer alır.",
+      "belirtiler": [
+        "Hızlanma ve geri kazanımlı frenleme geçişlerinde tok tıkırtı (freze dişli aşınması)",
+        "Mil çıkış keçesinden redüktör yağı sızıntısı",
+        "Yüksek devirde uğultu veya salgı kaynaklı titreşim"
+      ],
+      "bakim": "Doğrudan bakım gerektirmez; ancak motor ile redüktör arasındaki yağ keçesinin sızdırmazlığı ve redüktör yağı kontrolleri mil frezelerini korur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Elektrik motorları sıfır devirden itibaren çok yüksek tork üretebildiği için mil, ani kalkış ve geri kazanımlı frenleme sırasındaki ters yönlü burulma darbelerine dayanacak biçimde sertleştirilir. Bazı yüksek güçlü tasarımlarda rotor ısısını doğrudan uzaklaştırmak için milin içi oyuk yapılır ve içinden soğutma yağı geçirilir."
+    },
+    "rulman": {
+      "system": "ev",
+      "ad": "Motor rulmanları",
+      "kisa": "Motor milini ön ve arka kapaklarda destekleyerek çok yüksek devirlerde düşük sürtünmeyle dönmesini sağlayan bilyeli yataklar.",
+      "gorev": "Rotor ve milin ağırlığını taşır, stator ile rotor arasındaki dar hava aralığının her hızda eşit kalmasını sağlar ve dönme sürtünmesini en aza indirir.",
+      "nasil": "İç bilezik motor miliyle birlikte döner, dış bilezik kapaktaki yuvada sabit durur; aralarındaki hassas çelik (veya seramik) bilyeler kafes içinde yuvarlanarak yükü aktarır. Elektrikli araç motorları içten yanmalı motorlara göre çok daha yüksek devirlere çıktığı için özel düşük sürtünmeli gres ve hassas toleranslı yüksek hızlı rulmanlar kullanılır.",
+      "belirtiler": [
+        "Araç hızıyla doğru orantılı artan metalik uğultu veya vınlama",
+        "İleri aşamada milde boşluk ve artan titreşim",
+        "Ağır arızada rotorun statora sürtmesi ve sistemin korumaya geçmesi"
+      ],
+      "bakim": "Motor rulmanları ömürlük yağlı ve kapalı tiptir, düzenli yağlama gerektirmez; uğultu belirtisi oluştuğunda erken değişim stator ve rotorun zarar görmesini önler. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Elektrikli çekiş motorlarında invertörün yüksek frekanslı anahtarlaması mil üzerinde küçük kaçak gerilimler oluşturabilir; bu akım çelik bilyelerden geçerse yatak yüzeyinde oyuklanma (elektro-erozyon) yapar. Bunu önlemek için hibrit seramik bilyeli rulmanlar veya mil topraklama fırçaları kullanılır; tipik maksimum devirler 12.000–18.000 d/dk aralığındadır."
+    },
+    "resolver": {
+      "system": "ev",
+      "ad": "Resolver (konum algılayıcısı)",
+      "kisa": "Rotorun o anki açısal konumunu ve dönüş hızını çok yüksek hassasiyetle ölçüp invertöre bildiren elektromanyetik sensör.",
+      "gorev": "Statorun dönen manyetik alanını rotor mıknatıslarıyla tam senkron tutabilmesi için invertöre rotorun kesin açısını anlık olarak bildirir.",
+      "nasil": "Milin arka ucunda dönen loblu çelik bir hedef disk ve bunu çevreleyen sabit sargılı bir okuyucu halkadan oluşur. Okuyucudaki uyarma bobinine yüksek frekanslı bir sinyal verilir; loblu disk döndükçe hava aralığı değişir ve iki ayrı çıkış bobininde açının sinüs ve kosinüsüne orantılı gerilimler doğar. İnvertör bu iki sinyalin oranından rotor açısını toz, yağ ve yüksek sıcaklıktan etkilenmeden hesaplar.",
+      "belirtiler": [
+        "Kalkışta sarsıntı, geri kayma veya motorun hiç tork üretmemesi",
+        "Gösterge panelinde tahrik sistemi arızası ve aracın güvenli moda geçmesi",
+        "Hız göstergesinde düzensizlik veya geri kazanımlı frenlemenin devre dışı kalması"
+      ],
+      "bakim": "Temassız çalıştığı için mekanik aşınma yapmaz ve düzenli bakım gerektirmez; motor sökülüp takıldığında sıfır açı kalibrasyonu (resolver offset) yazılım üzerinden yenilenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Değişken relüktanslı (VR) resolverlarda hedef diskin lob sayısı genellikle motorun kutup çifti sayısıyla eşleştirilir (bu kesitte 3 lob / 3X); böylece sensör doğrudan elektriksel açıyı üretir. Optik enkoderlere kıyasla tipik −40 °C ile +150 °C arası zorlu motor içi sıcaklıklarda ve ağır titreşimde çok daha güvenilirdir."
+    },
+    "motor-kapagi": {
+      "system": "ev",
+      "ad": "Ön ve arka motor kapakları",
+      "kisa": "Motor gövdesinin iki ucunu kapatan, rulman yuvalarını taşıyan ve motoru redüktöre bağlayan alüminyum kapaklar.",
+      "gorev": "Ön ve arka rulmanları tam eş eksenli biçimde tutar, motorun içini dış ortamdan yalıtır; ön kapak motoru redüktöre flanşla bağlar, arka kapak ise resolver sensörünü korur.",
+      "nasil": "Radyal takviye nervürleriyle güçlendirilmiş alüminyum döküm parçalardır ve gövde flanşına çevresel cıvatalarla sızdırmaz conta eşliğinde sıkılır. Kapaklardaki rulman yuvaları mikron hassasiyetinde işlenir; çünkü en küçük eksen kaçıklığı dar hava aralığındaki manyetik dengeyi bozar ve rulman ömrünü kısaltır.",
+      "belirtiler": [
+        "Ön kapak ile redüktör birleşiminde yağ sızıntısı",
+        "Kapak çatlağı veya gevşek cıvatalar nedeniyle su/nem girişi ve yalıtım hatası",
+        "Rulman yuvası aşındığında eksenel tıkırtı ve uğultu"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; periyodik kontrollerde kapak birleşimlerinde yağ veya nem sızıntısı olup olmadığı gözden geçirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Ön kapakta çıkış mili çevresinde yüksek devire uygun dudaklı yağ keçesi bulunur; bu keçe redüktör dişli yağının kuru stator bölümüne girmesini engeller (yağ soğutmalı motorlar hariç). Radyal nervürler yüksek frekanslı elektromanyetik titreşimlerden doğan akustik vınlamayı da azaltır."
+    }
+  }
+}

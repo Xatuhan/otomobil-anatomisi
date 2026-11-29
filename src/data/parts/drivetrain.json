@@ -1,0 +1,75 @@
+{
+  "system": "aktarma",
+  "parts": {
+    "sanziman": {
+      "ad": "Şanzıman (6 ileri manuel)",
+      "kisa": "Motorun dönme hızını ve torkunu (çekme kuvvetini) aracın hızına ve yol eğimine göre dişli oranlarıyla uyarlayan vites kutusudur.",
+      "gorev": "İçten yanmalı motor yalnızca belirli bir devir aralığında verimli çalıştığı için kalkışta yüksek çekiş kuvveti, yüksek hızda ise düşük motor devri ve yakıt ekonomisi sağlar. Ayrıca geri vitesle aracın geriye hareket etmesine imkân verir.",
+      "nasil": "Giriş mili motordan (debriyaj üzerinden) aldığı dönüşü paralel çıkış miline farklı boyutlardaki altı ileri dişli çifti üzerinden aktarır. Birinci viteste küçük giriş dişlisi büyük çıkış dişlisini çevirir; bu yüksek oran (örneğin yaklaşık 3,4:1) hızı düşürür ama tekerleklere giden torku katlayarak kolay kalkış sağlar. Üst viteslerde oran küçülür (altıncı viteste tipik olarak 0,6–0,7:1 civarı); böylece otoyolda motor daha düşük devirde, sessiz ve ekonomik döner. Senkromeç (eşzamanlayıcı) bilezikleri vites değiştirirken dişlilerin hızını sürtünmeyle eşitleyerek gıcırtısız geçiş sağlar.",
+      "belirtiler": [
+        "Vites geçişlerinde gıcırtı, takılma ya da zorlama (senkromeç aşınması veya yanlış yağ)",
+        "Belirli viteslerde hızla artan uğultu veya inleme sesi (rulman ya da dişli aşınması)",
+        "Gaz bırakıldığında vitesin kendiliğinden boşa atması",
+        "Şanzıman gövdesi altında ya da aks keçeleri çevresinde şanzıman yağı sızıntısı"
+      ],
+      "bakim": "Şanzıman yağı seviyesi ve kaçak durumu periyodik bakımlarda kontrol edilir; bazı üreticiler uzun ömürlü yağ kullansa da manuel şanzıman yağının tipik olarak 60.000–100.000 km aralığında doğru viskozite ve dişli yağı (GL) sınıfındaki yağla yenilenmesi vites geçişlerini ve rulman ömrünü korur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Önden çekişli araçlarda dişli kutusu ile diferansiyel tek bir alüminyum gövde (transaks) içinde birleşiktir. Dişliler sessiz çalışma için çoğunlukla helisel (eğik dişli) kesilir. Şanzıman üzerinde hız sensörü ve geri vitese takıldığında geri lambalarını yakan geri vites müşiri bulunur. Elektrikli araçlarda motor sıfır devirden itibaren yüksek tork verdiği için çok vitesli şanzıman yerine tek kademeli sabit oranlı redüktör kullanılır."
+    },
+    "debriyaj": {
+      "ad": "Debriyaj (kavrama)",
+      "kisa": "Motorun volanı ile şanzımanın giriş mili arasında yer alan, vites değişimi ve yumuşak kalkış için güç akışını kesip yeniden bağlayan sürtünmeli kavrama düzeneğidir.",
+      "gorev": "Vites değiştirirken motoru şanzımandan ayırır, araç dururken motorun çalışmaya devam etmesini sağlar ve kalkışta motorun dönüşünü tekerleklere sarsıntısız biçimde aktarır.",
+      "nasil": "Üç ana parçadan oluşur: volan ile baskı plakası arasına sıkışan sürtünme balatalı debriyaj diski, güçlü diyafram yayı taşıyan baskı plakası ve bu yaya basan bilyalı ayırma rulmanı. Pedal serbestken diyafram yayı baskı plakasını ileri iter, disk volana sımsıkı bastırılır ve motorun dönme kuvveti sürtünmeyle şanzıman giriş miline geçer. Sürücü debriyaj pedalına bastığında hidrolik (veya telli) sistem ayırma çatalı ve rulmanı üzerinden diyafram yayının ortasına basar; baskı plakası geri çekilir, disk serbest kalır ve güç akışı kesilir.",
+      "belirtiler": [
+        "Gaza basıldığında motor devri hızla yükseldiği hâlde aracın aynı oranda hızlanmaması (debriyaj kaçırması)",
+        "Debriyaj pedalının çok yukarıda kavraması ya da normalden sertleşmesi",
+        "Kalkışta araçta titreme, silkeleme veya yanık balata kokusu",
+        "Debriyaj pedalına basıldığında şanzıman tarafından uğultu ya da hışırtı gelmesi (ayırma rulmanı aşınması)"
+      ],
+      "bakim": "Debriyaj balatası fren balatası gibi aşınan bir parçadır; kullanım tarzına ve şehir içi trafiğe bağlı olarak tipik 80.000–180.000 km ömre sahiptir. Işıklarda ayağı debriyaj pedalında bekletmemek ve yarım debriyajda uzun süre tutmamak ömrünü ciddi biçimde uzatır; değişimde baskı, disk ve rulman set hâlinde yenilenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Debriyaj diski, şanzıman giriş milinin yivlerine (kanallarına) geçer ve eksenel olarak hafifçe kayabilir. Disk sürtünme yüzeyleri ısıya dayanıklı organik ya da kompozit balata malzemesinden üretilir; çapı binek araçlarda tipik olarak 200–240 mm aralığındadır. Modern araçların çoğunda ayırma mekanizması hidrolik olarak fren hidroliği haznesinden beslenir."
+    },
+    "diferansiyel": {
+      "ad": "Diferansiyel",
+      "kisa": "Şanzımandan gelen dönme kuvvetini sağ ve sol ön tekerleklere paylaştırırken, virajlarda iki tekerleğin farklı hızlarda dönmesine izin veren dişli mekanizmasıdır.",
+      "gorev": "Düz giderken iki çekiş tekerleğine eşit hız ve tork iletir; viraj dönerken dışta kalan tekerleğin içteki tekerlekten daha hızlı dönmesini sağlayarak lastiklerin kaymasını ve aktarma organlarının zorlanmasını önler.",
+      "nasil": "Araç bir virajı dönerken dıştaki tekerlek daha büyük bir yay çizdiği için içteki tekerleğe göre daha uzun mesafe kat eder ve daha hızlı dönmek zorundadır. Diferansiyel gövdesinin dışındaki büyük halka dişli, şanzıman çıkış milindeki son tahrik pinyonundan aldığı hareketle kafesi döndürür. Kafesin içindeki küçük konik planet dişliler, aks millerine bağlı yan dişlilerle kavuşur: düz yolda planet dişliler kendi ekseninde dönmeden her iki tekerleği aynı hızda çevirir; virajda ise kendi eksenlerinde dönerek bir tekerleğin hızlanmasına, diğerinin aynı oranda yavaşlamasına izin verir.",
+      "belirtiler": [
+        "Hızla artan, özellikle gaz verirken ya da gazı bırakırken değişen sürekli uğultu sesi",
+        "Kalkışta ya da viraj çıkışında aktarma bölgesinden gelen takırtı ve boşluk hissi",
+        "Şanzıman-diferansiyel birleşiminden ya da aks çıkış keçelerinden yağ kaçağı",
+        "Keskin dönüşlerde ön tekerleklerde kasılma veya takılma hissi"
+      ],
+      "bakim": "Önden çekişli bu araçta diferansiyel şanzıman gövdesinin içinde yer alır ve aynı şanzıman yağıyla yağlanır; ayrı bir yağ dolumu yoktur. Aks keçelerinde terleme ya da kaçak olup olmadığı bakımlarda kontrol edilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Son tahrik (pinyon ve halka dişli) oranı binek araçlarda tipik olarak 3,5:1 ile 4,3:1 arasındadır ve tüm viteslerin toplam aktarma oranını belirler. Açık diferansiyel her iki tekerleğe eşit tork gönderir; bu nedenle bir tekerlek buz veya çamurda patinaja düşerse diğer tekerleğe de düşük tork gider. Modern araçlarda elektronik çekiş kontrolü (ASR/ESP), patinaj yapan tekerleğe fren uygulayarak torku tutunan tekerleğe yönlendirir."
+    },
+    "aks-mili": {
+      "ad": "Aks mili (homokinetik mafsallı)",
+      "kisa": "Diferansiyelden çıkan dönme kuvvetini ön tekerlek göbeklerine ileten iki adet yarım mil ve uçlarındaki esnek mafsallardır. Elektrikli dahil tüm araç türlerinde bulunur.",
+      "gorev": "Tekerlek süspansiyonla yukarı-aşağı hareket ederken ve direksiyonla sağa-sola dönerken dönme hareketini hız dalgalanması olmadan, kesintisiz ve sarsıntısız biçimde tekerleğe aktarır.",
+      "nasil": "Her aks milinin iki ucunda homokinetik (sabit hızlı) mafsal bulunur: tekerlek tarafındaki bilyalı dış mafsal direksiyonun yaklaşık 45°'ye varan büyük dönüş açılarını karşılar; şanzıman tarafındaki üç ayaklı (tripod) iç mafsal ise süspansiyon inip kalkarken milin uzunluğunun birkaç santimetre uzayıp kısalmasına izin verir. Her iki mafsalın üzeri özel gres yağıyla dolu akordeon biçimli kauçuk körüklerle kaplıdır. Körük yırtılırsa gres dışarı savrulur, içeri giren su ve kum mafsalı kısa sürede aşındırır.",
+      "belirtiler": [
+        "Direksiyon tam sağa ya da sola çevrilip gaza basıldığında tekerlek tarafından ritmik 'tık-tık-tık' sesi (dış mafsal aşınması)",
+        "Özellikle hızlanırken araç gövdesinde sağa-sola yalpalama veya titreşim (iç mafsal aşınması)",
+        "Jant iç yüzeyinde ya da davlumbazda koyu renkli fırlamış gres yağı izi (yırtık körük)",
+        "Kalkışta ya da geri viteste tek bir metalik klik sesi (mafsal ya da göbek yivi boşluğu)"
+      ],
+      "bakim": "Her periyodik bakımda ve lastik değişiminde kauçuk körükler çatlak, yırtık ve kelepçe gevşekliği açısından kontrol edilmelidir. Körük yırtıldığı erken fark edilip değiştirilirse mafsal kurtarılabilir; geç kalınırsa aks mafsalı ya da komple aks mili yenilenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Önden çekişli araçlarda diferansiyel genellikle aracın tam ortasında olmadığından sağ ve sol aks milleri farklı uzunluktadır; uzun tarafta tork yönlendirmesini (ani hızlanmada direksiyonun bir yana çekmesini) azaltmak için ara destek rulmanlı iki parçalı mil kullanılabilir. Elektrikli araçlarda aks milleri tek kademeli redüktörün içindeki diferansiyelden ön tekerleklere bağlanır."
+    },
+    "vites-halatlari": {
+      "ad": "Vites halatları",
+      "kisa": "Kabindeki vites kolunun hareketini motor bölmesindeki şanzıman seçici mekanizmasına aktaran ikiz çelik kumanda halatlarıdır.",
+      "gorev": "Sürücünün vites kolunu sağa-sola ve ileri-geri oynatmasını şanzıman üzerindeki seçici kollarına boşluksuz, sessiz ve hassas biçimde iletir.",
+      "nasil": "İki ayrı esnek kılıflı çelik halattan oluşur: biri vites kolunun sağa-sola hareketini aktararak hangi vites yolunun seçileceğini (1-2, 3-4, 5-6) belirler, diğeri ise ileri-geri hareketi ileterek o yoldaki vites dişlisini kavrar. Kabin tabanından yangın duvarını geçerek şanzıman üstündeki küresel mafsallı kollara bağlanır. Sert bağlantı çubuklarına kıyasla esnek halatlar motor ve şanzıman titreşimini vites koluna çok daha az iletir.",
+      "belirtiler": [
+        "Vites kolunun aşırı boşluklu, gevşek ya da süngerimsi hissetmesi (halat ucu burcu aşınması)",
+        "Bazı viteslerin (örneğin 1. ya da geri vitesin) zor geçmesi ya da yerini bulamaması (halat ayarı bozukluğu)",
+        "Vites kolunun tamamen boşa düşmesi ve vites değiştirilememesi (halat kopması ya da ucunun yerinden çıkması)",
+        "Kışın çok soğuk havalarda vites kolunun sertleşmesi (kılıf içine nem girmesi)"
+      ],
+      "bakim": "Normal şartlarda bakım gerektirmez; vites geçişlerinde sertlik ya da boşluk hissedilirse halat uçlarındaki plastik burçlar ve ayar mekanizması kontrol edilip gerekirse ayarlanır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Halatların içinde düşük sürtünmeli PTFE (teflon) astarlı dış kılıf ve bükülmeden hem itme hem çekme kuvveti aktarabilen çok telli çelik iç halat bulunur. Halat üzerindeki ayar kovanları, şanzıman sökülüp takıldıktan sonra vites yollarının milimetrik hizalanmasını sağlar."
+    }
+  }
+}

@@ -14,7 +14,7 @@
         "Emisyon muayenesinden geçemiyor"
       ],
       "bakim": "Düzenli bakımı yoktur; ömrü motorun sağlıklı yanma yapmasına bağlıdır. Yağ yakan motor, yanmamış yakıt gönderen ateşleme arızası ya da kurşunlu yakıt katalizörü kısa sürede bozar. Yakıt deposu boşalana kadar kullanmak ve arızalı bujiyle uzun süre sürmekten kaçının. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Seramik petek tipik olarak inç kare başına 400–600 hücre taşır. Çalışma sıcaklığı 400–800 °C, aşırı ısındığında (950 °C üzeri) seramik erir. Katalizör motor çalıştıktan sonra ısınana kadar verimsizdir; bu yüzden soğuk çalıştırma emisyonu yüksektir. LPG'li araçta aynı katalizör kullanılır."
+      "teknik": "Seramik petek tipik olarak inç kare başına 400–600 hücre taşır. Tipik çalışma sıcaklığı 400–800 °C, aşırı ısındığında (yaklaşık 950 °C üzeri) seramik erir. Katalizör motor çalıştıktan sonra ısınana kadar verimsizdir; bu yüzden soğuk çalıştırma emisyonu yüksektir. LPG'li araçta aynı katalizör kullanılır."
     },
     "lambda-sondasi": {
       "ad": "Lambda sondası (oksijen sensörü)",
@@ -57,7 +57,7 @@
         "Güç kaybı ve yakıt tüketiminde artış (içerisi tıkanmışsa)"
       ],
       "bakim": "Altı periyodik olarak kontrol edilir. Su damlıyorsa susturucunun altında boşaltma deliği olup olmadığına bakın; pas ve delik çıkarsa yenilenir. Susturucu ömrü kısa yolculuk yapan araçlarda azalır. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Susturuculer yansımalı (bölmeli) ve yutmalı (cam yünü dolgulu) olmak üzere iki tiptir; çoğu binek araç ikisini birleştirir. Susturucu içinde birkaç yüz Hz'den birkaç kHz'e kadar sesin büyük kısmı bastırılır. Yönetmelikler araç gürültüsü için üst sınır koyar ve muayenede ölçülebilir."
+      "teknik": "Susturucular yansımalı (bölmeli) ve yutmalı (cam yünü dolgulu) olmak üzere iki tiptir; çoğu binek araç ikisini birleştirir. Susturucu içinde birkaç yüz Hz'den birkaç kHz'e kadar sesin büyük kısmı bastırılır. Yönetmelikler araç gürültüsü için üst sınır koyar ve muayenede ölçülebilir."
     },
     "arka-susturucu": {
       "ad": "Arka susturucu ve egzoz ucu",
@@ -84,7 +84,7 @@
         "Taban halısı ya da zemin egzoz hattının üzerinde alışılmadık sıcak",
         "Boru ile sac arasında yabancı madde (yaprak, kuru ot) birikmiş"
       ],
-      "bakim": "Gevşek ya da çıngıldayan sac sökülmeden önce cıvata ve rondelalarla sıkılabilir. Kopmuş ısı kalkanı atılmamalı; yenisi takılmalıdır. Park ederken sıcak egzozun kuru ot ve yaprak üzerinde kalmamasına dikkat edin. Üreticinin bakım kitapçığı esastır.",
+      "bakim": "Gevşek ya da çıngıldayan sac sökülmesine gerek kalmadan cıvata ve rondelalarla sıkılabilir. Kopmuş ısı kalkanı atılmamalı; yenisi takılmalıdır. Park ederken sıcak egzozun kuru ot ve yaprak üzerinde kalmamasına dikkat edin. Üreticinin bakım kitapçığı esastır.",
       "teknik": "Isı kalkanları tipik olarak 0,3–0,8 mm kalınlığında alüminyum ya da alüminyum kaplı çeliktir. Egzoz borusu yüzeyi yüzlerce santigrat dereceye ulaşabilir; yansıtıcı kalkan ışıma ile geçen ısıyı kabaca yarıya kadar azaltabilir. Katalizörün çevresinde de benzer bir kalkan vardır."
     }
   }

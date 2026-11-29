@@ -4,6 +4,8 @@
  * ısıtılan buharlaştırıcı-regülatör (redüktör), gaz faz filtresi, enjektör rampası, MAP sensörü,
  * LPG beyni ve gösterge panelindeki yakıt seçim anahtarı. Hepsi yalnızca `lpg` türünde bulunur.
  */
+import { Vector3, Quaternion, Euler } from 'three';
+
 const TAU = Math.PI * 2;
 const HALF = Math.PI / 2;
 
@@ -34,10 +36,10 @@ const arc = (cx, cy, r, a0, a1, n = 6) =>
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   });
 
-function alignY(THREE, dir) {
-  const v = new THREE.Vector3(...dir).normalize();
-  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v);
-  const e = new THREE.Euler().setFromQuaternion(q);
+function alignY(dir) {
+  const v = new Vector3(...dir).normalize();
+  const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), v);
+  const e = new Euler().setFromQuaternion(q);
   return [e.x, e.y, e.z];
 }
 
@@ -45,11 +47,11 @@ function rod(ctx, a, b, r0, r1 = r0, seg = 12) {
   const d = sub(b, a);
   const len = Math.hypot(...d);
   return ctx.S.xf(ctx.S.cyl(r1, r0, len, seg), {
-    r: alignY(ctx.THREE, d),
+    r: alignY(d),
     p: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2],
   });
 }
-const hex = (ctx, p, dir, r, h) => ctx.S.xf(ctx.S.cyl(r, r, h, 6), { r: alignY(ctx.THREE, dir), p });
+const hex = (ctx, p, dir, r, h) => ctx.S.xf(ctx.S.cyl(r, r, h, 6), { r: alignY(dir), p });
 const toX = (S, g, p = [0, 0, 0]) => S.xf(g, { r: [0, 0, -HALF], p });
 
 /** Polyline'ı t kalınlığında şerit çokgenine çevirir (2B). */
@@ -92,7 +94,7 @@ function strapLine(xs) {
 }
 
 export function build(ctx) {
-  const { S, M, THREE, D, mesh, part } = ctx;
+  const { S, M, D, mesh, part } = ctx;
   const LP = ['lpg'];
 
   // ================================ LPG TANKI ================================
@@ -186,7 +188,7 @@ export function build(ctx) {
   {
     const at = LPG_DOLUM;
     const dir = [-0.5, -0.85, 0]; // ağız aşağı ve arkaya bakar
-    const R = alignY(THREE, dir);
+    const R = alignY(dir);
     const geo = S.xf(
       S.merge([
         S.lathe(

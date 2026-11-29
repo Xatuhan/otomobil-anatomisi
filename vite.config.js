@@ -37,5 +37,6 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.js'],
+    testTimeout: 20_000, // aracın tamamını kuran testler paralel koşuda 5 sn'yi aşabilir
   },
 });

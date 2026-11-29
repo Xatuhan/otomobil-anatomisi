@@ -6,6 +6,17 @@ const GROUP_LABELS = {
   'sanziman-takimi': 'Şanzımanı komple sök',
   'egzoz-hatti-takimi': 'Egzoz hattını komple sök',
   'dizel-enjeksiyon-takimi': 'Enjeksiyon sistemini komple sök',
+  'blok-takimi': 'Blok takımını sök',
+  'kapak-takimi': 'Kapak takımını sök',
+  'krank-takimi': 'Krank takımını sök',
+  'supap-takimi': 'Supap takımını sök',
+  'manifold-takimi': 'Manifold takımını sök',
+  'atesleme-takimi': 'Ateşleme takımını sök',
+  'yakit-takimi': 'Yakıt takımını sök',
+  'govde-takimi': 'Gövde takımını sök',
+  'stator-takimi': 'Stator takımını sök',
+  'rotor-takimi': 'Rotor takımını sök',
+  'sensor-takimi': 'Sensör takımını sök',
 };
 
 function section(title, ...body) {
@@ -93,7 +104,14 @@ export function createSheet(container, handlers) {
             section('BAKIM', el('p', { text: c.bakim })),
             el('details', {}, el('summary', { text: 'TEKNİK AYRINTI' }), el('p', { text: c.teknik })),
           ]
-        : el('p', { class: 'note', text: 'Bu parçanın açıklaması henüz eklenmedi.' }),
+        : el('p', {
+            class: 'note',
+            text: p.loadError
+              ? 'Parça açıklaması yüklenemedi; bağlantınızı kontrol edip parçayı yeniden seçin.'
+              : p.loading
+                ? 'Parça açıklaması yükleniyor…'
+                : 'Bu parçanın açıklaması henüz eklenmedi.',
+          }),
       el('p', { class: 'meta' }, el('b', { text: 'Bulunduğu türler: ' }), variants, p.count > 1 ? ` · Araçta ${p.count} adet` : ''),
     ));
     container.scrollTop = 0;

@@ -4,6 +4,8 @@
  * Çevrim: kompresör → (yüksek basınç, sıcak gaz) → kondenser → sıvı hattı → genleşme valfi (yangın
  * duvarı) → evaporatör → emiş hortumu → kompresör.
  */
+import { Vector3, Quaternion } from 'three';
+
 const TAU = Math.PI * 2;
 const PI2 = Math.PI / 2;
 
@@ -26,15 +28,15 @@ function polyV(r, w, ribs, hub = 0) {
 }
 
 export function build(ctx) {
-  const { S, M, D, V, mesh, part, THREE } = ctx;
+  const { S, M, D, V, mesh, part } = ctx;
   const rel = (pts, c) => pts.map((p) => [p[0] - c[0], p[1] - c[1], p[2] - c[2]]);
-  const up = new THREE.Vector3(0, 1, 0);
+  const up = new Vector3(0, 1, 0);
   const rod = (a, b, r, seg = 10) => {
-    const va = new THREE.Vector3(...a);
-    const vb = new THREE.Vector3(...b);
+    const va = new Vector3(...a);
+    const vb = new Vector3(...b);
     const d = vb.clone().sub(va);
     const g = S.cyl(r, r, d.length(), seg);
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, d.normalize()));
+    g.applyQuaternion(new Quaternion().setFromUnitVectors(up, d.normalize()));
     const m = va.add(vb).multiplyScalar(0.5);
     return g.translate(m.x, m.y, m.z);
   };
@@ -68,12 +70,14 @@ export function build(ctx) {
     for (const p of [hi, lo]) body.push(S.xf(S.cyl(0.011, 0.011, 0.016, 12), { r: [0, 0, PI2], p: [p[0] - 0.008, p[1], p[2]] }));
     // basınç emniyet valfi
     body.push(S.xf(S.cyl(0.007, 0.007, 0.012, 8), { p: [0.04, 0.045, 0.125] }));
+    const pulleyMesh = mesh(S.merge(pulley), M.celik);
+    pulleyMesh.name = 'kasnak';
     part({
       id: 'klima-kompresoru',
       system: 'klima',
       variants: V.ICE,
       at,
-      meshes: [mesh(S.merge(pulley), M.celik), mesh(S.merge(body), M.aluminyum), mesh(clutch, M.celikKoyu)],
+      meshes: [pulleyMesh, mesh(S.merge(body), M.aluminyum), mesh(clutch, M.celikKoyu)],
       detach: [0.15, -0.3, -0.2],
       explode: [0.18, -0.2, -0.28],
     });

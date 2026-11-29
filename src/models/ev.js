@@ -9,6 +9,8 @@
  * diferansiyel, akuYeri, genlesmeKabi, radyator). dims.js'te olmayan konumlar aşağıda yerel
  * sabit olarak tanımlıdır; başka bir sistemle buluşanlar raporda belirtilmiştir.
  */
+import { Vector3, Quaternion } from 'three';
+
 const TAU = Math.PI * 2;
 const HALF = Math.PI / 2;
 const EV = ['ev'];
@@ -113,7 +115,7 @@ function stadium(cx, cy, w, h, n = 12) {
 }
 
 export function build(ctx) {
-  const { S, M, D, mesh, part, THREE } = ctx;
+  const { S, M, D, mesh, part } = ctx;
 
   // --- küçük şekil yardımcıları (hepsi yerel uzayda) ---
   const bx = (w, h, d, p, r = [0, 0, 0]) => S.xf(S.box(w, h, d), { p, r });
@@ -129,7 +131,7 @@ export function build(ctx) {
   /** Hortum kelepçesi: d yönüne dik halka. */
   const clamp = (pWorld, dir, at, R) => {
     const g = S.torus(R, 0.0028, 6, 18);
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...dir).normalize()));
+    g.applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), new Vector3(...dir).normalize()));
     const q = sub(pWorld, at);
     g.translate(q[0], q[1], q[2]);
     return g;

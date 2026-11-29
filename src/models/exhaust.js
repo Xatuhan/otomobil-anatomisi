@@ -7,6 +7,8 @@
  * Hat tünelin altından düz geçer (x 0.3–0.7: dizelde SCR kutusu bu düz bölüme oturur),
  * orta susturucudan sonra arka susturucuya, oradan sağ arkadaki egzoz ucuna gider.
  */
+import { Vector3, Quaternion } from 'three';
+
 const PI2 = Math.PI / 2;
 
 /** Katalitik konvertör gövdesinin merkezi (eksen X). Manifold flanşı x=1.27'dedir. */
@@ -14,7 +16,7 @@ export const KATALIZOR_YERI = [1.16, 0.52, -0.1];
 const HAT_BASI = [1.05, 0.22, 0.06]; // konvertör/DPF çıkış borusunun taban altındaki ucu
 
 export function build(ctx) {
-  const { S, M, D, V, mesh, part, THREE } = ctx;
+  const { S, M, D, V, mesh, part } = ctx;
   const rel = (pts, c) => pts.map((p) => [p[0] - c[0], p[1] - c[1], p[2] - c[2]]);
   const toX = (g) => S.xf(g, { r: [0, 0, -PI2] }); // lathe ekseni Y → +X
   const hexAt = (r, h, p, rot = [0, 0, 0]) => S.xf(S.cyl(r, r, h, 6), { p, r: rot });
@@ -188,13 +190,13 @@ export function build(ctx) {
     const tailPts = rel([[-2.2, 0.27, -0.36], [-2.21, 0.27, -0.43], [-2.228, 0.27, -0.48], [-2.246, 0.27, -0.511]], at);
     const tail = S.tube(tailPts, 0.0255, { segments: 24, radial: 14 });
     // egzoz ucu: D.egzozUcu merkezinde, hafif dışa açılı krom boru
-    const dir = new THREE.Vector3(-1, 0, -0.25).normalize();
+    const dir = new Vector3(-1, 0, -0.25).normalize();
     const tipCenter = rel([D.egzozUcu], at)[0];
     const tipG = S.merge([
       S.xf(S.lathe([[0.03, -0.045], [0.032, -0.04], [0.0345, -0.03], [0.0345, 0.04], [0.0325, 0.045], [0.0305, 0.043], [0.0305, -0.04]], 28), {}),
       S.xf(S.cyl(0.0345, 0.0345, 0.006, 28, true), { p: [0, 0.0, 0] }),
     ]);
-    tipG.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir));
+    tipG.applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir));
     tipG.translate(...tipCenter);
     const tip = mesh(tipG, M.krom);
     tip.name = 'egzoz-ucu';

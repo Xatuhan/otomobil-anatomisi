@@ -1,0 +1,270 @@
+{
+  "system": "govde",
+  "parts": {
+    "govde-iskeleti": {
+      "ad": "Gövde iskeleti (monokok şasi)",
+      "kisa": "Aracın tüm mekanik parçalarını taşıyan ve yolcuları çevreleyen bütünleşik çelik güvenlik kafesi.",
+      "gorev": "Motoru, süspansiyonu, kabini ve dış panelleri tek bir rijit yapıda birleştirir. Çarpışma anında darbe enerjisini ön ve arka ezilme bölgelerinde (kontrollü katlanarak enerjiyi emen bölümler) sönümlerken yolcu kabinini sağlam tutar.",
+      "nasil": "Modern binek araçlar ayrı bir alt şasi çerçevesi yerine monokok (kendinden taşıyıcı) yapı kullanır. Taban sacı, orta tünel, marşpiyeller (yan eşik kirişleri), A/B/C tavan direkleri, yangın duvarı ve ön/arka şasi kolları binlerce punta kaynağıyla birleştirilir. Ön ve arka şasi kolları nispeten yumuşak çelikten katlanacak biçimde, yolcu kafesi ve B direkleri ise ultra yüksek dayanımlı sıcak şekillendirilmiş çelikten yapılır; böylece çarpışma yükü taban, marşpiyel ve tavan rayı üzerinden güvenli yollara dağıtılır.",
+      "belirtiler": [
+        "Kapı, kaput veya bagaj aralıklarının bozulması ya da kapıların sürterek kapanması (şasi geometrisinde kayma)",
+        "Taban altından ya da marşpiyellerden gelen paslanma ve yapısal çürüme",
+        "Kaza sonrası rot ayarı yapılsa bile aracın düz gitmemesi (taşıyıcı kol eğilmesi)",
+        "Bozuk yolda kabin içinden gelen aşırı gıcırtı ve burulma sesleri"
+      ],
+      "bakim": "Alt gövdedeki pütür (korozyon önleyici alt kaplama) ve tahliye kanalları kış ayları sonrası yıkanıp pas açısından kontrol edilmelidir. Kaza sonrası taşıyıcı yapı ölçümleri lazerli şasi tezgâhında kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tipik bir C segmenti sedanın çıplak gövde iskeleti yaklaşık 280–360 kg ağırlığındadır ve burulma rijitliği yaklaşık 20.000–35.000 Nm/derece aralığındadır. A direği ön camın iki yanında, B direği ön ve arka kapılar arasında, C direği ise arka camın iki yanında yer alır; yüksek dayanımlı bor çeliği özellikle B direği ve marşpiyel iç takviyelerinde kullanılır."
+    },
+    "tavan": {
+      "ad": "Tavan paneli",
+      "kisa": "Yolcu kabinini üstten örten, ön ve arka cam arasında aerodinamik yay çizen dış sac panel.",
+      "gorev": "Kabini yağmur, güneş ve dış etkenlerden korur; aynı zamanda tavan yan rayları ve enine traverslerle birleşerek gövdenin burulma direncine ve takla dayanımına katkıda bulunur.",
+      "nasil": "İnce preslenmiş çelik ya da alüminyum sacdan kavisli olarak üretilir ve tavan yan raylarına lazer kaynağı ya da yapısal yapıştırıcıyla bağlanır. Altındaki enine destek kirişleri (traversler) sacın yüksek hızda titreşmesini önler ve yan darbe yükünü karşı tarafa aktarır.",
+      "belirtiler": [
+        "Tavan döşemesinde ıslaklık veya su lekeleri (tavan çıtası, anten contası veya cam sızdırmazlık kaçakları)",
+        "Yüksek hızda tavandan gelen rezonans veya titreşim sesi (travers yapıştırıcısının ayrılması)",
+        "Dolu veya darbe kaynaklı ezik ve boya çatlakları"
+      ],
+      "bakim": "Tavan çıtası olukları ve anten taban contası yaprak ve kirden arındırılmalı, boya çizikleri paslanmadan onarılmalıdır. Tavan portbagajı kullanılırken izin verilen azami yük (tipik 50–75 kg) aşılmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tavan sacı tipik olarak 0,65–0,8 mm kalınlığındadır. Hafif enine ve boyuna bombe, ince sacın esnemeden geniş bir açıklığı taşımasını sağlar; arka bölümdeki köpekbalığı yüzgeci biçimli anten radyo ve konum sinyallerini alırken hava sürtünmesini düşük tutar."
+    },
+    "kaput": {
+      "ad": "Motor kaputu",
+      "kisa": "Motor bölmesini üstten örten, bakım için açılabilen menteşeli ön gövde paneli.",
+      "gorev": "Motor bölmesindeki bileşenleri su, toz ve dış darbelere karşı korur; hava akışını ön cama pürüzsüz yönlendirir ve yaya güvenliği için kontrollü esneyen bir darbe yüzeyi oluşturur.",
+      "nasil": "Dış kaporta sacı ile altındaki güçlendirici iç iskelet sacının kenarlardan kıvrılıp yapıştırılmasıyla oluşur. Ön kenarda iki kademeli güvenlik mandalı bulunur; böylece kabin içi açma kolu yanlışlıkla çekilse bile kaput seyir hâlinde aniden açılmaz. Önden ağır çarpışmada kaputun ön cama girmemesi için iç iskelette kontrollü bükülme çentikleri yer alır.",
+      "belirtiler": [
+        "Yüksek hızda kaput kenarında titreme veya rüzgâr sesi (lastik takoz ayarı bozukluğu)",
+        "Kaput kilidinin zor açılması ya da tam oturmaması (kilit mekanizmasında pas veya kablo esnemesi)",
+        "Kaput ile çamurluk arasındaki boşluğun iki yanda eşit olmaması (menteşe ayarı veya darbe)"
+      ],
+      "bakim": "Kaput kilidi, emniyet mandalı ve menteşeleri periyodik bakımda temizlenip hafif gresle yağlanmalıdır. Kapatırken sertçe bastırmak yerine yaklaşık 25–30 cm yükseklikten bırakarak kilitlenmesi kaput sacının ezilmesini önler. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Yaya çarpışma güvenliği standartları gereği kaput dış sacı ile altındaki sert motor parçaları (silindir kapağı, amortisör kulesi) arasında tipik olarak 50–80 mm ezilme boşluğu bırakılır. Çelik veya ağırlık azaltmak amacıyla alüminyum sacdan üretilebilir."
+    },
+    "bagaj-kapagi": {
+      "ad": "Bagaj kapağı",
+      "kisa": "Arka yük bölmesini kapatan, menteşeli ve kilitli arka kaporta paneli.",
+      "gorev": "Bagaj alanını dış ortamdan ve su girişinden yalıtır, eşyaların güvenliğini sağlar ve aracın arka aerodinamik profilini tamamlar.",
+      "nasil": "İç ve dış sacın birleştirilmesiyle üretilir; kuğu boynu veya makas tipi menteşelerle arka şapkalık altına bağlanır. Yaylı mekanizma veya gazlı amortisörler kapağın açılmasını kolaylaştırır ve açık konumda sabit durmasını sağlar. Alt kenarındaki elektrikli veya mekanik kilit dili, çevresindeki dayanıklı sentetik (EPDM) kauçuk fitile bastırarak sızdırmazlık kurar.",
+      "belirtiler": [
+        "Bagaj havuzunda su birikmesi veya nem kokusu (yırtılmış ya da sertleşmiş bagaj fitili)",
+        "Kapağın açık konumda kendi kendine kapanması (zayıflamış gazlı amortisör veya yay)",
+        "Bozuk yolda arkadan gelen tıkırtı (gevşemiş kilit karşılığı veya ayar takozu)"
+      ],
+      "bakim": "Bagaj fitilleri yılda bir silikon bazlı bakım ürünüyle yumuşak tutulmalı, su tahliye kanalları açık bırakılmalıdır. Kilit ve menteşe mafsalları periyodik olarak yağlanmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Sedan araçlarda bagaj kapağı arka camdan bağımsız açılır; bu yapı arka şapkalık kirişinin sabit kalmasına imkân vererek arka gövde rijitliğini artırır. Arka kenardaki hafif yukarı kalkık spoyler dudağı, arka hava girdaplarını azaltarak yüksek hız dengesine yardımcı olur."
+    },
+    "on-kapi": {
+      "ad": "Ön kapı",
+      "kisa": "Sürücü ve ön yolcunun araca iniş binişini sağlayan, içinde yan darbe koruma kirişi barındıran açılır panel.",
+      "gorev": "Kabine erişim sağlarken rüzgâr, su ve yol gürültüsünü dışarıda tutar. Yandan gelen darbelere karşı içindeki çelik koruma kirişiyle yolcu yaşam alanını savunur.",
+      "nasil": "Dış kaporta sacı, iç taşıyıcı sac, cam krikosu, kilit mekanizması ve yüksek dayanımlı çelik yan darbe kirişinden oluşur. A direğindeki iki ağır hizmet menteşesine asılır ve orta açılma konumlarını tutan gergi kolu (kapı sınırlayıcı) ile desteklenir. Kapı çevresindeki çift kademeli kauçuk fitiller yüksek hızda rüzgâr sesini keser.",
+      "belirtiler": [
+        "Kapının kapanırken sarkmış gibi kilit karşılığına sürtmesi (aşınmış menteşe pimi)",
+        "Kapı açılıp kapanırken küt sesi veya kademelerin tutmaması (arızalı kapı gergisi)",
+        "Yağmur sonrası kapı içinden su çalkalanma sesi (tıkalı alt tahliye delikleri)",
+        "Yüksek hızda pencere çevresinden ıslık sesi (ezilmiş veya yırtılmış fitil)"
+      ],
+      "bakim": "Kapı alt kenarındaki su tahliye delikleri düzenli kontrol edilip temizlenmelidir. Menteşeler, gergi kolu ve kilit dili periyodik olarak yağlanmalı; kışın donmayı önlemek için fitiller temiz tutulmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Ön kapılar sık kullanıldığı ve ağırlığı tipik olarak 28–38 kg aralığında olduğu için menteşe bağlantıları A direğinin güçlendirilmiş bölgesine sabitlenir. İçerideki boru veya profil biçimli yan darbe kirişi, yandan çarpmada kapının içeri çökmesini sınırlar ve yükü A ve B direklerine aktarır."
+    },
+    "arka-kapi": {
+      "ad": "Arka kapı",
+      "kisa": "Arka koltuk yolcularının iniş binişini sağlayan, arka tekerlek kemerine göre şekillendirilmiş yan kapı.",
+      "gorev": "Arka yolcu bölümüne güvenli erişim, yalıtım ve yandan darbelere karşı koruma sağlar. Çocuk güvenlik kilidiyle içeriden yanlışlıkla açılmayı engeller.",
+      "nasil": "B direğindeki menteşelere bağlanır ve C direğindeki kilit karşılığına oturur. Arka alt köşesi arka tekerlek kemerini takip edecek biçimde kavisli kesilir; bu yüzden arka kapı camı genellikle tam olarak aşağı inmez veya sabit bir kelebek cam bölmesiyle desteklenir. İçinde yüksek dayanımlı yan darbe koruma kirişi bulunur.",
+      "belirtiler": [
+        "Kapının içeriden açılmaması (çocuk kilidinin devrede olması veya tel kopması)",
+        "Kapı çevresinden gelen rüzgâr veya su sızıntısı (fitil aşınması)",
+        "Camın yarıda takılması veya ağır hareket etmesi (cam krikosu ya da fitil sertleşmesi)"
+      ],
+      "bakim": "Alt tahliye deliklerinin tıkanmaması paslanmayı önler; menteşe, kilit ve çocuk kilidi mandalı düzenli kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Arka kapıların içindeki yan darbe kirişi çarpışma yükünü B direği ve arka tekerlek kemeri çevresindeki C direği tabanına iletir. Çocuk güvenlik kilidi, kapı kenarındaki mekanik bir mandalla iç açma kolunu kilit mekanizmasından ayırarak yalnızca dışarıdan açılmaya izin verir."
+    },
+    "on-camurluk": {
+      "ad": "Ön çamurluk",
+      "kisa": "Ön tekerleği üstten ve yanlardan örten, cıvatalı sökülebilir ön yan kaporta paneli.",
+      "gorev": "Dönen ön tekerleğin fırlattığı su, çamur ve taşları gövdeden uzak tutar; kaput, ön kapı ve tampon arasındaki aerodinamik geçişi sağlar.",
+      "nasil": "Tekerlek kemeri boşluğu presle şekillendirilmiş çelik veya alüminyum sacdan yapılır. Genellikle kaynak yerine cıvatalarla üst çamurluk taşıyıcı koluna ve A direği yanına bağlanır; böylece küçük şehir içi hasarlarda kolayca sökülüp değiştirilebilir. İç yüzünde plastik davlumbaz kaplaması tekerlek gürültüsünü ve taş darbelerini keser.",
+      "belirtiler": [
+        "Tekerlek kemeri kenarında boya dökülmesi ve yüzey pası (taş çarpması)",
+        "Dönüşlerde tekerleğin davlumbaza sürtme sesi (gevşemiş iç davlumbaz veya darbe sonrası kayma)",
+        "Kaput veya ön kapı ile birleşim aralığının açılması (cıvata kayması)"
+      ],
+      "bakim": "Çamurluk iç kemer kıvrımında biriken çamur ve kış tuzu basınçlı suyla düzenli yıkanmalıdır; bu bölge paslanmanın en sık başladığı yerdir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Ön çamurluk taşıyıcı bir yapı elemanı değildir; çarpışma enerjisini altındaki şasi kolları ve üst çamurluk taşıyıcı kirişi (apron) karşılar. Kemer yarıçapı, tekerleğin hem süspansiyon esnemesinde hem de tam direksiyon turunda temas etmeyeceği açıklıkla (bu araçta yaklaşık 37 cm) tasarlanır."
+    },
+    "arka-camurluk": {
+      "ad": "Arka çamurluk (yan gövde paneli)",
+      "kisa": "Arka kapıdan arka tampona ve C direğine uzanan, gövde iskeletine kaynaklı geniş yan panel.",
+      "gorev": "Arka tekerleği çevreler, C direğini ve arka omuz çizgisini oluşturur; sağ tarafta yakıt veya şarj dolum kapağı yuvasını barındırır.",
+      "nasil": "Ön çamurluktan farklı olarak cıvatalı değil, gövde iskeletine punta ve lazer kaynağıyla kalıcı olarak birleştirilir. Bu nedenle arka gövdenin burulma dayanımına doğrudan katkıda bulunur. Arka tekerlek kemerinin içi, paslanma ve taş sesine karşı davlumbaz kaplaması ve koruyucu mastikle korunur.",
+      "belirtiler": [
+        "Arka tekerlek kemerinde kabarma veya paslanma (iç davlumbazda nem birikmesi)",
+        "Bagaj köşelerinden su alma (arka stop veya cam fitili sızdırmazlık kaybı)",
+        "Arka kapı veya bagaj kapağı hizasında bozulma"
+      ],
+      "bakim": "Arka tekerlek kemeri kenarları ve yakıt kapağı çevresindeki tahliye deliği temiz tutulmalıdır. Hasar durumunda kesilip yeni parça kaynaklanması gerektiğinden pas koruması özenle yenilenmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Arka yan panel tek parça preslenerek marşpiyel, C direği ve arka lamba yuvasını kesintisiz birleştirir. İçindeki çift katmanlı arka davlumbaz kemeri, arka süspansiyon ve amortisör üst bağlantı yüklerini gövdeye dağıtır."
+    },
+    "on-tampon": {
+      "ad": "Ön tampon",
+      "kisa": "Aracın ön yüzünü saran, soğutma havasını yönlendiren ve yaya darbesini yumuşatan esnek plastik kaplama.",
+      "gorev": "Düşük hızlı park temaslarında çizik ve küçük darbeleri esneyerek absorbe eder; alt hava açıklığıyla radyatör ve kondensere hava yönlendirir; yaya bacak yaralanmasını azaltacak biçimde enerji emer.",
+      "nasil": "Polipropilen (PP) gibi darbe dayanımlı ve esnek termoplastikten tek parça enjeksiyonla üretilir. Asıl yapısal darbe koruması arkasındaki metal ön darbe kirişindedir; tampon kabuğu ile kiriş arasında çoğunlukla hafif köpük enerji emici bulunur. Alt kısımdaki siyah rüzgâr saptırıcı (splitter), aracın altına giren havayı azaltarak aerodinamik direnci düşürür.",
+      "belirtiler": [
+        "Tampon köşelerinde çamurluk birleşiminden sarkma (kırılmış plastik tırnak veya braket)",
+        "Alt rüzgâr saptırıcının kasis veya kaldırım sürtmesiyle yırtılması",
+        "Park sensörü veya ön radar hizasının bozulması (hafif darbe sonrası)"
+      ],
+      "bakim": "Alt hava girişindeki yaprak ve kalıntılar temizlenmeli, gevşeyen alt muhafaza bağlantıları sıkılmalıdır. Park sensörlü veya radarlı tamponlarda boya tamiri sensör kalınlık sınırına uygun yapılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern ön tamponlar görünüşte büyük tek parça olsa da metal darbe kirişini gizleyen aerodinamik bir kabuktur. Yaya koruma testlerine uygun olarak alt kenarda diz ve bacak ekleminin aşırı bükülmesini önleyen destek çıkıntıları bulunur."
+    },
+    "arka-tampon": {
+      "ad": "Arka tampon",
+      "kisa": "Aracın arka alt kısmını saran esnek dış kaplama ve alt hava difüzörü.",
+      "gorev": "Arka köşeleri düşük hızlı park temaslarından korur, arkasındaki arka darbe kirişini örter ve alt difüzör bölümüyle aracın arkasındaki hava akışını düzenler.",
+      "nasil": "Ön tampon gibi esnek termoplastikten üretilir ve yan klipslerle arka çamurluklara, üstten bagaj eşiğine sabitlenir. Alt bölümdeki koyu renkli difüzör parçası hava akışını temiz ayırırken içten yanmalı araçlarda egzoz çıkışına yer açar. İç kısmında geri görüş sensörleri ve kör nokta radarları yer alabilir.",
+      "belirtiler": [
+        "Arka köşede gövdeyle birleşim boşluğunun açılması (kırık yan tutucu tırnak)",
+        "Park sensörlerinin sürekli veya yanlış uyarı vermesi (darbe veya kirlenme)",
+        "Alt difüzörün gevşeyip rüzgârda ses yapması"
+      ],
+      "bakim": "Tampon arkası sensör gözleri temiz tutulmalı, hafif bir arka temas sonrası bile dış kabuk eski şekline dönse dahi alttaki darbe kirişi kontrol ettirilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Plastik tampon kaplaması esnek olduğu için düşük hızlı bir çarpışmada dışarıdan hasarsız görünse bile arkasındaki enerji emici köpük veya ezilme kutuları deforme olmuş olabilir. Alt kenar yüksekliği, dik rampalarda sürtmeyi önleyecek uzaklaşma açısına göre tasarlanır."
+    },
+    "on-darbe-kirisi": {
+      "ad": "Ön darbe kirişi",
+      "kisa": "Ön tamponun arkasında yer alan, çarpışma enerjisini ezilme kutularıyla sönümleyen metal kiriş.",
+      "gorev": "Önden çarpışmada noktasal darbe yükünü her iki ön şasi koluna eşit dağıtır ve düşük hızlı çarpmalarda şasi kollarının hasar görmesini engeller.",
+      "nasil": "Hafifçe yay biçimli yüksek dayanımlı alüminyum veya çelik profilden oluşur. İki ucunda akordeon gibi katlanacak biçimde tasarlanmış cıvatalı ezilme kutuları (crush box) vardır; bunlar ön şasi kollarının ucuna cıvatalanır. Tipik 15 km/sa civarındaki şehir içi çarpışmalarda yalnızca darbe kirişi ve ezilme kutuları deforme olur, ana gövde iskeleti zarar görmez ve parça cıvatalı olduğu için kolayca yenilenebilir.",
+      "belirtiler": [
+        "Hafif önden çarpma sonrası tamponun yamuk durması veya geri oturmaması",
+        "Kiriş ya da ezilme kutularında burkulma ve bükülme izleri",
+        "Radyatör taşıyıcı panelin geriye kayması"
+      ],
+      "bakim": "Düzenli bakım gerektirmez. Ancak en küçük bir darbe sonrası bile bükülmüş darbe kirişi veya ezilme kutusu kesinlikle düzeltilip tekrar kullanılmamalı, yenisiyle değiştirilmelidir; düzeltilen metal ikinci darbede enerji emme özelliğini kaybeder. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Ekstrüde (kalıptan çekilmiş) alüminyum kirişler yüksek mukavemeti düşük ağırlıkla birleştirir; ön çıkıntıdaki ağırlığı azaltmak aracın yönlendirme tepkisini de iyileştirir. Çeki demiri bağlama yuvası genellikle bu kirişin sağ veya sol ucundaki güçlendirilmiş somuna işlenir."
+    },
+    "arka-darbe-kirisi": {
+      "ad": "Arka darbe kirişi",
+      "kisa": "Arka tamponun arkasında bulunan ve arkadan çarpışmalarda enerjiyi emen taşıyıcı metal kiriş.",
+      "gorev": "Arkadan gelen darbeleri iki arka şasi koluna yayarak yakıt deposunu, bagaj havuzunu ve arka yolcu bölümünü korur.",
+      "nasil": "Ön kirişe benzer biçimde kavisli alüminyum veya çelik kapalı profilden yapılır ve iki ezilme kutusu üzerinden arka şasi kollarına cıvatalanır. Düşük hızlı arkadan çarpmalarda ezilme kutuları katlanarak darbe enerjisini yutar; yüksek hızlı çarpışmalarda yükü arka şasi kollarına ve taban yapısına kontrollü biçimde iletir.",
+      "belirtiler": [
+        "Arkadan çarpma sonrası bagaj kapağının zor kapanması",
+        "Arka tampon altında ezilmiş veya eğilmiş metal profil görünmesi",
+        "Arka tamponun bir köşeden içeri çökmesi"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; arkadan darbe alan araçlarda tampon sökülerek kiriş ve ezilme kutuları mutlaka incelenmeli, deformasyon varsa yenilenmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Özellikle arka koltuk altında yakıt deposu ya da bagaj havuzunda LPG tankı bulunan araçlarda arka darbe kirişi kritik bir güvenlik bariyeridir. Çeki demiri (römork bağlantısı) takıldığında çoğu araçta standart arka darbe kirişi sökülerek yerine çeki demiri taşıyıcı kirişi bağlanır."
+    },
+    "radyator-izgarasi": {
+      "ad": "Radyatör ızgarası",
+      "kisa": "Motor bölmesinin önündeki ana hava giriş açıklığını örten kanatçıklı ön ızgara.",
+      "gorev": "Radyatör, klima kondenseri ve dizel araçlarda intercooler için gerekli soğutma havasını içeri alırken taş, kuş ve büyük cisimlerin peteklere zarar vermesini engeller.",
+      "nasil": "Darbe dayanımlı sert plastikten (ABS) yatay kanatçıklarla üretilir ve ön tampona tırnaklarla kilitlenir. Bazı modern araçlarda ızgara arkasında motor kontrol ünitesince açılıp kapatılan aktif hava kapakçıkları (panjurlar) bulunur; soğutma gerekmediğinde kapanarak hava direncini düşürür ve motorun daha çabuk ısınmasını sağlar.",
+      "belirtiler": [
+        "Taş çarpması sonucu kırık kanatçık veya gevşemiş ızgara çerçevesi",
+        "Kışın veya yaprak dökümünde ızgara önünün tıkanmasıyla hararetin yükselmesi",
+        "Aktif panjurlu araçlarda panjur motoru arızası (motor arıza lambası)"
+      ],
+      "bakim": "Izgara aralıkları böcek, yaprak ve kış çamurundan düzenli temizlenmelidir; önü örtülen ızgara motor soğutmasını ve klima performansını doğrudan düşürür. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Elektrikli araçlarda büyük içten yanmalı motor olmadığı için üst ızgara çoğunlukla tamamen kapalı veya çok küçük açıklıklı tasarlanır; bu sayede hava sürtünme katsayısı (Cd) düşürülerek menzil artırılır."
+    },
+    "on-cam": {
+      "ad": "Ön cam",
+      "kisa": "İki cam katmanı arasında plastik güvenlik filmi bulunan, gövde rijitliğine katkı yapan lamine ön cam.",
+      "gorev": "Sürücüye geniş ve net görüş sağlarken rüzgâr, yağmur ve yabancı cisimleri engeller. Gövdeye yapısal olarak yapıştırıldığı için tavan mukavemetini artırır ve yolcu hava yastığı açıldığında ona dayanak oluşturur.",
+      "nasil": "Lamine (katmanlı) güvenlik camıdır: iki cam plaka arasında esnek bir polivinil bütiral (PVB) plastik film ısı ve basınçla birleştirilir. Taş çarpmasında veya kazada cam çatlasa bile parçalar dağılmaz, filme yapışık kalır; böylece kabin içine cam kırığı saçılmaz. Poliüretan yapısal yapıştırıcıyla doğrudan gövde çerçevesine sabitlenir.",
+      "belirtiler": [
+        "Taş çarpması sonrası yıldız veya boğa gözü biçiminde çatlak (sıcak-soğuk farkıyla hızla yürür)",
+        "Silecek izleri ve kılcal çizikler nedeniyle gece karşı farların kamaşma yapması",
+        "Üst kenardan yağmur suyu sızması veya yüksek hızda ıslık sesi (hatalı yapıştırma)"
+      ],
+      "bakim": "Küçük taş izleri (tipik olarak bozuk para büyüklüğünden küçükse ve sürücü görüş alanının dışındaysa) çatlak yürümeden reçineyle onarılabilir. Yıpranmış silecek lastikleri camı çizmeden değiştirilmelidir. Sürücü destek kamerası olan araçlarda cam değişimi sonrası kamera kalibrasyonu şarttır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Ön cam, gövdenin toplam burulma rijitliğinin tipik olarak %20–30'una katkıda bulunur. PVB ara katmanı aynı zamanda zararlı morötesi (UV) ışınların büyük kısmını süzer; akustik ön camlarda ses yalıtımı için bu katman ek bir yumuşak çekirdek içerir."
+    },
+    "arka-cam": {
+      "ad": "Arka cam",
+      "kisa": "Arka görüşü sağlayan, üzerinde elektrikli buz ve buğu çözücü rezistans hatları bulunan temperli cam.",
+      "gorev": "İç dikiz aynasından arka trafiği izlemeyi sağlar, kabinin arka yalıtımını tamamlar ve soğuk/nemli havalarda buğu ile kırağıyı hızla eritir.",
+      "nasil": "Temperli (ısıl işlemle güçlendirilmiş) güvenlik camından üretilir: yüksek sıcaklığa ısıtılıp hızla soğutulduğundan darbe dayanımı normal camın yaklaşık dört-beş katıdır ve kırıldığında keskin hançerler yerine küçük, künt taneciklere ayrılır. İç yüzeyine pişirilmiş ince gümüş-seramik iletken şeritlerden 12 V akım geçirilerek cam ısıtılır.",
+      "belirtiler": [
+        "Buğu çözme düğmesine basıldığında bazı yatay çizgilerin buğuyu çözmemesi (kopuk rezistans hattı)",
+        "Rezistansın hiç çalışmaması (sigorta, röle veya cam soketi kopukluğu)",
+        "Alt kenardan bagaj içine veya arka şapkalığa (pandizot) su sızması"
+      ],
+      "bakim": "İç yüzey temizlenirken rezistans şeritlerini çizebilecek sert kazıyıcılar kullanılmamalı, cam filmi sökülürken iletken hatların kopmamasına dikkat edilmelidir. Kopan tek bir rezistans çizgisi iletken gümüş boyayla onarılabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Arka cam rezistansı tipik olarak 150–250 W güç çeker; bu nedenle aküyü korumak amacıyla kontrol ünitesi tarafından yaklaşık 10–15 dakika sonra otomatik kapatılır. Bazı araçlarda radyo anteni de arka camın üst bölümüne baskılı iletken olarak entegre edilir."
+    },
+    "yan-cam": {
+      "ad": "Yan camlar",
+      "kisa": "Kapı çerçevelerinde yer alan, açılıp kapanabilen temperli veya akustik lamine yan güvenlik camları.",
+      "gorev": "Yan görüşü ve kabin aydınlığını sağlar, açıldığında doğal havalandırma sunar ve kapalıyken rüzgâr ile yol gürültüsünü keser.",
+      "nasil": "Kapı içindeki elektrikli cam krikosu (halatlı veya makaslı mekanizma) camı keçe kaplı yan kanallar boyunca yukarı aşağı taşır. Modern araçlarda sıkışma önleyici sensör, cam kapanırken bir engel (örneğin el) algıladığında motor akımındaki artışı okuyup camı otomatik geri indirir.",
+      "belirtiler": [
+        "Camın yavaş kalkması, takılması veya gıcırdaması (kurumuş cam kanalı ya da zorlanan kriko)",
+        "Cam düğmesine basıldığında motor sesi gelip camın oynamaması (kopmuş kriko halatı veya plastik kızak)",
+        "Otomatik tek dokunuşla kapanma özelliğinin çalışmaması (akü sökümü sonrası kalibrasyon ihtiyacı)"
+      ],
+      "bakim": "Cam altındaki dış sıyırıcı fitiller çamur ve kumdan temiz tutulmalıdır; fitilde biriken kum taneleri camı açıp kapattıkça dikey çizikler oluşturur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Yan camların çoğu temperli camdır (tipik 3,2–4 mm kalınlık); bazı üst donanım araçlarda ön yan camlar da ses yalıtımı ve hırsızlık direnci için lamine üretilir. Cam köşesindeki ECE R43 damgası güvenlik standardını ve cam tipini gösterir."
+    },
+    "yan-ayna": {
+      "ad": "Yan ayna",
+      "kisa": "Aracın her iki yanında arka ve yan şeritleri izlemeyi sağlayan elektrikli ayarlı dış dikiz aynası.",
+      "gorev": "Sürücünün şerit değiştirme, sollama ve park manevralarında aracın yanlarını ve arka kör noktalarını görmesini sağlar.",
+      "nasil": "Ön kapının ön köşesine bağlanan aerodinamik gövde içinde iki eksenli küçük elektrik motorları ayna camını yatay ve dikey döndürür. Isıtmalı aynalarda cam arkasındaki rezistans yağmur damlalarını ve buzu kurutur; çarpma anında kırılmayı azaltmak için ayna gövdesi yaylı bir mafsal üzerinden katlanabilir.",
+      "belirtiler": [
+        "Ayna camının ayar düğmesine tepki vermemesi veya tek yönde çalışması (motor ya da kablo arızası)",
+        "Yüksek hızda ayna camında aşırı titreme (gevşemiş tırnak veya hasarlı mafsal)",
+        "Isıtmanın çalışmaması (cam arkası rezistans kopukluğu)",
+        "Ayna gövdesinden gelen rüzgâr ıslığı (kapak tırnağı tam oturmamış)"
+      ],
+      "bakim": "Otomatik yıkama fırçalarına girmeden önce aynalar katlanmalıdır. Kışın donmuş elektrikli katlanır aynalar zorla elle açılmamalıdır; buz çözülmeden çalıştırmak dişlileri sıyırabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Sürücü tarafı aynanın dış kenarı genellikle asferik (dışa doğru daha kavisli) üretilir; ince düşey bir çizgiyle ayrılan bu dış şerit kör noktayı daraltır. Yolcu tarafı ayna hafif dışbükey olduğundan nesneler göründüğünden daha yakındır."
+    },
+    "far": {
+      "ad": "Ön far",
+      "kisa": "Gece ve düşük görüşte yolu aydınlatan, kısa/uzun hüzme, sinyal ve gündüz farını barındıran ön aydınlatma ünitesi.",
+      "gorev": "Karşıdan gelen sürücülerin gözünü kamaştırmadan yolu yeterli mesafede aydınlatır ve aracın diğer yol kullanıcılarınca fark edilmesini sağlar.",
+      "nasil": "Yansıtıcı (reflektör) veya projektör mercekli optik sistem, ışık kaynağının (halojen, xenon ya da LED) yaydığı ışığı keskin bir üst kesme çizgisiyle yola odaklar. Sağdan akan trafikte kısa farın ışık çizgisi sağ kenara doğru hafif yukarı kalkar; böylece karşı şerit kamaşmadan yol kenarı ve tabelalar daha uzak mesafeden görülür. Dış camı darbelere dayanıklı polikarbonattan yapılır.",
+      "belirtiler": [
+        "Gece aydınlatmasının belirgin biçimde zayıflaması (sararmış/matlaşmış dış lens veya ömrünü dolduran ampul)",
+        "Karşı sürücülerin sık selektör yapması (far yükseklik ayarı çok yukarıda)",
+        "Far içinde kalıcı su damlacıkları ve yoğun buğulanma (çatlak gövde veya açık arka kapak contası)",
+        "Tek farın yanmaması (ampul, LED sürücü modülü veya sigorta arızası)"
+      ],
+      "bakim": "Far yükseklik ayarı her yıl veya yük durumuna göre kontrol edilmelidir; aracın arkası yüklüyken far yükseklik tekeri aşağı alınmalıdır. Halojen ampul değiştirilirken camına çıplak elle dokunulmamalıdır; cilt yağı ampulün aşırı ısınıp erken patlamasına yol açar. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Kısa far ışığı tipik olarak yol yüzeyine %1–1,3 aşağı eğimle ayarlanır ve yaklaşık 50–70 m mesafeyi aydınlatır; uzun farlar yaklaşık 150–250 m görüş sunar. Modern LED farlar düşük güç tüketimi (tipik 20–35 W), uzun ömür ve hızlı tepki süresiyle halojen ampullerin (tipik 55 W) yerini almaktadır."
+    },
+    "stop-lambasi": {
+      "ad": "Arka stop lambası",
+      "kisa": "Aracın arka köşelerinde fren, park, sinyal, geri vites ve arka sis ışıklarını birleştiren aydınlatma grubu.",
+      "gorev": "Arkadan gelen sürücülere aracın varlığını, yavaşladığını, dönüş yönünü ve geri manevra yaptığını anında bildirir.",
+      "nasil": "Fren pedalına basıldığında pedal üstündeki fren müşürü (anahtarı) devreyi kapatır ve kırmızı stop lambaları park ışığından çok daha parlak yanar. LED stop lambaları klasik akkor ampullere göre yaklaşık 0,2 saniye daha çabuk tam parlaklığa ulaşır; 100 km/sa hızda bu fark arkadaki sürücüye yaklaşık 5–6 metre ek fren mesafesi kazandırır.",
+      "belirtiler": [
+        "Frene basınca tek veya iki stop lambasının yanmaması (ampul, LED kartı ya da fren müşürü arızası)",
+        "Sinyalin normalden iki kat hızlı yanıp sönmesi (arka sinyal ampulü patlak)",
+        "Stop lambası içinde su birikmesi veya oksitlenmiş duy (yıpranmış arka conta)",
+        "Frene basıldığında sinyal veya park lambalarının birlikte zayıf yanması (şase/topraklama kablosu temassızlığı)"
+      ],
+      "bakim": "Tüm arka lambalar (fren, park, sinyal, geri vites, sis) düzenli aralıklarla bir yardımcı veya yansıtıcı yüzey yardımıyla kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Stop lambalarının kırmızı dış lensi yalnızca kırmızı dalga boyunu geçirir; geri vites lambası beyaz, dönüş sinyali ise kehribar (turuncu) renktedir. Arka sis lambası yalnızca görüş mesafesinin 50 metrenin altına düştüğü yoğun sis ve yağışta kullanılmalıdır; açık havada arkadaki sürücülerin gözünü kamaştırır."
+    },
+    "yakit-kapagi": {
+      "ad": "Yakıt / şarj kapağı",
+      "kisa": "Sağ arka çamurlukta yer alan, yakıt dolum ağzını veya elektrikli araçlarda şarj soketini örten dış kapak.",
+      "gorev": "Dolum ağzını veya yüksek gerilimli şarj soketini su, toz, çamur ve yetkisiz erişimden korur; kapalıyken kaporta yüzeyiyle hemzemin kalarak hava akışını bozmaz.",
+      "nasil": "Menteşeli dış kapak merkezi kilit sistemiyle birlikte kilitlenir; kilit açıkken üzerine hafifçe bastırarak (bas-aç mekanizması) veya kabin içi açma koluyla açılır. İçten yanmalı araçlarda kapağın altında vidalı yakıt depo kapağı (ve LPG'li araçlarda kimi zaman LPG dolum ağzı) yer alır. Elektrikli (EV) araçlarda aynı kapak şarj kapağı olarak görev yapar ve altında Tip 2 / CCS şarj soketi ile koruyucu lastik kapaklar bulunur.",
+      "belirtiler": [
+        "Merkezi kilit açık olduğu hâlde kapağın açılmaması (arızalı kilit aktüatörü veya donma)",
+        "Kapağın tam kapanmayıp dışarı taşması (kırık bas-aç pimi veya eğilmiş menteşe)",
+        "Kapak yuvasında su birikmesi (tıkalı küçük tahliye deliği)"
+      ],
+      "bakim": "Kapak yuvasının altındaki küçük tahliye deliği temiz tutulmalı, kışın donma durumunda kapak zorlanarak kırılmamalıdır. Kapak iç yüzündeki etiket genellikle önerilen yakıt türünü ve lastik basınçlarını içerir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çoğu modern araçta kilit aktüatörü arızalanırsa bagaj iç yan döşemesinin arkasında acil durum mekanik açma teli bulunur. Elektrikli araçlarda şarj kablosu takılıyken araç güvenliği için hareket kilidi devrededir ve şarj kapağı açık bırakıldığında gösterge tablosunda uyarı verilir."
+    }
+  }
+}

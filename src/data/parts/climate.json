@@ -5,7 +5,7 @@
       "ad": "Klima kompresörü",
       "kisa": "Klima devresindeki soğutucu gazı sıkıştırıp dolaştıran pompa. Motorun V kayışıyla döner, elektromanyetik kavramayla devreye girer.",
       "gorev": "Gazı düşük basınçtan yüksek basınca çıkararak devreyi çalıştırır. Kompresör olmadan soğutucu akışkan dolaşmaz ve klima soğutmaz.",
-      "nasil": "Klima açılınca kavrama bobini enerjilenir ve kasnağı mile bağlar; kompresör gazı evaporatörden emer ve sıkıştırıp sıcak, yüksek basınçlı halde kondensere gönderir. Klima kapanınca kavrama ayrılır, kasnak boşta döner. Yağlama için gazla birlikte özel kompresör yağı dolaşır.",
+      "nasil": "Klima açılınca kavrama bobini enerjilenir ve kasnağı mile bağlar; kompresör gazı evaporatörden (soğutucu petekten) emer ve sıkıştırıp sıcak, yüksek basınçlı halde kondensere gönderir. Klima kapanınca kavrama ayrılır, kasnak boşta döner. Yağlama için gazla birlikte özel kompresör yağı dolaşır.",
       "belirtiler": [
         "Klima soğutmuyor ya da zayıf soğutuyor",
         "Kavrama devreye girerken sesli tık ya da gıcırtı geliyor",

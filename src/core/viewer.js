@@ -104,6 +104,7 @@ export function createViewer(canvas, { onContextLost } = {}) {
   controls.screenSpacePanning = true;
 
   const animators = new Set();
+  let edgesVisible = true;
   let raf = 0;
   let last = 0;
   let frames = 0;
@@ -217,14 +218,16 @@ export function createViewer(canvas, { onContextLost } = {}) {
       if (!eg) edgeCache.set(o.geometry, (eg = new EdgesGeometry(o.geometry, thresholdDeg)));
       const l = new LineSegments(eg, EDGE);
       l.userData.edge = true;
+      l.visible = edgesVisible;
       l.raycast = () => {};
       o.add(l);
     });
   }
 
   function setEdgesVisible(on) {
+    edgesVisible = Boolean(on);
     scene.traverse((o) => {
-      if (o.userData.edge) o.visible = on;
+      if (o.userData.edge) o.visible = edgesVisible;
     });
     requestRender();
   }

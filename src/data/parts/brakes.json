@@ -1,0 +1,168 @@
+{
+  "system": "fren",
+  "parts": {
+    "on-fren-diski": {
+      "ad": "Ön fren diski (havalandırmalı)",
+      "kisa": "Ön tekerlekle birlikte dönen, balataların iki yandan sıkıştırarak sürtünmeyle aracı yavaşlattığı içi kanallı metal disktir.",
+      "gorev": "Aracın hareket enerjisini (kinetik enerji) balatalarla kurduğu sürtünme yoluyla ısı enerjisine dönüştürür ve bu ısıyı hızla havaya atar. Frenleme sırasında ağırlık öne aktığı için toplam frenleme işinin tipik %70–80'i ön disklerde yapılır.",
+      "nasil": "İki sürtünme yüzeyi arasında radyal soğutma kanatçıkları bulunur. Tekerlek döndükçe bu kanatçıklar bir santrifüj fan gibi merkezden dışa hava pompalayarak diskin aşırı ısınmasını ve fren zayıflamasını (fading) önler.",
+      "belirtiler": [
+        "Frene basınca direksiyonda ve pedalda belirgin titreme (disk salgısı / eğilme)",
+        "Disk yüzeyinde derin çizikler, mavimsi aşırı ısınma izleri ya da kenarda yüksek aşınma dudağı (fatura)",
+        "Frenleme sırasında sürtünme ve uğultu sesi"
+      ],
+      "bakim": "Her balata değişiminde disk kalınlığı mikrometreyle ölçülür; üreticinin belirlediği en az kalınlık sınırına inen diskler (genellikle yeni kalınlıktan yaklaşık 2–3 mm aşınınca) sağ-sol çift olarak değiştirilir. Sıcak diskle derin su birikintisine girmek eğilmeye yol açabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "C segmenti araçlarda ön disk çapı tipik olarak 275–305 mm, kalınlığı 22–28 mm aralığındadır; yüksek ısı sığası ve sürtünme kararlılığı nedeniyle genellikle gri dökme demirden üretilir. Elektrikli araçlarda rejeneratif frenleme nedeniyle diskler daha yavaş aşınır, ancak az kullanıma bağlı yüzey paslanması görülebilir."
+    },
+    "on-kaliper": {
+      "ad": "Ön fren kaliperi (yüzer tip)",
+      "kisa": "Fren hidroliği basıncıyla balataları ön diskin iki yüzüne sıkıştıran hidrolik kıskaç mekanizmasıdır.",
+      "gorev": "Fren hatlarından gelen yüksek sıvı basıncını mekanik sıkma kuvvetine çevirerek diskin her iki yüzeyine eşit balata basıncı uygular.",
+      "nasil": "Bu araçta yaygın olan yüzer (kayan) tek pistonlu tip kullanılır. Frene basılınca iç taraftaki hidrolik piston iç balatayı diske iter; oluşan tepki kuvvetiyle kaliper gövdesi iki yağlı kılavuz pimi üzerinde içe doğru kayar ve dış parmaklarıyla dış balatayı da diskin diğer yüzüne çeker. Pedal bırakılınca kare kesitli piston keçesi esneyerek pistonu çok az geri çeker ve balata sürtmesini keser.",
+      "belirtiler": [
+        "Frende aracın bir tarafa çekmesi (sıkışmış piston ya da kılavuz pimi)",
+        "Tek bir jantın normalden aşırı ısınması ve yanık balata kokusu",
+        "Bir tekerde balataların diğerine göre çok hızlı ya da çapraz aşınması",
+        "Kaliper çevresinde fren hidroliği ıslaklığı (piston keçesi kaçağı)"
+      ],
+      "bakim": "Balata değişimlerinde kılavuz pimleri temizlenip uygun yüksek sıcaklıklı gresle yağlanmalı, toz körüklerinde yırtık olup olmadığı kontrol edilmelidir. Fren hidroliği zamanında değiştirilmezse biriken nem piston içinde paslanma ve sıkışmaya neden olur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Sert frenlemede kaliper içindeki hidrolik basınç tipik 80–120 bar düzeyine ulaşır. Üst kısımdaki hava alma nipeli, hidrolik değişimi ve onarım sonrası sistemdeki sıkışabilir hava kabarcıklarını dışarı atmak için kullanılır."
+    },
+    "fren-balatasi": {
+      "ad": "Ön fren balatası",
+      "kisa": "Frene basıldığında fren diskine sürtünerek aracı durduran, çelik sırt plakası üzerine preslenmiş yüksek sürtünmeli aşınma parçasıdır.",
+      "gorev": "Diski aşındırmadan yüksek ve kararlı sürtünme katsayısı sağlayarak aracı soğukta, yağmurda ve yüksek sıcaklıkta güvenle yavaşlatır.",
+      "nasil": "Özel reçine, mineral lifler, grafit ve metal ya da seramik tozlarının karışımından oluşan sürtünme bloğu, çelik sırt plakasına yapıştırılır. Plakanın arkasındaki titreşim önleyici sac (şim) fren ıslığını azaltır. Pek çok balatada sürtünme malzemesi inceldiğinde diske değerek ince bir ötme sesi çıkaran mekanik aşınma uyarı dili bulunur.",
+      "belirtiler": [
+        "Frene basarken tiz ötme sesi (aşınma uyarı sacı diske değiyor)",
+        "Metal metale sürtünme ve hırıltı sesi (balata tamamen bitmiş, diske zarar veriyor)",
+        "Göstergede balata aşınma uyarı lambası (sensörlü sistemlerde)",
+        "Fren mesafesinde uzama ve hidrolik haznesi seviyesinde düşme"
+      ],
+      "bakim": "Her bakımda balata kalınlığı kontrol edilir; sürtünme katmanı yaklaşık 3 mm'nin altına inmeden aks başına takım (4 adet) hâlinde değiştirilir. Kullanım tarzına göre ömrü tipik 30.000–70.000 km arasında değişir; elektrikli araçlarda geri kazanımlı frenleme sayesinde çok daha uzun dayanabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Yeni takılan balataların disk yüzeyine tam oturması için tipik olarak ilk 200–300 km boyunca ani ve uzun sert frenlerden kaçınılması (rodaj) önerilir. Avrupa normu ECE R90 onayı, yedek balatanın sürtünme performansının orijinal parçaya yakın sınırlar içinde olduğunu belgeler."
+    },
+    "arka-kampana": {
+      "ad": "Arka fren kampanası",
+      "kisa": "Arka tekerlekle birlikte dönen, iç yüzeyine pabuçların bastırılmasıyla frenleme sağlayan tencere biçimli döküm gövdedir.",
+      "gorev": "Arka tekerleklerde hem ayak freni hem de mekanik el freni için sürtünme yüzeyi oluşturur ve içteki pabuç mekanizmasını su, çamur ve tuzdan korur.",
+      "nasil": "Frene basıldığında kampananın içindeki iki kavisli pabuç dışa doğru açılarak kampananın iç silindirik duvarına sürtünür. Dış çevredeki soğutma kanatçıkları gövdeyi sertleştirir ve ısının atılmasına yardım eder. Arka tekerlekler toplam fren yükünün küçük kısmını üstlendiği için kampana bu sınıfta uzun ömürlü ve ekonomik bir çözümdür.",
+      "belirtiler": [
+        "Frene basınca pedalda hafif dalgalanma (ovalleşmiş kampana)",
+        "Arka tekerleklerden sürtünme ya da gıcırtı sesi",
+        "El freni çekili uzun park sonrası tekerleğin yapışması",
+        "Arka fren performansında dengesizlik"
+      ],
+      "bakim": "Bakımlarda kampana sökülerek içindeki balata tozu temizlenir ve iç çapı ölçülür; kampana üzerine damgalanmış en büyük iç çap sınırını aşan ya da derin çizilen kampanalar çift olarak değiştirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "C segmenti binek araçlarda iç çap tipik 200–230 mm aralığındadır. Kapalı yapısı sayesinde elektrikli araçlarda bile arka frenlerde paslanmayı azalttığı ve az bakım gerektirdiği için bazı yeni nesil EV modellerinde de tercih edilmektedir."
+    },
+    "arka-fren-pabucu": {
+      "ad": "Arka fren pabucu ve teker silindiri",
+      "kisa": "Arka kampananın içinde yer alan, hidrolik silindirle ya da el freni teliyle dışa açılarak kampanaya basan kavisli balata çiftidir.",
+      "gorev": "Ayak freninde hidrolik basınçla, park hâlinde ise el freni halatıyla mekanik olarak kampananın iç yüzeyine sürtünerek arka tekerlekleri yavaşlatır ve sabitler.",
+      "nasil": "Frene basıldığında üstteki çift pistonlu teker fren silindiri iki pabucun üst uçlarını dışa iter; alt uçlar sabit dayama pimine yaslı olduğundan pabuçlar kampana duvarına bastırılır. Pedal bırakılınca geri çekme yayları pabuçları geri toplar. Otomatik ayar çubuğu, balata aşındıkça boşluğu kapatarak pedal yüksekliğini sabit tutar.",
+      "belirtiler": [
+        "El freni kolunun normalden çok yukarı çekilmesi",
+        "Frenleme sırasında arkadan sürtünme ya da metalik kazıma sesi",
+        "Kampana iç kenarından sızan hidrolik ıslaklığı (teker fren silindiri kaçağı)",
+        "Soğuk ve nemli havalarda ilk birkaç frende arka tekerin sert tutması"
+      ],
+      "bakim": "Ön balatalara göre çok daha yavaş aşınır; ömrü tipik 80.000–140.000 km civarındadır. Periyodik bakımda pabuç kalınlığı, geri çekme yayları, otomatik ayar mekanizması ve teker silindiri keçelerinde kaçak kontrol edilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "İleri gidişte dönme yönüyle sürüklenen birincil pabuç, kampana duvarına kendi kendini daha sıkı bastırır (kendi kendine takviye etkisi). Bu özellik aynı hidrolik basınçla yüksek tutma kuvveti sağlar ve mekanik el freni için ayrı mekanizma ihtiyacını ortadan kaldırır."
+    },
+    "fren-ana-merkezi": {
+      "ad": "Fren ana merkezi ve hidrolik haznesi",
+      "kisa": "Fren pedalından ve servodan gelen kuvveti yüksek hidrolik basınca çevirerek iki ayrı fren devresine dağıtan ana pompadır.",
+      "gorev": "Sürücünün pedal kuvvetini Pascal yasasına göre (kapalı sıvıda basıncın her yöne eşit iletilmesi ilkesi) dört tekerleğe iletilecek sıvı basıncına dönüştürür. Üzerindeki hazne, balata aşındıkça eksilen hacmi tamamlar.",
+      "nasil": "Gövdenin içinde arka arkaya dizilmiş iki piston (tandem düzen) bulunur; bunlar birbirinden bağımsız iki hidrolik devre besler. Çapraz devre yerleşiminde bir devre ön sol ile arka sağı, diğeri ön sağ ile arka solu besler. Bir hatta kaçak olsa bile diğer devre çalışmaya devam ederek aracın durabilmesini sağlar.",
+      "belirtiler": [
+        "Fren pedalına sabit basılı tutarken pedalın yavaşça tabana doğru inmesi (iç keçe kaçağı)",
+        "Süngerimsi, yumuşak ve derinden tutan fren pedalı",
+        "Hazne seviyesinin düşmesi ve kırmızı fren uyarı lambasının yanması",
+        "Ana merkez ile servo birleşiminden sızan hidrolik sıvısı"
+      ],
+      "bakim": "Fren hidroliği havadaki nemi emen (higroskopik) bir sıvıdır; zamanla su oranı artınca kaynama noktası düşer ve uzun yokuş inişlerinde buharlaşarak fren tutmamasına yol açabilir. Bu nedenle DOT 4 / DOT 4 LV sınıfı fren hidroliği tipik olarak 2 yılda bir tamamen yenilenmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Yeni DOT 4 hidroliğin kuru kaynama noktası tipik 230 °C'nin üzerindedir; yalnızca %3–4 su emdiğinde ıslak kaynama noktası 155 °C civarına düşer. Haznedeki seviye sensörü sıvı alt çizginin altına indiğinde gösterge panelinde kırmızı fren uyarısı yakar."
+    },
+    "fren-servosu": {
+      "ad": "Vakumlu fren servosu",
+      "kisa": "İçten yanmalı motorlarda sürücünün fren pedalına bastığı kuvveti motor vakumuyla birkaç kat artıran destek ünitesidir.",
+      "gorev": "Sürücünün bacak kuvvetini tek başına yetersiz kalacağı ani duruşlarda çoğaltarak hafif pedal dokunuşuyla yüksek fren basıncı üretilmesini sağlar.",
+      "nasil": "Yangın duvarı ile ana merkez arasındaki yuvarlak hazne, esnek bir diyaframla iki odaya ayrılır. Motor çalışırken (benzinlide emme manifoldunun vakumu, dizelde ayrı vakum pompası aracılığıyla) ön odada vakum tutulur. Frene basıldığında arka odaya dış atmosfer havası alınır; iki yüz arasındaki basınç farkı diyaframı öne iterek pedal kuvvetini destekler.",
+      "belirtiler": [
+        "Fren pedalının aniden taş gibi sertleşmesi ve durmak için çok güçlü basma gerekmesi",
+        "Frene basıldığında pedal bölgesinden sürekli hava tıslama sesi (diyafram kaçağı)",
+        "Benzinli motorda frene basınca rölantinin dalgalanması (vakum kaçağı)"
+      ],
+      "bakim": "Kapalı ünitedir ve iç bakımı yapılmaz; bakımlarda vakum hortumunun çatlak olup olmadığı ve tek yönlü çekvalfin (motor stop etse bile 1–2 frenlik vakumu tutan valf) sağlamlığı kontrol edilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tipik 0,6–0,8 bar vakum farkıyla pedal kuvvetini yaklaşık 3–5 kat artırır. Motor durduğunda vakum takviyesi kesilir; frenler çalışmaya devam eder ancak durmak için çok daha yüksek pedal kuvveti gerekir."
+    },
+    "elektrikli-fren-servosu": {
+      "ad": "Elektrikli fren servosu",
+      "kisa": "Elektrikli araçlarda vakum kaynağı bulunmadığı için fren kuvvetini elektrik motoruyla destekleyen ve geri kazanımlı frenlemeyi yöneten ünitedir.",
+      "gorev": "Sürücünün pedal hareketini milisaniyeler içinde algılayıp gereken hidrolik basıncı vakuma ihtiyaç duymadan üretir; aynı zamanda elektrik motorunun geri kazanımlı frenlemesi ile mekanik disk frenini sürücüye hissettirmeden harmanlar.",
+      "nasil": "Frene basıldığında pedal konum sensörü sürücünün ne kadar yavaşlamak istediğini ölçer. Hafif ve orta yavaşlamalarda önce tahrik motoru jeneratör gibi çalışarak aracın enerjisini bataryaya geri doldurur (rejeneratif frenleme). Sürücü daha sert bastığında ya da batarya doluyken elektrikli servo motoru dişli mekanizmasıyla ana merkez pistonunu iterek hidrolik freni devreye sokar.",
+      "belirtiler": [
+        "Gösterge panelinde fren sistemi ya da geri kazanımlı frenleme uyarısı",
+        "Fren pedal hissinde ani sertleşme ya da tutarsızlık",
+        "Geri kazanımlı yavaşlamanın devre dışı kalması (yalnızca mekanik frenle yavaşlama)"
+      ],
+      "bakim": "Vakum hortumu ve pompası olmadığından mekanik bakım gerektirmez; ancak fren hidroliğinin tipik 2 yılda bir yenilenmesi ve yetkili serviste yazılım/kalibrasyon kontrollerinin yapılması önemlidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Otomatik acil frenleme (AEB) gibi sürüş destek sistemleri istendiğinde vakumlu servodan yaklaşık 2–3 kat daha hızlı basınç oluşturabilir. Elektrik gücü tamamen kesilse bile pedal ile ana merkez arasındaki mekanik bağlantı sürdüğü için araç güçlü pedal basışıyla güvenle durdurulabilir."
+    },
+    "abs-unitesi": {
+      "ad": "ABS ve ESP hidrolik kontrol ünitesi",
+      "kisa": "Sert frende tekerleklerin kilitlenmesini önleyen (ABS) ve virajda savrulmayı düzelten (ESP) elektronik kontrollü valf ve pompa bloğudur.",
+      "gorev": "Her tekerleğe giden fren basıncını saniyede onlarca kez bağımsız olarak azaltıp artırarak kaygan zeminde direksiyon hâkimiyetini ve aracın yön kararlılığını korur.",
+      "nasil": "Alüminyum blok içinde her tekerlek için giriş-çıkış solenoid valfleri ve bir geri dönüş elektrik pompası, yanında ise elektronik kontrol beyni bulunur. Bir tekerlek kilitlenmek üzereyse valfler o tekerin basıncını anlık düşürüp tekrar uygular; bu sırada pedalda hızlı titreme hissedilir. ESP işlevi ise direksiyon açısı ile aracın savrulma sensörünü karşılaştırır ve gerekirse tek bir tekerleğe bağımsız fren uygulayarak aracı çizgisinde tutar.",
+      "belirtiler": [
+        "Gösterge panelinde sarı ABS ve/veya ESP uyarı lambasının sürekli yanması",
+        "Sert frende tekerleklerin kilitlenmesi ve pedalda ABS titreşiminin oluşmaması",
+        "Kontak kapalıyken bile üniteden sürekli pompa sesi gelmesi (röle arızası)"
+      ],
+      "bakim": "Ünitenin içindeki hassas valfler temiz fren hidroliğine ihtiyaç duyar; hidroliğin tipik 2 yılda bir değiştirilmesi valflerin paslanıp sıkışmasını önler. Havalandırma işlemi sırasında genellikle arıza tespit cihazıyla ünite pompasının çalıştırılması gerekir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Aynı hidrolik ünite ABS (kilitlenme önleyici), EBD (elektronik fren gücü dağılımı), ASR/TCS (patinaj önleme), ESP (elektronik denge programı) ve yokuş kalkış desteğini tek donanımda birleştirir. Valfler saniyede tipik 10–15 kez açılıp kapanabilir."
+    },
+    "fren-hatlari": {
+      "ad": "Fren hatları ve hortumları",
+      "kisa": "Fren ana merkezinden ABS ünitesine ve oradan dört tekerleğe yüksek basınçlı fren hidroliğini taşıyan metal boru ve esnek hortum ağıdır.",
+      "gorev": "Yüksek hidrolik basıncı genleşmeden ve kaçak yapmadan her tekerlekteki kaliper ya da fren silindirine iletir.",
+      "nasil": "Gövde boyunca uzanan sabit kısımlar paslanmaya dayanıklı kaplamalı çelik ya da bakır-nikel sert borulardan oluşur. Tekerleklerin yukarı-aşağı esneyip sağa-sola döndüğü köşelerde ise çelik ya da tekstil örgülü esnek kauçuk fren hortumlarına geçilir. Boruların genleşmemesi, fren pedalının sert ve net hissettirmesi için şarttır.",
+      "belirtiler": [
+        "Aracın altında ya da tekerlek içinde şeffaf-sarımsı yağlı damlama (hidrolik kaçağı)",
+        "Fren pedalının yumuşaması, derinleşmesi ve kırmızı fren lambasının yanması",
+        "Metal borularda yoğun kabarcıklı paslanma ya da ezilme",
+        "Esnek hortumlarda çatlak, şişme ya da sürtünme izi"
+      ],
+      "bakim": "Her periyodik bakımda ve araç muayenesinde tüm boruların pas durumu, rakor bağlantılarının kuruluğu ve esnek hortumların çatlak/şişme durumu gözle incelenir. Hasarlı ya da derin paslı boru kaynakla onarılmaz, yenisiyle değiştirilir ve sistemin havası alınır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Otomotiv fren boruları dış çapta tipik 4,75 mm'dir ve 150 barın üzerindeki çalışma basınçlarına dayanacak biçimde çift havşalı rakorlarla sızdırmazlaştırılır. Esnek hortumların içten şişmesi, fren bırakıldığında tekerleğin geç çözülmesine neden olabilir."
+    },
+    "abs-sensoru": {
+      "ad": "ABS teker hız sensörü",
+      "kisa": "Her tekerleğin dönme hızını anlık ölçerek ABS, ESP ve lastik basıncı izleme sistemlerine ileten manyetik okuyucudur.",
+      "gorev": "Dört tekerleğin hızını tek tek izleyerek kilitlenme, patinaj ya da bir lastikte hava kaybı olup olmadığını kontrol ünitelerine bildirir.",
+      "nasil": "Teker göbeğindeki rulmana entegre çok kutuplu manyetik halkanın (veya dişli çarkın) yaklaşık 1 mm yakınında durur. Tekerlek döndükçe değişen manyetik alan, sensör içindeki Hall etkili (manyetik alan değişimini elektrik darbesine çeviren) devre tarafından kare dalga sinyaline dönüştürülür. Sinyalin sıklığı tekerleğin hızını verir.",
+      "belirtiler": [
+        "Göstergede ABS, ESP ve bazen lastik basıncı uyarı lambalarının birlikte yanması",
+        "Düşük hızda yumuşak frende ABS'nin gereksiz yere devreye girip pedalı titretmesi",
+        "Hız göstergesinde ya da hız sabitleyicide çalışmama"
+      ],
+      "bakim": "Tekerlek bölgesinde su, çamur ve fren tozuna doğrudan maruz kalır; bakımlarda sensör kablosunun sürtünme ve kopma durumu kontrol edilir. Teker rulmanı değişiminde sensör ucuna metal talaş yapışmamasına ve manyetik halkanın doğru yönde takılmasına dikkat edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern aktif Hall etkili sensörler, eski pasif endüktif sensörlerden farklı olarak neredeyse sıfır hızda bile (tipik 0,1 km/sa'ten itibaren) dönüş yönü ve hızı okuyabilir; bu sayede yokuş kalkış desteği ve otomatik park sistemlerine de veri sağlar."
+    },
+    "el-freni-teli": {
+      "ad": "El freni teli (park freni halatı)",
+      "kisa": "Kabin içindeki el freni kolundan çekme kuvvetini arka kampanalardaki pabuçlara mekanik olarak ileten çelik halat sistemidir.",
+      "gorev": "Hidrolik sistemden tamamen bağımsız biçimde park hâlindeki aracı eğimli yollarda sabitler ve acil bir hidrolik arızasında yedek yavaşlatma sağlar.",
+      "nasil": "El freni kolu çekildiğinde orta tünelin altındaki dengeleme (eşitleyici) çubuğu çekme kuvvetini sol ve sağ arka tekerleklere eşit olarak böler. Koruyucu kılıf içindeki örgülü çelik halatlar, arka kampanalardaki el freni levyesini çekerek pabuçları kampana duvarına kilitler.",
+      "belirtiler": [
+        "El freni kolunun çok yukarı çıkması ya da aracı yokuşta tutmaması (uzamış tel)",
+        "El freni indirildiğinde bir arka tekerleğin sürtmeye devam etmesi (paslanıp sıkışan kılıf)",
+        "Kışın don olayında el freninin takılı kalması (kılıf içine su girmiş)",
+        "El freni kolunun tamamen boşta kalması (kopmuş halat)"
+      ],
+      "bakim": "Bakımlarda el freni kolunun diş sayısı (tipik 4–7 diş arası), kılıfların yırtık olup olmadığı ve iki arka tekerleğin eşit tutup tutmadığı kontrol edilir. Gerektiğinde ayar somunundan gerginliği ayarlanır; paslanmış ya da lifleri kopmuş halat değiştirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Hidrolik fren basıncı zamanla düşebileceğinden park freni yasal olarak mekanik kilitleme gerektirir. Yeni nesil bazı araçlarda bu çelik halatların yerini doğrudan arka kaliperlere takılı küçük elektrik motorları (elektronik park freni — EPB) almıştır."
+    }
+  }
+}

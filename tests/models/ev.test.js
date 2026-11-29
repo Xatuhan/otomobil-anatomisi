@@ -1,9 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { Box3, Vector3 } from 'three';
 import { createRegistry } from '../../src/core/registry.js';
-import { buildVehicle } from '../../src/models/index.js';
-import { CONTENT } from '../../src/data/content.js';
+import { buildVehicle, loadModelModules } from '../../src/models/index.js';
+import { CONTENT, loadContent } from '../../src/data/content.js';
 import { D } from '../../src/models/dims.js';
+
+await Promise.all([loadModelModules(['ev']), loadContent()]);
 
 const registry = createRegistry();
 const root = buildVehicle(registry, { only: ['ev'] });

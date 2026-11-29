@@ -7,6 +7,8 @@
  * egzoz manifoldu çıkışı D.egzozManifoldCikisi (yangın duvarına bakar). Turbo bu çıkışa
  * cıvatalanır; DOC/DPF gövdesi benzinli katalizörün yerinde, turbonun hemen arkasında durur.
  */
+import { Vector3, Quaternion, Euler } from 'three';
+
 const TAU = Math.PI * 2;
 const HALF = Math.PI / 2;
 
@@ -40,10 +42,10 @@ const arc = (cx, cy, r, a0, a1, n = 6) =>
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   });
 
-function alignY(THREE, dir) {
-  const v = new THREE.Vector3(...dir).normalize();
-  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v);
-  const e = new THREE.Euler().setFromQuaternion(q);
+function alignY(dir) {
+  const v = new Vector3(...dir).normalize();
+  const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), v);
+  const e = new Euler().setFromQuaternion(q);
   return [e.x, e.y, e.z];
 }
 
@@ -52,13 +54,13 @@ function rod(ctx, a, b, r0, r1 = r0, seg = 12) {
   const d = sub(b, a);
   const len = Math.hypot(...d);
   return ctx.S.xf(ctx.S.cyl(r1, r0, len, seg), {
-    r: alignY(ctx.THREE, d),
+    r: alignY(d),
     p: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2],
   });
 }
 
 /** Altıgen somun / cıvata başı, eksen dir. */
-const hex = (ctx, p, dir, r, h) => ctx.S.xf(ctx.S.cyl(r, r, h, 6), { r: alignY(ctx.THREE, dir), p });
+const hex = (ctx, p, dir, r, h) => ctx.S.xf(ctx.S.cyl(r, r, h, 6), { r: alignY(dir), p });
 
 /** Eksen Y olan profili Z eksenine çevirir (+Y → +Z). */
 const toZ = (S, g, p = [0, 0, 0]) => S.xf(g, { r: [HALF, 0, 0], p });
@@ -99,7 +101,7 @@ function earFlange(S, rBase, rEar, thick, phase = 0) {
 }
 
 export function build(ctx) {
-  const { S, M, D, THREE, mesh, part } = ctx;
+  const { S, M, D, mesh, part } = ctx;
   const DZ = ['dizel'];
   const TAKIM = 'dizel-enjeksiyon-takimi';
 
@@ -347,7 +349,7 @@ export function build(ctx) {
         system: 'dizel',
         variants: DZ,
         at: [(tip[0] + term[0]) / 2, (tip[1] + term[1]) / 2, (tip[2] + term[2]) / 2],
-        rot: alignY(THREE, dir),
+        rot: alignY(dir),
         meshes: [mesh(geo, M.celik)],
         detach: [u[0] * 0.3, u[1] * 0.3 + 0.25, u[2] * 0.3],
         explode: [0.2, 0.3, 0],
@@ -953,7 +955,7 @@ export function build(ctx) {
     const dir = [0.03, 0.05, 0];
     const L = 0.065;
     const u = dir.map((c) => c / Math.hypot(...dir));
-    const R = alignY(THREE, dir);
+    const R = alignY(dir);
     const injector = S.xf(
       S.merge([
         S.lathe(
@@ -1024,7 +1026,7 @@ export function build(ctx) {
       ['arka', NOX_ARKA, [-0.04, 1, 0], [0.18, 0.335, -0.09], [-0.2, -0.3, 0.1]],
     ];
     for (const [name, at, dir, boxAt, explode] of sensors) {
-      const R = alignY(THREE, dir);
+      const R = alignY(dir);
       const u = dir.map((c) => c / Math.hypot(...dir));
       const body = S.xf(
         S.merge([

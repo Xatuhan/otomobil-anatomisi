@@ -4,6 +4,8 @@
  * Üst hortum termostattan (silindir kapağının şanzıman ucu) radyatöre, alt hortum radyatörden
  * su pompasının girişine gider. Alt hortum kayış düzlemini kayış halkasının içinden geçer.
  */
+import { Vector3, Quaternion } from 'three';
+
 const TAU = Math.PI * 2;
 const PI2 = Math.PI / 2;
 
@@ -24,23 +26,23 @@ function polyV(r, w, ribs, hub = 0) {
 }
 
 export function build(ctx) {
-  const { S, M, D, V, mesh, part, THREE } = ctx;
-  const up = new THREE.Vector3(0, 1, 0);
+  const { S, M, D, V, mesh, part } = ctx;
+  const up = new Vector3(0, 1, 0);
 
   /** a→b arasında silindir. */
   const rod = (a, b, r, seg = 12) => {
-    const va = new THREE.Vector3(...a);
-    const vb = new THREE.Vector3(...b);
+    const va = new Vector3(...a);
+    const vb = new Vector3(...b);
     const d = vb.clone().sub(va);
     const g = S.cyl(r, r, d.length(), seg);
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, d.normalize()));
+    g.applyQuaternion(new Quaternion().setFromUnitVectors(up, d.normalize()));
     const m = va.add(vb).multiplyScalar(0.5);
     return g.translate(m.x, m.y, m.z);
   };
   /** p noktasında dir eksenli halka (kelepçe, boncuk). */
   const ringAt = (p, dir, R, r) => {
     const g = S.torus(R, r, 6, 20);
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...dir).normalize()));
+    g.applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), new Vector3(...dir).normalize()));
     return g.translate(...p);
   };
   const rel = (pts, c) => pts.map((p) => [p[0] - c[0], p[1] - c[1], p[2] - c[2]]);
@@ -188,12 +190,14 @@ export function build(ctx) {
     // giriş ağzı: alt hortum buraya, kayış düzleminin içinden gelir
     body.push(S.tube([[0.02, -0.02, 0.04], [0.05, -0.045, 0.04], [0.065, -0.057, 0.025], [0.065, -0.057, 0.0]], 0.015, { segments: 16, radial: 12 }));
     body.push(S.xf(S.torus(0.015, 0.0025, 6, 16), { p: [0.065, -0.057, 0.006] }));
+    const pulleyMesh = mesh(S.merge(pulley), M.celik);
+    pulleyMesh.name = 'kasnak';
     part({
       id: 'su-pompasi',
       system: 'sogutma',
       variants: V.ICE,
       at,
-      meshes: [mesh(S.merge(pulley), M.celik), mesh(S.merge(body), M.dokum)],
+      meshes: [pulleyMesh, mesh(S.merge(body), M.dokum)],
       detach: [0, 0.3, -0.25],
       explode: [0.08, 0.15, -0.32],
     });

@@ -1,0 +1,144 @@
+{
+  "system": "yakit",
+  "parts": {
+    "buji": {
+      "ad": "Buji",
+      "kisa": "Benzinli ve LPG'li motorlarda yanma odasının içine uzanarak sıkıştırılmış hava-yakıt karışımını kıvılcımla ateşleyen parçadır. Her silindirde bir adet bulunur.",
+      "gorev": "Ateşleme bobininden gelen çok yüksek gerilimi iki metal elektrot arasındaki küçük boşlukta elektrik kıvılcımına dönüştürür ve yanma (iş) zamanını başlatır.",
+      "nasil": "Bujinin ortasından geçen yüksek gerilim, seramik yalıtkan boyunca aşağı iner ve orta elektrot ile silindir kapağına şase yapan (topraklanan) kütle elektrodu arasındaki tipik olarak 0,7–1,1 mm boşluktan atlar. Kıvılcımın tam zamanında — piston en üst noktaya ulaşmadan hemen önce — çakması yanma verimini ve motor gücünü doğrudan belirler. Seramik gövde hem on binlerce voltu yalıtır hem de ucundaki aşırı ısıyı silindir kapağına iletir.",
+      "belirtiler": [
+        "Özellikle soğuk havalarda zor çalışma ve uzun marş süresi",
+        "Rölantide sarsıntı, hızlanırken tekleme ve silkeleme",
+        "Yakıt tüketiminde belirgin artış ve egzoz emisyonlarının bozulması",
+        "Gösterge tablosunda yanıp sönen ya da sabit yanan motor arıza lambası (ateşleme hatası)"
+      ],
+      "bakim": "Standart nikel elektrotlu bujiler tipik olarak 20.000–40.000 km'de, platin veya iridyum uçlu uzun ömürlü bujiler ise 60.000–100.000 km aralığında takım hâlinde değiştirilir. Doğru ısı değeri ve torkla takılması önemlidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bujiler 15.000–35.000 volt civarında gerilimle ateşlenir ve silindir içinde dakikada yüzlerce kez kıvılcım çakar. Bujinin ısı değeri (sıcak/soğuk buji), ucundaki ısının soğutma suyuna ne kadar hızlı aktarıldığını gösterir; yanlış tip buji erken ateşlemeye (vuruntuya) ya da kurumlanmaya yol açabilir. Dizel motorlarda buji yerine yalnızca soğuk çalıştırmaya yardım eden kızdırma bujisi bulunur."
+    },
+    "atesleme-bobini": {
+      "ad": "Ateşleme bobini",
+      "kisa": "Akünün 12 voltluk düşük gerilimini bujide kıvılcım oluşturacak on binlerce volta çıkaran kompakt yüksek gerilim transformatörüdür.",
+      "gorev": "Motor kontrol ünitesinin verdiği milisaniyelik komutla her silindirin bujisine tam ateşleme anında yüksek gerilim darbesi gönderir.",
+      "nasil": "Bu araçta her bujinin doğrudan tepesine oturan ayrı bir kalem bobin (coil-on-plug) bulunur. İçinde az sarımlı birincil sargı ve çok sarımlı ikincil sargı yer alır. Birincil sargıdan geçen 12 V akım motor kontrol ünitesi tarafından aniden kesildiğinde çöken manyetik alan, ikincil sargıda tipik olarak 20.000–40.000 volt gerilim oluşturur. Bu gerilim altındaki kauçuk başlık içinden doğrudan bujiye iletilir.",
+      "belirtiler": [
+        "Motorun sarsıntılı çalışması ve silindirlerden birinin devre dışı kalması (tekleme)",
+        "Özellikle düşük devirde gaza yüklenince hızlanmada kesiklik ve güç kaybı",
+        "Motor arıza lambasının yanması ya da yanıp sönmesi (yanmamış yakıt katalitik konvertöre zarar verebilir)",
+        "Egzozdan çiğ benzin kokusu gelmesi"
+      ],
+      "bakim": "Sabit bir değişim periyodu yoktur; arızalandığında değiştirilir. Eskimiş ve elektrot aralığı açılmış bujiler bobini daha yüksek gerilim üretmeye zorlayarak ömrünü kısalttığından bujilerin zamanında yenilenmesi bobinleri korur. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Buji üstü bobin tasarımında eski araçlardaki yüksek gerilim buji kabloları ve mekanik distribütör ortadan kalkmıştır; böylece enerji kaybı ve nem kaynaklı kaçak azalır. Bobin gövdeleri ısı ve titreşimden korumak için epoksi reçineyle doldurulur."
+    },
+    "yakit-rampasi": {
+      "ad": "Yakıt rampası",
+      "kisa": "Depodan gelen basınçlı benzini dört enjektöre eşit basınçla dağıtan metal boru kolektörüdür.",
+      "gorev": "Benzin enjektörlerini emme manifoldu üzerinde sabit tutar, basınç dalgalanmalarını sönümler ve tüm silindirlerin aynı yakıt basıncıyla beslenmesini sağlar.",
+      "nasil": "Yakıt hattından gelen basınçlı benzin rampanın içine dolar ve buradan dört enjektörün üst yuvasına ayrılır. Rampa içindeki yakıt hacmi, bir enjektör açılıp kapandığında oluşan basınç düşümünü yumuşatarak diğer silindirlerin etkilenmesini engeller. Ucundaki kapaklı servis valfi, tamircilerin yakıt basıncını ölçmesine ya da bakım öncesi basıncı güvenle boşaltmasına yarar.",
+      "belirtiler": [
+        "Motor bölmesinde keskin benzin kokusu (rampa bağlantılarından ya da enjektör O-ringlerinden kaçak)",
+        "Rampa çevresinde ıslaklık ya da kurumuş yakıt lekesi (yangın riski nedeniyle acil müdahale gerekir)",
+        "Basınç sensörü ya da regülatör arızalıysa geç çalışma ve çekiş düşüklüğü"
+      ],
+      "bakim": "Özel bir bakım işlemi yoktur; periyodik bakımlarda hızlı bağlantı soketleri ve enjektör contaları sızıntı açısından gözle kontrol edilir. Yakıt sisteminde işlem yapmadan önce hat basıncı mutlaka düşürülmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çok noktalı emme portu enjeksiyonlu (MPI) benzinli motorlarda rampa basıncı tipik olarak 3–4 bar aralığında sabit tutulur. Doğrudan enjeksiyonlu (GDI/TSI) yeni nesil benzinli motorlarda ise rampa 150–350 bar gibi çok daha yüksek basınçta çalışır ve yüksek basınç pompası ile basınç sensörü taşır."
+    },
+    "benzin-enjektoru": {
+      "ad": "Benzin enjektörü",
+      "kisa": "Motor kontrol ünitesinin komutuyla emme manifolduna ince sis hâlinde ölçülü benzin püskürten elektromanyetik valftir. Her silindir için bir adet bulunur.",
+      "gorev": "Hava-yakıt karışımının ideal oranda yanması için her çevrimde gereken tam yakıt miktarını mikrolitre hassasiyetinde ve kolay buharlaşacak sis biçiminde püskürtür.",
+      "nasil": "Enjektörün içinde küçük bir elektromıknatıs (solenoid) ve yayla kapalı tutulan ince bir iğne valf vardır. Motor kontrol ünitesi elektrik darbesi gönderdiğinde elektromıknatıs iğneyi yukarı çeker ve yakıt rampasındaki basınçlı benzin ucundaki mikro deliklerden emme supabının arkasına püskürür. Elektrik kesilince yay iğneyi anında kapatır; püskürtülen yakıt miktarı valfin açık kalma süresiyle (tipik olarak 2–15 milisaniye) belirlenir.",
+      "belirtiler": [
+        "Rölantide titreme, silindirlerden birinde tekleme ve güç düşüklüğü (tıkalı enjektör)",
+        "Motor sıcakken zor çalışma ve egzozdan çiğ benzin kokusu (sızdıran/damlatan enjektör)",
+        "Yakıt tüketiminin artması ve egzoz emisyon testinden kalma",
+        "Motor arıza lambasının yanması (zengin veya fakir karışım uyarısı)"
+      ],
+      "bakim": "Düzenli değişim parçası değildir; temiz yakıt kullanmak ve yakıt filtresini zamanında değiştirmek enjektör ömrünü uzatır. Tıkanma belirtisi varsa ultrasonik temizlik yapılabilir ya da arızalı enjektör yenilenir; söküldüğünde üst ve alt kauçuk O-ring contaları mutlaka değiştirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern benzin enjektörlerinin ucunda yakıtı ince damlacıklara bölen çok delikli (tipik 4–12 delikli) lazerle açılmış plakalar bulunur. İdeal yanma için benzinli motorda hava-yakıt kütle oranı yaklaşık 14,7:1 (stokiyometrik oran) etrafında tutulur."
+    },
+    "yakit-deposu": {
+      "ad": "Yakıt deposu",
+      "kisa": "Arka koltukların altında, şasiye çelik kuşaklarla bağlanmış, yaklaşık 50 litre yakıt saklayan darbe dayanımlı plastik tanktır.",
+      "gorev": "Benzin ya da motorini sızdırmaz ve güvenli biçimde depolar, yakıt buharının dışarı kaçmasını önler ve içindeki pompa modülü ile yakıt seviye şamandırasını barındırır.",
+      "nasil": "Arka koltuk altı, çarpışmalardan en iyi korunan ve ağırlık merkezini alçak tutan bölgedir. Bu araçtaki depo eğerli biçimdedir: ortasından egzoz hattının geçtiği bir çukur vardır. İçindeki bölmeler (dalgakıranlar) virajlarda ve frenlemede yakıtın çalkalanıp ses yapmasını ve pompanın susuz kalmasını önler. Üstteki kapaklı flanş üzerinden pompa ve seviye sensörüne erişilir.",
+      "belirtiler": [
+        "Aracın arka alt kısmında yakıt kokusu ya da zeminde yakıt ıslaklığı",
+        "Depo askı bantlarında ileri derecede paslanma ya da gevşeme",
+        "Yakıt alırken tabancanın sürekli atması (havalandırma hattı tıkanıklığı)",
+        "Alt darbe sonrası depo gövdesinde derin ezik ya da çatlak"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; periyodik kontrollerde depo yüzeyi, askı bantları ve hortum bağlantıları hasar ve sızıntı açısından incelenir. Depoyu sürekli çeyrek seviyenin altında kullanmamak pompa ömrünü ve tortu çekme riskini azaltır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern binek araç depoları çok katmanlı yüksek yoğunluklu polietilen (HDPE) plastikten şişirme kalıpla üretilir; paslanmaz, darbede kolay yırtılmaz ve içindeki bariyer katmanı yakıt buharının plastikten sızmasını engeller. C segmenti sedanlarda depo hacmi tipik olarak 45–55 litre aralığındadır."
+    },
+    "yakit-pompasi": {
+      "ad": "Yakıt pompası",
+      "kisa": "Yakıt deposunun içine yerleştirilmiş, yakıtı belirli basınçla motora gönderen elektrikli pompa ve seviye ölçer modülüdür.",
+      "gorev": "Kontak açıldığı andan itibaren yakıtı depodan çekip yakıt hattı üzerinden motora sabit basınçta basar; üzerindeki şamandıra ile gösterge tablosuna depodaki yakıt miktarını bildirir.",
+      "nasil": "Küçük bir 12 V elektrik motoru, kanatlı çarkı döndürerek yakıtı alttaki ince süzgeçten çeker ve çıkış hattına basar. Pompa kendi etrafındaki küçük hazne içinde durur; böylece yokuşta ya da virajda depo azalmışken bile emiş ağzı yakıt içinde kalır. Elektrik motoru içinden geçen yakıtla soğur ve yağlanır; bu yüzden aracın sık sık tamamen boş depoyla kullanılması pompanın aşırı ısınıp erken aşınmasına yol açar. Çoğu modern modülde basınç regülatörü de bu ünitenin içindedir.",
+      "belirtiler": [
+        "Kontak açıldığında arka koltuk altından normalden yüksek uğultu ya da vızıltı sesi gelmesi",
+        "Marş basılmasına rağmen motorun çalışmaması (pompa hiç yakıt basmıyor)",
+        "Yüksek hızda, yokuşta ya da ani hızlanmada motorun kesiklik yapması ve güç düşmesi",
+        "Yakıt göstergesinin hatalı ya da sabit kalması (şamandıra sensörü arızası)"
+      ],
+      "bakim": "Özel bir değişim periyodu yoktur; temiz yakıt almak ve yakıt ikaz ışığı yanmadan dolum yapmak pompanın ömrünü belirgin şekilde uzatır. Arızalandığında çoğunlukla arka koltuk altındaki servis kapağından komple modül olarak yenilenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Benzinli araçlarda depo içi besleme pompası tipik olarak 3–5 bar çalışma basıncı ve saatte yaklaşık 80–150 litre debi üretir. Dizel araçlarda da depoda düşük basınçlı (tipik 0,5–5 bar) bir besleme pompası bulunup yakıtı motor üzerindeki yüksek basınç pompasına iletir. Çarpışma sensörü kaza anında pompanın elektriğini keserek yakıt akışını durdurur."
+    },
+    "yakit-hatti": {
+      "ad": "Yakıt hattı",
+      "kisa": "Yakıt deposundaki pompadan çıkan basınçlı yakıtı araç tabanının altından motor bölmesine taşıyan boru ve hortum hattıdır.",
+      "gorev": "Benzin ya da motorini sızdırmadan, yol darbelerinden ve sıcak egzozdan korunmuş güvenli bir güzergâhla yakıt rampasına (dizelde yüksek basınç pompasına) ulaştırır.",
+      "nasil": "Araç taban sacının altında plastik klipslerle sabitlenmiş sert çelik ya da çok katmanlı naylon borular boyunca ilerler. Motorun çalışma sırasındaki salınımına uyum sağlamak için motor bölmesi girişinde esnek bağlantı bölümü ve özel hızlı bağlantı (quick-connect) soketleri bulunur. Bazı sistemlerde kullanılmayan yakıtı depoya döndüren ikinci bir geri dönüş hattı da yanından gider.",
+      "belirtiler": [
+        "Aracın altında ya da motor bölmesinde belirgin yakıt kokusu",
+        "Park edilen zeminde benzin veya motorin damlaması",
+        "Alt darbe sonrası ezilmiş boru nedeniyle yakıt basıncının düşmesi ve çekiş kaybı",
+        "Klipsleri kopmuş hattın araç altından sarkması ya da tıkırtı yapması"
+      ],
+      "bakim": "Periyodik bakımlarda araç lifte kaldırıldığında hat boyunca paslanma, ezilme, sürtünme ve bağlantı soketlerinde terleme olup olmadığı gözle kontrol edilir. Hasarlı ya da çatlak hat onarılmaya çalışılmaz, yenilenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern yakıt hatları benzin, etanol karışımları ve dizelin kimyasal etkilerine dayanıklı korozyon kaplamalı çelikten ya da poliamid (PA12) çok katmanlı borulardan üretilir. Sıcak egzoz hattından uzak bir koridordan geçirilir ve bağlantı uçlarında çift O-ringli kilitli soketler kullanılır."
+    },
+    "benzin-filtresi": {
+      "ad": "Benzin filtresi",
+      "kisa": "Yakıt hattının üzerinde yer alan ve benzindeki pas, tortu ve mikroskobik kirleri tutan silindirik metal filtredir.",
+      "gorev": "Depodan gelebilecek ince parçacıkların yakıt rampasına ve mikronluk deliklere sahip benzin enjektörlerine ulaşmasını engelleyerek tıkanma ve aşınmayı önler.",
+      "nasil": "Yakıt pompasının bastığı benzin, filtrenin giriş ucundan girer, gövde içindeki sıkı katlanmış özel filtre kâğıdından geçerek temiz hâlde motor tarafına çıkar. Gövde üzerinde yakıtın akış yönünü gösteren bir ok bulunur; ters takılırsa filtre kâğıdı basınç altında zarar görebilir.",
+      "belirtiler": [
+        "Özellikle yüksek devirde, yokuşta ya da tam gazda çekiş düşüklüğü ve tekleme",
+        "Motorun geç çalışması ya da rölantide düzensiz çalışma",
+        "Yakıt pompasının tıkalı filtreden yakıt itmeye çalışırken zorlanması ve gürültülü çalışması",
+        "Filtre bağlantılarında yakıt sızıntısı ve benzin kokusu"
+      ],
+      "bakim": "Haricî hat tipi benzin filtreleri tipik olarak 30.000–60.000 km aralığında değiştirilir. Değişim öncesi yakıt hattı basıncı düşürülmeli ve yeni filtre gövdedeki akış okuna göre takılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Hat tipi benzin filtreleri tipik olarak 5–15 mikron büyüklüğündeki parçacıkları süzer ve yakıt sistemi çalışma basıncının (3–5 bar) çok üstünde patlama dayanımına sahiptir. Bazı yeni araçlarda haricî hat filtresi yerine depo içindeki yakıt pompası modülüne bütünleşik uzun ömürlü filtre kullanılır."
+    },
+    "dolum-boynu": {
+      "ad": "Yakıt dolum boynu",
+      "kisa": "Sağ arka çamurluktaki yakıt kapağından aşağı uzanıp yakıt deposuna bağlanan doldurma borusu ve sızdırmaz iç kapaktır.",
+      "gorev": "İstasyondaki yakıt tabancasından doldurulan yakıtı dökülmeden ve köpürmeden depoya yönlendirir; dolum sırasında depoda sıkışan havanın dışarı çıkmasına imkân tanır ve kapalıyken buhar sızıntısını önler.",
+      "nasil": "Çamurluk ağzından başlayan metal boru, arka tekerlek kemerinin arkasından dolanarak esnek kauçuk hortumla depoya bağlanır. Ağzındaki vidalı iç kapak contasının yardımıyla depoyu hava geçirmez kapatır ve kapağı aşırı sıkmayı önleyen tıkırtılı bir tork mekanizmasına sahiptir. Benzinli araçlarda dolum ağzı, daha kalın olan dizel tabancasının yanlışlıkla girmesini engelleyecek darlıkta yapılır; ayrıca alt kısımda aracın devrilmesi hâlinde yakıtın geri akmasını önleyen çekvalf bulunabilir.",
+      "belirtiler": [
+        "Yakıt alırken tabancanın sürekli erken atması ya da yakıtın geri taşması",
+        "İç kapak gevşek ya da contası bozuksa yakıt kokusu ve emisyon (EVAP) uyarı lambası",
+        "Dolum sırasında ya da depo doluyken arka tekerlek çevresinden yakıt damlaması (kauçuk hortum çatlağı)",
+        "Metal boruda paslanma veya çamur birikmesine bağlı delinme"
+      ],
+      "bakim": "Her yakıt dolumundan sonra iç kapak tık sesi gelene kadar tam kapatılmalı, kapağın kauçuk contası çatlak açısından ara sıra gözden geçirilmelidir. Tabanca ilk attıktan sonra depoyu ağzına kadar zorla doldurmak buharlaşma kanisterine sıvı benzin kaçırabileceği için önerilmez. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Dolum boynunun yanında genellikle depodaki havayı dolum ağzına geri taşıyan ince bir havalandırma borusu yer alır. Boyun ile depo arasındaki esnek kauçuk hortum, gövde esnemesi ve olası arka darbede borunun kırılıp yakıt saçmasını önler."
+    },
+    "kanister": {
+      "ad": "Buharlaşma kanisteri (EVAP)",
+      "kisa": "Yakıt deposunda buharlaşan benzin buharını atmosfere salmadan aktif karbon içinde hapseden çevre koruma kutusudur.",
+      "gorev": "Araç park hâlindeyken ya da yakıt doldurulurken depoda oluşan hidrokarbon (benzin) buharlarını yakalar ve motor çalışırken kontrollü biçimde emme manifolduna gönderip yaktırır.",
+      "nasil": "Kutunun içi sünger gibi çok geniş yüzey alanına sahip aktif karbon granülleriyle doludur. Depodaki benzin ısındıkça oluşan buhar, boruyla kanistere gelir ve karbon taneciklerine tutunur; temizlenmiş hava dışarı çıkar. Motor uygun çalışma sıcaklığına ve yüküne ulaştığında motor kontrol ünitesi, kanister tahliye (purge) valfini açar; emme manifoldunun vakumu dışarıdan temiz hava çekerek karbondaki yakıt buharını söker ve silindirlerde yakılmasını sağlar.",
+      "belirtiler": [
+        "Özellikle sıcak havalarda aracın arka çevresinde sürekli benzin kokusu",
+        "Motor arıza lambasının yanması (EVAP sistem kaçağı ya da tahliye valfi hatası)",
+        "Yakıt dolumu sonrasında motorun zor çalışması ya da rölantide stop etmesi (açık kalmış tahliye valfi)",
+        "Yakıt alırken tabancanın sık sık atması (kanister havalandırma hattı tıkalı ya da karbon sıvı yakıtla dolmuş)"
+      ],
+      "bakim": "Ömür boyu çalışacak biçimde tasarlanır ve düzenli değişim gerektirmez. Ancak yakıt dolumunda tabanca attıktan sonra fazladan benzin basmak kanisterin içine sıvı benzin taşırıp aktif karbonu bozabilir; buna dikkat edilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "EVAP (Buharlaşmalı Emisyon Kontrol) sistemi, araçtan kaynaklanan buharlaşma kirliliğini büyük ölçüde önler ve aynı zamanda buharlaşan yakıtı değerlendirerek çok küçük de olsa yakıt tasarrufu sağlar. Dizel yakıt oda sıcaklığında çok az buharlaştığından dizel araçlarda kanister bulunmaz."
+    }
+  }
+}

@@ -3,8 +3,10 @@ import { Box3, Vector3 } from 'three';
 import { createRegistry } from '../../src/core/registry.js';
 import { buildVehicle } from '../../src/models/index.js';
 import { KATALIZOR_YERI } from '../../src/models/exhaust.js';
-import { CONTENT } from '../../src/data/content.js';
+import { CONTENT, loadContent } from '../../src/data/content.js';
 import { D } from '../../src/models/dims.js';
+
+await loadContent();
 
 const registry = createRegistry();
 const root = buildVehicle(registry, { only: ['cooling', 'electrical', 'exhaust', 'climate'] });

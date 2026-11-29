@@ -32,7 +32,7 @@
       "ad": "Batarya modülleri",
       "kisa": "Pakette yan yana dizilmiş hücre grupları. Elektrik enerjisini kimyasal olarak depolayan asıl parça budur.",
       "gorev": "Aracın tüm enerjisini depolar. Hücreler seri ve paralel bağlanarak hem istenen gerilimi hem de gerekli akımı sağlar.",
-      "nasil": "Tek bir lityum-iyon hücre yaklaşık 3,2–4,2 V üretir. Yüksek gerilim için yüzlerce hücre seri dizilir; her modül birkaç hücreyi uç plakaları ve bakır baralarla birleştirir, modüller de birbirine seri bağlanır. Şarjda lityum iyonları bir elektrottan diğerine geçer, boşalmada geri döner. Şekildeki prizmatik hücrelerin yanı sıra silindirik ve poşet (pouch) hücre tipleri de vardır. Kimya olarak NMC ya da LFP kullanılır.",
+      "nasil": "Tek bir lityum-iyon hücre yaklaşık 3,2–4,2 V üretir. Yüksek gerilim için yüzlerce hücre seri dizilir; her modül birkaç hücreyi uç plakaları ve bakır baralarla birleştirir, modüller de birbirine seri bağlanır. Şarjda lityum iyonları bir elektrottan diğerine geçer, boşalmada geri döner. Modeldeki prizmatik hücrelerin yanı sıra silindirik ve poşet (pouch) hücre tipleri de vardır. Kimya olarak NMC ya da LFP kullanılır.",
       "belirtiler": [
         "Menzil ve güçte düşüş (kapasite kaybı)",
         "Hücre dengesizliği uyarısı ya da şarjın erken bitmesi",
@@ -72,7 +72,7 @@
     },
     "servis-ayirici": {
       "ad": "Servis ayırıcı (yüksek gerilim fişi)",
-      "kisa": "Yüksek gerilim devresini elle kesmeyi sağlayan turuncu çıkarılabilir fiş. Sökülürken paket akımı hatta ulaşamaz.",
+      "kisa": "Yüksek gerilim devresini elle kesmeyi sağlayan turuncu çıkarılabilir fiş. Söküldüğünde paket akımı hatta ulaşamaz.",
       "gorev": "Bakım ve kurtarma sırasında yüksek gerilimi paketin içinde keser. Bu fiş çıkarılmadan yüksek gerilim hattında hiçbir çalışma yapılmamalıdır.",
       "nasil": "Turuncu kol kaldırılınca paketin bir seri bağlantısı kopar ve gerilim paket içinde bölünür. Kilit kolu ayrıca iki tarafın bağlantı devresini keser; böylece kontaktörler de açılır. Turuncu renk yüksek gerilimi gösteren standart uyarı rengidir.",
       "belirtiler": [
@@ -86,7 +86,7 @@
     "elektrik-motoru": {
       "ad": "Elektrik motoru (PMSM)",
       "kisa": "Aracı hareket ettiren motor. Kalıcı mıknatıslı rotor, sargılı bir statorun yarattığı dönen alanı takip eder.",
-      "gorev": "Bataryanın elektrik enerjisini dönme hareketine çevirir; yavaşlarken ise tersine çalışıp araç hareketinden elektrik üretir (geri kazanım). Sıfır devirden itibaren yüksek tork verdiği için şanzıman gerekmez.",
+      "gorev": "Bataryanın elektrik enerjisini dönme hareketine çevirir; yavaşlarken ise tersine çalışıp araç hareketinden elektrik üretir (geri kazanım). Sıfır devirden itibaren yüksek tork verdiği için çok vitesli şanzıman gerekmez.",
       "nasil": "Sabit bölüm olan statorda üç ayrı faz sargısı bulunur. İnvertör bu sargılara birbirinden 120° kaymış üç alternatif akım gönderir; bu akımlar dönen bir manyetik alan oluşturur. Rotor içindeki kalıcı mıknatıslar bu alanı kutuplarıyla yakalar ve onunla birlikte döner. Dönen alanın hızı akımın frekansıyla belirlenir; frekans arttıkça motor hızlanır. Dışarıdaki kanatçıklar ve sıvı ceketi motoru soğutur. PMSM (kalıcı mıknatıslı eşzamanlı motor) bu çalışma biçiminin adıdır.",
       "belirtiler": [
         "Hızlanırken ya da yavaşlarken yüksek tonlu uğultu ya da vızıltı",
@@ -101,7 +101,7 @@
       "ad": "İnvertör (evirici)",
       "kisa": "Bataryadaki doğru akımı motor için üç fazlı alternatif akıma çeviren güç elektroniği ünitesi.",
       "gorev": "Gaz pedalının isteğine göre motora giden akımın frekansını ve şiddetini ayarlar. Yavaşlamada ise motorun ürettiği alternatif akımı bataryaya doğru akıma çevirir (geri kazanım).",
-      "nasil": "İçinde güç yarı iletkenleri (IGBT ya da silisyum karbür MOSFET) vardır. Bu anahtarlar saniyede binlerce kez açılıp kapanarak bataryanın doğru akımını üç dilimli alternatif akıma çevirir. Anahtarlama genişliği oranı değişince motor gücü ve hızı değişir. Güç elektroniği ısındığı için sıvı soğutmalıdır; DA (doğru akım) ve AA (alternatif akım) arasındaki dönüşüm iki yönlüdür.",
+      "nasil": "İçinde güç yarı iletkenleri (IGBT ya da silisyum karbür MOSFET) vardır. Bu anahtarlar saniyede binlerce kez açılıp kapanarak bataryanın doğru akımını üç fazlı alternatif akıma çevirir. Anahtarlama genişliği oranı değişince motor gücü ve hızı değişir. Güç elektroniği ısındığı için sıvı soğutmalıdır; DA (doğru akım) ve AA (alternatif akım) arasındaki dönüşüm iki yönlüdür.",
       "belirtiler": [
         "Güç kaybı, aracın düşük güç moduna girmesi",
         "Isı ya da invertör uyarısı",
@@ -172,7 +172,7 @@
     "sarj-soketi": {
       "ad": "Şarj soketi (CCS2)",
       "kisa": "Aracın şarj fişinin takıldığı bağlantı noktası. Üst yarı AA, alt yarı hızlı DA şarj içindir.",
-      "gorev": "Şarj kablosunu araca bağlar. Hem günlük AA şarjı hem de hızlı DA şarjı tek soketten yapılmasını sağlar; kilit sayesinde şarj sırasında fiş çıkamaz.",
+      "gorev": "Şarj kablosunu araca bağlar. Hem günlük AA şarjın hem de hızlı DA şarjın tek soketten yapılmasını sağlar; kilit sayesinde şarj sırasında fiş çıkamaz.",
       "nasil": "Avrupa'da yaygın CCS2 soketi iki bölümlüdür. Üstteki Tip 2 bölümünde tek fazlı ya da üç fazlı AA şarj için L1, L2, L3 ve N uçları, koruma toprağı (PE) ve iki küçük iletişim pini (PP ve CP) bulunur. Alttaki iki kalın pin DA şarj içindir. Fiş takılınca iletişim pinleri araçla istasyonun anlaşmasını sağlar; elektrik ancak bu anlaşma tamamlandıktan sonra verilir. Soketteki motorlu kilit fişi tutar.",
       "belirtiler": [
         "Fiş takılıyor ama şarj başlamıyor",
@@ -210,7 +210,7 @@
         "Klima açıkken menzilin beklenenden fazla düşmesi"
       ],
       "bakim": "Klima gazı kaybı ve filtre kontrolü için tipik olarak 2 yılda bir klima kontrolü önerilir. Elektrikli kompresörlerde yalnızca üreticinin belirttiği, yüksek gerilim yalıtkan yağı kullanılır; yanlış yağ yalıtım hatasına yol açar. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Tipik elektrik gücü birkaç kW'a kadar çıkar; devri kabin ve batarya soğutma talebine göre ayarlanır.Yağ, yalıtkan türde (POE) olmalıdır. Kompresör aynı zamanda ısı pompası döngüsünde de çalıştığı için ısıtmada da devrededir."
+      "teknik": "Tipik elektrik gücü birkaç kW'a kadar çıkar; devri kabin ve batarya soğutma talebine göre ayarlanır. Yağ, yalıtkan türde (POE) olmalıdır. Kompresör aynı zamanda ısı pompası döngüsünde de çalıştığı için ısıtmada da devrededir."
     },
     "isi-pompasi": {
       "system": "klima",

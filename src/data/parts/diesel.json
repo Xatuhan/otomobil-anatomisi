@@ -4,7 +4,7 @@
     "yuksek-basinc-pompasi": {
       "ad": "Yüksek basınç pompası",
       "kisa": "Depodan gelen dizeli common rail'in ihtiyaç duyduğu çok yüksek basınca çıkaran, triger kayışıyla dönen pompa.",
-      "gorev": "Yakıtı yaklaşık 1 600–2 500 bar gibi çok yüksek bir basınca çıkarıp common rail'e basar. Bu basınç, yakıtın silindirde çok ince zerrelere ayrılıp havayla iyi karışmasını sağlar.",
+      "gorev": "Yakıtı yaklaşık 1.600–2.500 bar gibi çok yüksek bir basınca çıkarıp common rail'e basar. Bu basınç, yakıtın silindirde çok ince zerrelere ayrılıp havayla iyi karışmasını sağlar.",
       "nasil": "Pompa, motorun triger kayışıyla döner; içindeki eksantrik mili radyal dizilmiş küçük pistonları iter. Her itişte piston yakıtı sıkıştırıp rail'e gönderir. Pompanın üzerindeki debi ayar valfi, motor kontrol ünitesinin komutuyla ne kadar yakıtın sıkıştırılacağını belirler; böylece rail basıncı yüke göre ayarlanır, gereksiz basınç üretilmez.",
       "belirtiler": [
         "Motor çalışmıyor ya da uzun marştan sonra zor çalışıyor",
@@ -13,7 +13,7 @@
         "Yakıtta su ya da kirlilik sonrası pompadan metalik ses ve metal talaşı"
       ],
       "bakim": "Yakıt filtresi aralıklarında değiştirilmeli ve kaliteli yakıt kullanılmalıdır; pompa yakıtın kendisiyle yağlanır, kirli ya da sulu yakıt pompayı çabuk bozar. Pompa onarılırken enjektör ve rail de kontrol edilmelidir, çünkü pompadan kopan metal parçacıkları tüm hatta yayılır. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Tipik çalışma basıncı 1 600–2 500 bar aralığındadır, bazı yeni sistemler daha yüksektir. Pompa silindir başına yakıt dozajını değil yalnızca rail basıncını belirler; dozaj enjektörlerin açık kalma süresiyle yapılır. Bu yapıda yakıt basıncı ile püskürtme zamanı birbirinden bağımsızdır; eski pompa-enjektör sistemlerinden farkı budur."
+      "teknik": "Tipik çalışma basıncı 1.600–2.500 bar aralığındadır, bazı yeni sistemler daha yüksektir. Pompa silindir başına yakıt dozajını değil yalnızca rail basıncını belirler; dozaj enjektörlerin açık kalma süresiyle yapılır. Bu yapıda yakıt basıncı ile püskürtme zamanı birbirinden bağımsızdır; eski pompa-enjektör sistemlerinden farkı budur."
     },
     "common-rail": {
       "ad": "Common rail (ortak yakıt borusu)",
@@ -26,7 +26,7 @@
         "Rail çevresinde dizel kokusu ya da damla (bağlantı rakorunda kaçak)"
       ],
       "bakim": "Düzenli bakım gerektirmez. Basınç altındayken rakorlar gevşetilmemeli; motor durduktan sonra basıncın düşmesi beklenmeli, sistem yalnızca yetkili servis tarafından açılmalıdır. Yüksek basınçlı dizel deriden geçip vücuda girebilir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Rail basıncı tipik olarak rölantide 300–500 bar civarında, yüksek yükte 1 600–2 500 bar aralığına çıkar. Basınç sınırlama valfi, ölçülen basınç tasarım sınırını aşarsa açılarak fazla yakıtı dönüş hattına verir. Rail'in hacmi, enjeksiyon darbelerinin basınçta yarattığı titreşimi yumuşatacak büyüklükte seçilir."
+      "teknik": "Rail basıncı tipik olarak rölantide 300–500 bar civarında, yüksek yükte 1.600–2.500 bar aralığına çıkar. Basınç sınırlama valfi, ölçülen basınç tasarım sınırını aşarsa açılarak fazla yakıtı dönüş hattına verir. Rail'in hacmi, enjeksiyon darbelerinin basınçta yarattığı titreşimi yumuşatacak büyüklükte seçilir."
     },
     "dizel-enjektoru": {
       "ad": "Dizel enjektörü",
@@ -46,7 +46,7 @@
       "ad": "Kızdırma bujisi",
       "kisa": "Soğuk havada dizel motorun yanma odasını ısıtan ve çalıştırmayı kolaylaştıran elektrikli ısıtıcı.",
       "gorev": "Dizel motor yakıtı kıvılcımla değil, sıkıştırılmış havanın ısısıyla tutuşturur (sıkıştırmayla ateşleme). Soğukta bu ısı yetmeyebilir; kızdırma bujisi yanma odasını önceden ısıtır, marşta ve ilk dakikalarda motorun düzgün çalışmasını sağlar.",
-      "nasil": "Buji ucundaki ısıtma teli akım geçince birkaç saniyede 900–1 000 °C'ye kadar kızar. Kontak açıldığında gösterge panelinde sarmal şeklindeki kızdırma lambası yanar, lamba söndüğünde marşa basılır. Motor çalıştıktan sonra bir süre daha ısıtmaya devam ederek beyaz dumanı ve sert çalışmayı azaltır.",
+      "nasil": "Buji ucundaki ısıtma teli akım geçince birkaç saniyede tipik 900–1.000 °C'ye kadar kızar. Kontak açıldığında gösterge panelinde sarmal şeklindeki kızdırma lambası yanar, lamba söndüğünde marşa basılır. Motor çalıştıktan sonra bir süre daha ısıtmaya devam ederek beyaz dumanı ve sert çalışmayı azaltır.",
       "belirtiler": [
         "Soğuk havada marş uzun sürüyor ya da motor zor çalışıyor",
         "İlk çalışmada beyaz duman ve düzensiz çalışma",
@@ -54,7 +54,7 @@
         "Bir ya da birkaç buji arızalı olduğunda soğukta motor tekliyor"
       ],
       "bakim": "Bakım gerektirmez, arızalandığında değiştirilir; tipik ömrü uzundur. Sökerken uç kırılabilir, bu nedenle yetkili serviste ya da doğru takımlarla, motor soğukken çıkarılmalıdır. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Seramik uçlu hızlı kızan tipler 2–3 saniyede çalışma sıcaklığına ulaşır. Her buji ayrı ayrı ölçülebilir: ısıtıcı teli sağlamsa direnci çok düşüktür (tipik olarak bir ohm civarı), kopuksa ölçüm sonsuz çıkar. Bujiler yüksek akım çektiği için akım, kontrol ünitesi tarafından bir güç rölesi üzerinden verilir."
+      "teknik": "Seramik uçlu hızlı kızan tipler tipik 2–3 saniyede çalışma sıcaklığına ulaşır. Her buji ayrı ayrı ölçülebilir: ısıtıcı teli sağlamsa direnci çok düşüktür (tipik olarak bir ohm civarı), kopuksa ölçüm sonsuz çıkar. Bujiler yüksek akım çektiği için akım, kontrol ünitesi tarafından bir güç rölesi üzerinden verilir."
     },
     "turbosarj": {
       "ad": "Turboşarj",
@@ -68,13 +68,13 @@
         "Motor arıza lambası, düşük şarj basıncı hatası"
       ],
       "bakim": "Turbo, düzenli yağ ve yağ filtresi değişimine bağlıdır: kirli ya da az yağ yatakları yok eder. Uzun ve sert sürüşten sonra motoru hemen kapatmak yerine kısa bir süre rölantide çalıştırmak, sıcak yağın yatakta yanmasını önler. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Türbin çarkı yaklaşık 700–900 °C egzoz gazına maruz kalır, mil dakikada 100 000–200 000 devir civarında döner. Tipik şarj basıncı atmosfer basıncının 1–2 bar üstündedir. Değişken geometrili turbolarda (VGT) kanatların açısı, düşük devirde gaz hızını artırıp daha erken şarj sağlamak için ayarlanır."
+      "teknik": "Türbin çarkı yaklaşık 700–900 °C egzoz gazına maruz kalır, mil dakikada 100.000–200.000 devir civarında döner. Tipik şarj basıncı atmosfer basıncının 1–2 bar üstündedir. Değişken geometrili turbolarda (VGT) kanatların açısı, düşük devirde gaz hızını artırıp daha erken şarj sağlamak için ayarlanır."
     },
     "intercooler": {
       "ad": "Ara soğutucu (intercooler)",
       "kisa": "Turbonun sıkıştırdığı sıcak havayı motora girmeden önce soğutan hava radyatörü.",
       "gorev": "Sıkıştırılan hava ısınır ve genleşir; sıcak hava daha az oksijen taşır. Ara soğutucu havayı soğutarak yoğunluğunu artırır, motora daha çok oksijen girmesini ve daha az NOx (azot oksitleri) oluşmasını sağlar.",
-      "nasil": "Turbodan çıkan 100–150 °C'lik hava, kanatçıklı alüminyum bir radyatörün içinden geçer; araç hareket ederken dışarıdan akan hava kanatçıkları soğutur. Soğuyan hava hortumla emme manifolduna gider. Bu araçta ara soğutucu havayı havayla soğutan tiptir ve radyatörün önünde durur.",
+      "nasil": "Turbodan çıkan tipik 100–150 °C sıcaklıktaki hava, kanatçıklı alüminyum bir radyatörün içinden geçer; araç hareket ederken dışarıdan akan hava kanatçıkları soğutur. Soğuyan hava hortumla emme manifolduna gider. Bu araçta ara soğutucu havayı havayla soğutan tiptir ve ön tampon alt hava girişinin arkasında, radyatör ile kondenserin önünde ve altında durur.",
       "belirtiler": [
         "Güç kaybı, turbo basıncı düşük hata kodu",
         "Hortum bağlantılarında yağ sızıntısı, çevrede yağ lekesi",
@@ -137,7 +137,7 @@
         "Soğuk havada marş zor, motor çalışıp duruyor",
         "Filtre çevresinde yakıt kokusu, damlama"
       ],
-      "bakim": "Üretici aralıklarında (tipik olarak yaklaşık 30 000–60 000 km ya da yılda bir) değiştirilmelidir. Su lambası yandığında filtre tahliye edilmeli; değişimden sonra hat havadan arındırılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "bakim": "Üretici aralıklarında (tipik olarak yaklaşık 30.000–60.000 km ya da yılda bir) değiştirilmelidir. Su lambası yandığında filtre tahliye edilmeli; değişimden sonra hat havadan arındırılmalıdır. Üreticinin bakım kitapçığı esastır.",
       "teknik": "Filtreleme inceliği tipik olarak birkaç mikrometredir. Sistemde hava varsa yüksek basınç pompası yakıtla yağlanamaz ve zarar görebilir; bu nedenle yakıt bittikten sonra hat önce el pompasıyla ya da servis cihazıyla doldurulmalıdır."
     },
     "dizel-oksidasyon-katalizoru": {

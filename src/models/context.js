@@ -7,9 +7,9 @@
  *     at: parçanın araç uzayındaki konumu (grup kökü). meshes bu köke göre yerleştirilir.
  *     detach: söküldüğünde gideceği öteleme (m). explode: patlatılmış görünümde öteleme (m).
  *   ctx.M  paylaşılan malzemeler   ctx.S  şekil kitaplığı   ctx.D  araç ölçüleri
- *   ctx.V  tür sabitleri (ALL, ICE, PETROL)   ctx.THREE  three modülü
+ *   ctx.V  tür sabitleri (ALL, ICE, PETROL)
  */
-import * as THREE from 'three';
+import { Mesh, Group } from 'three';
 import { M } from '../core/materials.js';
 import * as S from '../core/shapes.js';
 import { D } from './dims.js';
@@ -18,7 +18,7 @@ import { ALL, ICE, PETROL, VARIANTS } from '../core/variants.js';
 export function createContext(registry, parent) {
   function mesh(geometry, material, { p = [0, 0, 0], r = [0, 0, 0], s = 1 } = {}) {
     if (!material) throw new Error('mesh: malzeme yok');
-    const m = new THREE.Mesh(geometry, material);
+    const m = new Mesh(geometry, material);
     m.position.set(...p);
     m.rotation.set(...r);
     if (Array.isArray(s)) m.scale.set(...s);
@@ -28,7 +28,7 @@ export function createContext(registry, parent) {
   }
 
   function part({ id, system, variants, at = [0, 0, 0], rot = [0, 0, 0], meshes, detach, explode, group, info }) {
-    const g = new THREE.Group();
+    const g = new Group();
     g.position.set(...at);
     g.rotation.set(...rot);
     for (const m of meshes) g.add(m);
@@ -37,5 +37,5 @@ export function createContext(registry, parent) {
     return p;
   }
 
-  return { mesh, part, M, S, D, V: { ALL, ICE, PETROL, VARIANTS }, THREE };
+  return { mesh, part, M, S, D, V: { ALL, ICE, PETROL, VARIANTS } };
 }

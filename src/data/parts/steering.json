@@ -1,0 +1,71 @@
+{
+  "system": "direksiyon",
+  "parts": {
+    "direksiyon-simidi": {
+      "ad": "Direksiyon simidi",
+      "kisa": "Sürücünün aracı yönlendirmek için çevirdiği, göbeğinde sürücü hava yastığı ve kumanda düğmelerini barındıran üç kollu çemberdir.",
+      "gorev": "Sürücünün el kuvvetini dönme momentine çevirerek direksiyon miline aktarır ve yol yüzeyinden gelen direnç hissini sürücüye geri bildirir.",
+      "nasil": "İçinde magnezyum ya da çelik bir iskelet, dışında darbeyi yumuşatan köpük ve deri/poliüretan kaplama bulunur. Ortadaki göbekte kaza anında açılan sürücü hava yastığı ile korna düzeneği yer alır; arkadaki sarmal kablo (direksiyon zembereği), simit dönerken hava yastığı ve düğmelerin elektrik bağlantısını kopmadan sürdürür.",
+      "belirtiler": [
+        "Düz yolda giderken direksiyon simidinin eğri durması (rot ayarı bozukluğu)",
+        "Belirli hızlarda simitte belirgin titreme (balans ya da fren diski salgısı)",
+        "Hava yastığı uyarısı ya da korna/düğmelerin çalışmaması (sarmal kablo arızası)"
+      ],
+      "bakim": "Özel mekanik bakım gerektirmez; deri yüzey nötr temizleyicilerle korunur. Simidin sökülmesi gerekiyorsa hava yastığının kazara açılmaması için 12 V akü sökülüp üreticinin belirttiği bekleme süresi beklenmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern binek araçlarda çapı tipik olarak 360–380 mm aralığındadır ve sürücü ergonomisi için yatayla yaklaşık 20–24° eğik konumlandırılır. Simidin tam soldan tam sağa dönüşü genellikle 2,6–3,0 turdur."
+    },
+    "direksiyon-mili": {
+      "ad": "Direksiyon mili ve kolonu",
+      "kisa": "Direksiyon simidinin dönme hareketini yangın duvarından geçirerek kremayer dişli kutusuna ileten mafsallı mildir.",
+      "gorev": "Sürücünün direksiyon hareketini boşluksuz biçimde alt kısımdaki pinyon dişlisine aktarır; aynı zamanda direksiyonun yükseklik-derinlik ayarını ve çarpışma güvenliğini sağlar.",
+      "nasil": "Kabin içindeki üst kolon kovanı, direksiyonun öne-arkaya ve yukarı-aşağı ayarlanmasına izin verir. Yangın duvarını geçtikten sonra ara mil, iki ucundaki kardan mafsalları (açılı dönmeye izin veren eklemler) sayesinde eksen farkını aşarak kremayer pinyonuna bağlanır. Önden çarpışmada katlanabilen teleskopik yapısı, simidin sürücüye doğru fırlamasını engeller.",
+      "belirtiler": [
+        "Direksiyonu hafif sağa-sola çevirirken kolon altından tıkırtı ya da boşluk hissi",
+        "Direksiyon çevirirken her yarım turda bir sertleşip yumuşama (sıkışan alt kardan mafsalı)",
+        "Kilitli direksiyonun zor açılması ya da ayar mandalının gevşemesi"
+      ],
+      "bakim": "Normalde bakım gerektirmez; kaza sonrası katlanma mekanizması ve mafsallar mutlaka kontrol edilir. Alt kardan mafsalı yol suyu ve tuzuna maruz kalabildiğinden sertleşme hissedildiğinde incelenmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Üst kolon üzerinde hırsızlığa karşı direksiyon kilidi bulunur. Çift kardanlı ara mil, motor bölmesindeki yerleşim gereği simit ekseniyle pinyon ekseni arasındaki yaklaşık 25–40° açıyı titreşimsiz iletir."
+    },
+    "eps-motoru": {
+      "ad": "Elektrikli direksiyon destek motoru (EPS)",
+      "kisa": "Sürücünün direksiyonu çevirmek için harcadığı kuvveti elektrik motoruyla destekleyen, hıza göre ayarlanan güç yardımı sistemidir.",
+      "gorev": "Park manevralarında direksiyonu tek elle çevrilebilecek kadar hafifletir, yüksek hızda ise desteği azaltarak aracın daha kararlı ve net yönlendirilmesini sağlar.",
+      "nasil": "Direksiyon kolonu üzerindeki tork sensörü, sürücünün simide uyguladığı dönme kuvvetini ve yönünü ölçer. Kontrol ünitesi bu veriyi araç hızıyla birleştirir ve fırçasız elektrik motorunu sonsuz dişli üzerinden devreye sokarak tam gereken miktarda destek üretir. Eski hidrolik pompalardan farklı olarak yalnızca direksiyon çevrilirken enerji çeker.",
+      "belirtiler": [
+        "Gösterge panelinde sarı ya da kırmızı direksiyon uyarı lambasının yanması",
+        "Direksiyonun aniden çok ağırlaşması (destek devreden çıktı; mekanik bağlantı sürer)",
+        "Park manevrasında direksiyon kolonundan uğultu ya da tıkırtı"
+      ],
+      "bakim": "Hidrolik yağı ve kayışı olmadığı için periyodik sıvı bakımı gerektirmez. Düşük 12 V akü gerilimi EPS'nin geçici olarak uyarı vermesine yol açabilir; bu yüzden akü ve şarj sisteminin sağlıklı olması önemlidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bu araçta kolon tipi (C-EPS) yapı kullanılmıştır; elektrik motoru kabin içinde, nem ve ısıdan uzak konumdadır. Yalnızca gerektiğinde akım çektiği için hidrolik direksiyona kıyasla yakıt tüketiminde tipik %2–4 iyileşme sağlar ve şerit takip gibi sürüş destek sistemleriyle doğrudan çalışabilir."
+    },
+    "kremayer": {
+      "ad": "Kremayer dişli kutusu",
+      "kisa": "Direksiyon milinin dairesel dönme hareketini, ön tekerlekleri sağa-sola çeviren doğrusal itme-çekme hareketine dönüştüren dişli mekanizmadır.",
+      "gorev": "Direksiyon simidinden gelen dönmeyi hassas, boşluksuz ve belirli bir oranla sol ve sağ rot millerine iletir.",
+      "nasil": "Direksiyon milinin ucundaki küçük yuvarlak dişli (pinyon), yatay uzanan düz dişli çubuğa (kremayer) geçer. Simit döndüğünde pinyon kremayeri sola ya da sağa kaydırır; kremayerin iki ucundaki rot milleri de ön tekerlekleri aynı anda çevirir. İki uçtaki akordeon kauçuk körükler, dişli çubuğu ve iç mafsalları su, kum ve tuzdan korur.",
+      "belirtiler": [
+        "Bozuk yolda ön alt taraftan tok tıkırtı ve direksiyonda boşluk",
+        "Direksiyon çevirirken takılma, gıcırtı ya da merkeze dönmeme",
+        "Kremayer körüğünde yırtık (içeri giren su ve toz dişliyi kısa sürede paslandırır)"
+      ],
+      "bakim": "Elektrikli direksiyonlu sistemde hidrolik yağı yoktur; bakımlarda körüklerin yırtık olup olmadığı ve boşluk durumu kontrol edilir. Yırtık körük erken değiştirilirse kremayerin tamamını yenilemekten kurtulunur; değişim ya da onarım sonrası rot ayarı şarttır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Alüminyum gövde içine yerleştirilen sertleştirilmiş çelik kremayer çubuğu, yaylı bir baskı pabucuyla pinyona sıfır boşlukla bastırılır. Değişken diş aralıklı tasarımlarda orta konumda daha sakin, tam dönüşte daha hızlı direksiyon tepkisi elde edilir."
+    },
+    "rot": {
+      "ad": "Rot mili ve rot başı",
+      "kisa": "Kremayer dişli kutusunu sağ ve sol aks taşıyıcılara bağlayan, tekerleklerin paralelliğini ayarlamaya yarayan mafsallı bağlantı koludur.",
+      "gorev": "Kremayerin doğrusal hareketini doğrudan ön tekerleklere aktarır ve tekerleklerin süspansiyon hareketine rağmen doğru açıyla yönlenmesini sağlar.",
+      "nasil": "İki parçadan oluşur: kremayer körüğünün içinden çıkan iç rot (eksensel mafsallı çubuk) ve aks taşıyıcının direksiyon koluna bağlanan dış rot başı (küresel mafsal). İkisinin birleştiği dişli ayar bölümü döndürülerek boyu milimetrik biçimde uzatılıp kısaltılır; ön düzen (rot) ayarı bu dişli üzerinden yapılır.",
+      "belirtiler": [
+        "Direksiyonda boşluk hissi ve bozuk yolda ön tekerleklerden tıkırtı",
+        "Araç düz giderken bir tarafa çekme ya da direksiyonun eğri durması",
+        "Ön lastiklerin iç ya da dış kenarlarında hızlı ve testere dişli aşınma",
+        "Yüksek hızda ön tarafta kararsızlık ve titreme"
+      ],
+      "bakim": "Bakımlarda dış rot başı körüğü ve iç-dış mafsal boşluğu kontrol edilir. Rot başı ya da rot mili değişiminden sonra ve sert çukur/kaldırım darbeleri ardından mutlaka bilgisayarlı rot ayarı yaptırılmalıdır. Boşluk ilerlerse mafsal ayrılıp direksiyon kontrolü kaybolabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Ön tekerleklerin üstten bakıldığında birbirine göre çok hafif içe ya da dışa bakmasına rot açıklığı (toe) denir; önden çekişli araçlarda tipik olarak 0° ile +0,15° aralığında ayarlanır. Yanlış rot ayarı lastik ömrünü yarı yarıya kısaltabilir ve yakıt tüketimini artırır."
+    }
+  }
+}

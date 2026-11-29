@@ -1,0 +1,257 @@
+{
+  "system": "motor",
+  "parts": {
+    "motor-blogu": {
+      "ad": "Motor bloğu",
+      "kisa": "Motorun ana gövdesi ve iskeletidir. Pistonların içinde inip çıktığı dört silindiri, krank mili yataklarını ve soğutma kanallarını barındırır.",
+      "gorev": "Yanmanın gerçekleştiği silindirleri sabit bir hizada tutar, altındaki krank milini taşır ve soğutma sıvısı ile motor yağının dolaşacağı kanalları sağlar. Motorun tüm dış parçaları ve şanzıman bu ana gövdeye bağlanır.",
+      "nasil": "İçten yanmalı motor dört zamanlı çevrimle çalışır: piston aşağı inerken hava (veya hava-yakıt) emilir, yukarı çıkarken sıkıştırılır, üstte yanma gerçekleşip pistonu güçlü biçimde aşağı iter (iş zamanı), ardından piston tekrar yukarı çıkarak egzoz gazını dışarı atar. Pistonun bu doğrusal hareketi biyel kolu aracılığıyla blok altındaki krank miline dönme hareketi olarak aktarılır. Blok çevresindeki su ceketleri yanma ısısını soğutma sıvısına geçirir.",
+      "belirtiler": [
+        "Motor bloğu dış yüzeyinde çatlak ya da antifriz ve yağ sızıntısı",
+        "Sık sık aşırı ısınma ve soğutma sıvısı eksilmesi",
+        "Egzozdan yoğun mavi duman çıkması ve aşırı yağ yakma (silindir duvarı aşınması)",
+        "Motor içinden derin metalik vuruntu sesi (ana yatak aşınması)"
+      ],
+      "bakim": "Doğru viskozitede (akışkanlık derecesinde) yağ ve uygun antifriz karışımı kullanmak silindir duvarlarını aşınmadan ve korozyondan korur. Aşırı ısınmış motoru derhal durdurup soğutmak blok çarpılmasını önler. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek araç blokları dökme demir ya da çelik gömlekli alüminyum alaşımdan üretilir; bu araçta enine yerleşik, sıra dört silindirli bir yapı vardır. Silindir içi duvarlar yağ filminin tutunması için ince çapraz izlerle (honlama) işlenir. Binek motorlarda silindir hacmi tipik olarak 1,0–2,0 litre aralığındadır ve çalışma sıcaklığı yaklaşık 90 °C civarında tutulur."
+    },
+    "silindir-kapagi": {
+      "ad": "Silindir kapağı",
+      "kisa": "Motor bloğunun üstünü kapatan, yanma odalarını, supapları ve eksantrik millerini taşıyan hassas döküm parçadır.",
+      "gorev": "Silindirlerin üstünü sızdırmaz biçimde örter, taze havanın içeri girdiği emme kanallarını ve yanmış gazın çıktığı egzoz kanallarını barındırır. Supapların doğru anda açılıp kapanmasını sağlayan eksantrik millerine yataklık eder.",
+      "nasil": "Blok ile silindir kapağı arasında çok katmanlı bir conta (silindir kapak contası) bulunur; bu conta yüksek yanma basıncını, yağı ve soğutma sıvısını birbirinden ayırır. Eksantrik milleri triger kayışından aldığı hareketle emme ve egzoz supaplarını dört zamanlı çevrime uygun sırada açıp kapatır. İçindeki soğutma kanalları, motorun en çok ısınan bölgesi olan yanma odası çevresinden ısıyı uzaklaştırır.",
+      "belirtiler": [
+        "Egzozdan yoğun beyaz buhar çıkması ve soğutma sıvısının eksilmesi (kapak contası kaçağı)",
+        "Yağ doldurma kapağında ya da genleşme kabında sütlü kahverengi köpük (yağ ile suyun karışması)",
+        "Motor soğukken zor çalışma, tekleme ve güç kaybı",
+        "Hararet sonrası kapak kenarından yağ ya da su sızması"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; ancak motor hararet yaparsa alüminyum kapak eğilebileceğinden soğutma sisteminin bakımı kritik önem taşır. Söküldüğünde kapak düzlüğü kontrol edilir ve conta ile saplamalar yenilenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern silindir kapakları ısıyı hızlı ilettiği ve hafif olduğu için neredeyse tamamen alüminyum alaşımdan dökülür. Bu araçtaki gibi çift eksantrikli (DOHC) ve silindir başına dört supaplı yapı, yüksek devirde daha rahat hava akışı sağlar. Kapak cıvataları blok yüzeyine eşit baskı kurmak için ortadan dışa sarmal sırayla ve belirli tork-açı değerleriyle sıkılır."
+    },
+    "kulbutor-kapagi": {
+      "ad": "Külbütör kapağı",
+      "kisa": "Silindir kapağının en üstünü örten koruyucu kapaktır. Yağ doldurma kapağı ve karter havalandırma çıkışı genellikle bunun üzerindedir.",
+      "gorev": "Eksantrik milleri ile supap mekanizmasını yağlayan motor yağının dışarı sıçramasını önler, toz ve nemin motor içine girmesini engeller. Üzerindeki yağ doldurma ağzından motora yeni yağ eklenir.",
+      "nasil": "Çevresindeki kauçuk conta ile silindir kapağına cıvatalanır. Motor çalışırken üst bölgede sıçrayan yağ bu kapağın iç yüzünden aşağı süzülür. Kapağın içine entegre edilen karter havalandırma (PCV) ayırıcısı, motor içinde biriken yanma gazlarını yağ damlacıklarından süzerek tekrar emme tarafına yönlendirir.",
+      "belirtiler": [
+        "Motorun üst kenarlarında yağ terlemesi ya da aşağı doğru sızan yağ izleri",
+        "Sızan yağın sıcak egzoz manifolduna damlamasıyla yanık yağ kokusu",
+        "Buji yuvalarının içine yağ dolması ve motorda tekleme",
+        "Karter havalandırma valfi arızalıysa rölantide dalgalanma ya da ıslık sesi"
+      ],
+      "bakim": "Motor yağı değiştirilirken çevresinde sızıntı olup olmadığı gözle kontrol edilir. Kauçuk contası ısıyla zamanla sertleşip terleme yapabilir; sızıntı başlarsa conta yenilenir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Günümüz araçlarında ağırlık ve gürültü azaltmak amacıyla cam elyaf takviyeli kompozit plastikten, bazı motorlarda ise döküm alüminyumdan yapılır. Buji yuvalarının etrafında ayrı sızdırmazlık halkaları bulunur. Kapağı tutan cıvatalar düşük torkla (tipik olarak 8–12 Nm) sıkılır; aşırı sıkma plastik gövdeyi çatlatabilir."
+    },
+    "karter": {
+      "ad": "Karter (yağ haznesi)",
+      "kisa": "Motor bloğunun en altına bağlanan ve motor yağının toplandığı metal haznedir. Yağ boşaltma tapası en alt noktasında yer alır.",
+      "gorev": "Motoru yağlayıp aşağı süzülen yağı depolar, yağ pompasının kesintisiz yağ çekmesini sağlar ve aracın altından geçen hava akımıyla yağın bir miktar soğumasına yardımcı olur.",
+      "nasil": "Motor çalışırken yağ pompası, karterin tabanına uzanan süzgeçli emiş borusundan yağı çeker ve basınçla tüm yataklara gönderir. İçindeki dalgakıran bölmeler, sert frenleme ya da virajlarda yağın bir tarafa yığılıp pompanın hava çekmesini engeller. Yağ değişiminde alttaki boşaltma tapası açılarak eski yağ akıtılır.",
+      "belirtiler": [
+        "Park edilen zeminde koyu renkli motor yağı damlaları",
+        "Karter ile motor bloğu arasındaki birleşim hattında yoğun yağ ıslaklığı",
+        "Yol darbesi sonrası karter tabanında ezilme ya da çatlak",
+        "Yağ basıncı uyarı lambasının yanması (ciddi sızıntı ya da ezik emiş borusu)"
+      ],
+      "bakim": "Her yağ değişiminde boşaltma tapasının pulu (contası) yenilenir ve tapa üretici torkuyla sıkılır; yalama yapmamak için aşırı zorlanmaz. Kasis ve bozuk yollarda alt darbeden korunmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Karter preslenmiş çelik sacdan ya da ısı dağıtımı daha iyi olan döküm alüminyumdan yapılır. Binek araçlarda toplam motor yağı kapasitesi tipik olarak 3,5–5,5 litre aralığındadır. Blokla birleştiği yüzeyde özel sıvı conta ya da kalıplı kauçuk conta kullanılır."
+    },
+    "triger-kayisi": {
+      "ad": "Triger kayışı",
+      "kisa": "Krank mili ile eksantrik millerini tam eşzamanlı döndüren dişli kauçuk kayıştır. Motorun iç zamanlamasını saniyenin binde biri hassasiyetinde tutar.",
+      "gorev": "Pistonların yukarı-aşağı hareketiyle supapların açılıp kapanmasını birbirine bağlar. Krank mili iki tur attığında eksantrik millerinin tam bir tur dönmesini sağlayarak dört zamanlı çevrimin şaşmadan sürmesini sağlar.",
+      "nasil": "Krank ucundaki küçük dişli, dişli profilli kayış aracılığıyla iki katı diş sayısına sahip eksantrik kasnaklarını döndürür; böylece eksantrikler krankın tam yarısı hızda döner. Yaylı gergi kasnağı kayışı sürekli gergin tutar ve diş atlamasını önler. Çarpışan (girişimli) tasarımlı motorlarda supapların açıldığı alan ile pistonun tepe noktası çakışır; bu nedenle kayış çalışma sırasında koparsa veya diş atlarsa pistonlar açık kalan supaplara çarpar, supaplar eğilir ve çok ağır motor hasarı oluşur.",
+      "belirtiler": [
+        "Kayış yüzeyi dışarıdan kapaklı olduğu için kopmadan önce çoğunlukla belirgin belirti vermez",
+        "Triger tarafından gelen tıkırtı, sürtünme ya da gergi rulmanı uğultusu",
+        "Kayış diş atladıysa motorun zor çalışması, düzensiz rölanti ve performans kaybı",
+        "Çalışırken aniden koparsa motor hemen durur ve marş basıldığında olağan sıkıştırma direnci hissedilmez"
+      ],
+      "bakim": "Triger kayışı, tipik olarak 60.000–120.000 km aralığında ya da yaklaşık 4–6 yılda bir (hangisi önce dolarsa) gergi ve avara rulmanlarıyla birlikte set hâlinde değiştirilir. Kilometre dolmasa bile kauçuk yaşlandığı için yıl sınırı ihmal edilmemelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Triger kayışı yüksek dayanımlı sentetik kauçuk içine gömülü cam elyaf ya da aramid kordlarla üretilir. Bazı motorlarda kayış yerine motor yağıyla çalışan triger zinciri bulunur. Kayış yağa ve antifrize karşı hassastır; keçe sızıntısı kayış ömrünü hızla kısaltır."
+    },
+    "triger-kapagi": {
+      "ad": "Triger kapağı",
+      "kisa": "Triger kayışı ve kasnaklarını dış etkilerden koruyan kalıplanmış koruyucu muhafazadır. Motorun sağ ucunda, V kayışının hemen arkasında durur.",
+      "gorev": "Yoldan sıçrayan su, çamur, küçük taş parçaları ve V kayışından kopabilecek kalıntıların triger kayışının dişleri arasına girmesini önler. Aynı zamanda hareketli dişlilere el ya da gevşek kablo temasını engeller.",
+      "nasil": "Üst ve alt parça olarak motor bloğu ile silindir kapağına cıvatalanır. Triger kayışına sıkışabilecek ufak bir taş ya da yabancı cisim kayışın diş atlamasına ve ciddi motor hasarına yol açabileceğinden kapağın tam oturması önemlidir. Kenarlarında toz ve nem girişini azaltan fitiller bulunabilir.",
+      "belirtiler": [
+        "Motor sağ tarafından gelen plastik sürtünme ya da titreşim sesi",
+        "Kapakta çatlak, kırık tırnak ya da gevşek cıvata nedeniyle aralık oluşması",
+        "Kapak altından sızan yağ ya da soğutma sıvısı izi (içerideki keçe ya da pompa sızıntısı belirtisi)"
+      ],
+      "bakim": "Triger değişimi ve periyodik bakımlarda çatlak, sürtünme izi ve bağlantı cıvataları kontrol edilir. Kapak sökülüp takılırken kasnaklara sürtmeyecek biçimde yerine tam oturtulmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Genellikle ısıya dayanıklı poliamid ya da polipropilen plastikten kalıplanır. Bazı motorlarda üst kapağın üzerinde zamanlama işaretlerini kontrol etmeye yarayan inceleme penceresi ya da işaret çentikleri bulunur."
+    },
+    "v-kayisi": {
+      "ad": "V kayışı (kanallı kayış)",
+      "kisa": "Krank kasnağından aldığı hareketi alternatör, klima kompresörü ve bu araçta su pompası gibi yardımcı parçalara aktaran çok kanallı kauçuk kayıştır.",
+      "gorev": "Motor çalışırken elektrik üreten alternatörü, soğutma sıvısını döndüren su pompasını ve kabini soğutan klima kompresörünü tek bir sürekli döngüyle tahrik eder.",
+      "nasil": "Kayışın iç yüzünde boydan boya uzanan V biçimli kanallar kasnaklardaki kanallara oturarak kaymadan yüksek güç aktarır. Yaylı otomatik gerdirici kasnak, kayışın sırtına basarak sıcaklık ve yük değişimlerinde gerginliği sabit tutar. Bu kayış seyir hâlinde koparsa alternatör elektrik üretemez ve akü lambası yanar, klima durur; bu araçta su pompası da V kayışıyla döndüğü için soğutma sıvısı dolaşımı kesilir ve motor birkaç dakika içinde aşırı ısınır. Bu durumda araç güvenli bir yerde hemen durdurulmalıdır.",
+      "belirtiler": [
+        "Özellikle soğuk çalıştırmada ya da ıslak havada tiz cıyaklama (kayış kayması) sesi",
+        "Kayışın kanallı yüzünde kılcal çatlaklar, eksilen kauçuk parçaları ya da kenarda saçaklanma",
+        "Gergi kasnağından gelen şıkırtı, uğultu ya da kayışta gözle görülür sallanma",
+        "Kayış koparsa akü uyarı lambasının yanması ve hararet göstergesinin hızla yükselmesi"
+      ],
+      "bakim": "Her periyodik bakımda kayış yüzeyi çatlak ve aşınma açısından gözle kontrol edilir; tipik olarak 60.000–100.000 km aralığında ya da yaklaşık 4–6 yılda bir, gerekirse gergi kasnağıyla birlikte değiştirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Modern araçlarda eski tek oluklu V kayışı yerine 5–7 kanallı EPDM (ısıya ve ozona dayanıklı sentetik kauçuk) serpantin kayışlar kullanılır. Eski kauçuk kayışlar çatlayarak belirti verirken yeni EPDM kayışlar çatlamadan kanal derinliği aşınarak ömrünü tamamlayabilir; özel aşınma mastarıyla kontrol edilir."
+    },
+    "krank-kasnagi": {
+      "ad": "Krank kasnağı (titreşim sönümleyici)",
+      "kisa": "Krank milinin dış ucuna bağlanan ve V kayışını döndüren ana kasnaktır. İçindeki kauçuk halka sayesinde burulma titreşimlerini de sönümler.",
+      "gorev": "Motorun dönme gücünü V kayışına aktarır ve yanma darbelerinin krank milinde oluşturduğu burulma titreşimlerini emerek hem krank milini hem de yardımcı kayış sistemini korur.",
+      "nasil": "İki metal parçadan oluşur: krank miline cıvatalanan iç göbek ve V kayışının oturduğu dış kanallı çember. İkisinin arasına vulkanize edilmiş (ısı ve basınçla kaynatılmış) kalın bir kauçuk halka bulunur. Her silindir ateşlendiğinde krank milinde oluşan anlık hız dalgalanmaları bu kauçuk katmanda sönümlenir ve kayışa yumuşak bir dönüş iletilir.",
+      "belirtiler": [
+        "Motor rölantide çalışırken kayış tarafında yalpalayan kasnak görünümü",
+        "Rölantide ya da klima açıldığında artan tıkırtı ve takırtı sesi",
+        "Kauçuk halkanın sıyrılmasıyla kayışın yavaş dönmesi, akü uyarısı ve yanık kauçuk kokusu",
+        "V kayışının sık sık yerinden çıkması ya da kenardan aşınması"
+      ],
+      "bakim": "Kayış değişimlerinde kauçuk katmanda çatlak, ayrılma ve kasnakta yalpa olup olmadığı kontrol edilir. Kauçuk yorgunluğu görülürse kasnak komple yenilenir; merkez cıvatası genelde tek kullanımlıktır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Harmonik dengeleyici olarak da adlandırılan bu parça, özellikle yüksek torklu ve dört silindirli motorlarda krank mili yorulmasını azaltır. Merkez cıvatası çok yüksek torkla sıkılır ve bazı motorlarda kasnak çevresinde krank konum sensörünün okuduğu dişli halka da yer alır."
+    },
+    "emme-manifoldu": {
+      "ad": "Emme manifoldu",
+      "kisa": "Gaz kelebeğinden gelen temiz havayı dört silindire eşit miktarda dağıtan çok kollu hava toplayıcısıdır.",
+      "gorev": "Filtrelenmiş havayı her silindirin emme portuna dengeli biçimde iletir. Benzinli bu motorda yakıt enjektörleri manifoldun silindire yakın ucuna yakıt püskürterek hava-yakıt karışımının oluşmasına katkıda bulunur.",
+      "nasil": "Hava önce geniş toplayıcı hazneye (plenum) dolar, ardından her silindire giden eşit uzunluktaki kollardan emme supaplarına yönelir. Kolların uzunluğu ve kesiti, hava sütunundaki basınç dalgalarından yararlanarak silindirlerin daha iyi dolmasını (hacimsel verimi) artıracak biçimde tasarlanır. Silindir kapağına sızdırmaz contayla bağlanır.",
+      "belirtiler": [
+        "Rölantide dalgalanma, stop etme ya da yüksek rölanti (manifold veya conta vakum kaçağı)",
+        "Motor bölümünden ince hava emiş ya da tıslama sesi",
+        "Motor arıza lambasının yanması (fakir karışım hatası)",
+        "Hızlanmada isteksizlik ve yakıt tüketiminde artış"
+      ],
+      "bakim": "Düzenli bir değişim aralığı yoktur; bakım sırasında bağlantıları, vakum hortumları ve contası sızdırmazlık açısından kontrol edilir. Zamanla yağ buharı kaynaklı kurum birikimi oluşursa temizlenebilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Günümüz binek motorlarında iç yüzeyi pürüzsüz, hafif ve havayı az ısıtan cam elyaf takviyeli plastikten ya da döküm alüminyumdan üretilir. Atmosferik (turbosuz) benzinli motorlarda rölantide manifold içi atmosfer basıncının altında (vakum) çalışır; fren servosu gibi sistemler bu vakumdan yararlanabilir."
+    },
+    "gaz-kelebegi": {
+      "ad": "Gaz kelebeği",
+      "kisa": "Benzinli motorda emme manifolduna giren hava miktarını ayarlayan döner kapakçıklı valftir. Motorun gücünü doğrudan belirler.",
+      "gorev": "Sürücünün gaz pedalına basma oranına göre motora giren hava akışını kısar ya da açar. Motor kontrol ünitesi bu hava miktarına karşılık gelen yakıtı enjektörlerden püskürterek istenen gücü üretir.",
+      "nasil": "Alüminyum bir boğazın içinde ekseni etrafında dönen dairesel bir kelebek plakası bulunur. Modern elektronik gaz kelebeğinde (telsiz gaz sistemi) pedal ile kelebek arasında mekanik tel yoktur; pedal sensörünün bilgisini okuyan motor kontrol ünitesi, gövdeye bağlı küçük bir elektrik motoruyla plakayı hassas açıda döndürür. Aynı sistem rölanti devrini ve hız sabitleyiciyi de yönetir.",
+      "belirtiler": [
+        "Rölanti devrinde dalgalanma, ışıklarda dururken motorun stop etmesi (boğazda kurum birikimi)",
+        "Gaz pedalına basınca geç tepki verme ya da tekleme",
+        "Motor arıza lambası ve aracın korumalı (düşük güç) moda geçmesi",
+        "Hız sabitleyicinin devre dışı kalması"
+      ],
+      "bakim": "Karter havalandırmasından gelen yağ buharı zamanla kelebek kenarında kurum biriktirebilir; rölanti düzensizliği oluşursa özel temizleyiciyle temizlenir ve ardından elektronik adaptasyon (sıfırlama) yapılır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "İçinde güvenilirlik için iki ayrı konum sensörü bulunur; değerler birbirini tutmazsa kontrol ünitesi güvenliği korumak için motor gücünü sınırlar. Dizel motorlarda güç yakıt miktarıyla ayarlandığından klasik anlamda gaz kelebeği bulunmaz (sadece stop sarsıntısını azaltan durdurma kelebeği olabilir)."
+    },
+    "hava-filtresi-kutusu": {
+      "ad": "Hava filtresi kutusu ve emiş kanalı",
+      "kisa": "Motora giren dış havayı toz ve parçacıklardan arındıran filtre elemanını barındıran kutu ile bu havayı motora taşıyan esnek kanaldır.",
+      "gorev": "Silindirlere yalnızca temiz ve serin dış hava girmesini sağlar. Toz ve kum taneleri silindir duvarlarını zımpara gibi aşındıracağından filtreleme motor ömrü için hayati önem taşır.",
+      "nasil": "Ön ızgara çevresinden alınan serin hava kutunun alt kısmından girer, katlanmış kâğıt ya da elyaf filtre elemanından geçerek üst bölmeye ulaşır ve esnek kauçuk emiş kanalından gaz kelebeğine (dizelde turbo girişine) gider. Kutunun hacmi ve şekli aynı zamanda emme gürültüsünü (rezonansı) azaltır. Emiş kanalındaki körüklü kıvrımlar, motor çalışma sırasında sallanırken bağlantının yırtılmasını engeller.",
+      "belirtiler": [
+        "Tıkalı filtre nedeniyle çekiş düşüklüğü ve yakıt tüketiminde artış",
+        "Emiş kanalında çatlak ya da yırtık varsa tıslama sesi ve düzensiz rölanti",
+        "Kutu klipsleri tam kapanmamışsa gaza basınca tok emiş uğultusu",
+        "Hava akış sensörü kirli ya da kaçak hava alıyorsa motor arıza lambası"
+      ],
+      "bakim": "Kutu içindeki hava filtresi elemanı tipik olarak her 15.000–30.000 km'de ya da yılda bir (tozlu ortamlarda daha sık) yenilenir. Değişim sırasında kutu içi silinmeli, emiş kanalı kelepçeleri ve körükleri çatlak açısından incelenmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Kuru tip kıvrımlı kâğıt filtreler birkaç mikron (milimetrenin binde biri) büyüklüğündeki tozların yüzde 99'undan fazlasını tutar. Emiş kanalı üzerine genellikle motora giren havanın kütlesini ve sıcaklığını ölçen sensör (MAF veya IAT) yerleştirilir; bu sensörden sonra oluşacak herhangi bir hava kaçağı yakıt hesabını bozar."
+    },
+    "egzoz-manifoldu": {
+      "ad": "Egzoz manifoldu",
+      "kisa": "Dört silindirden çıkan çok sıcak yanmış gazları toplayıp tek bir çıkışta egzoz hattına ileten döküm parça ve üzerindeki ısı kalkanıdır.",
+      "gorev": "Yüksek basınç ve sıcaklıktaki egzoz gazlarını silindir kapağından güvenli biçimde uzaklaştırır ve katalitik konvertöre (dizelde turboya) yönlendirir. Üzerindeki metal kalkan çevredeki kablo ve hortumları ışıma ısısından korur.",
+      "nasil": "Egzoz supapları açıldığında gazlar dört ayrı kol boyunca ilerleyip ortak toplayıcıda birleşir. Motor çalıştığında manifold yüzeyi yüzlerce dereceye ulaşır, motor durunca soğur; bu sürekli genleşme-büzülme döngüsüne dayanması için kalın dökme demir ya da paslanmaz çelik kullanılır. Çıkışındaki üç delikli flanş ve metal conta, gazın sızmadan egzoz hattına geçmesini sağlar.",
+      "belirtiler": [
+        "Motor soğukken kaput altından gelen tık tık veya pıt pıt egzoz kaçağı sesi (çatlak ya da conta kaçağı)",
+        "Kabin içine egzoz gazı kokusu gelmesi (acil onarım gerektirir)",
+        "Hızlanmada gürültülü çalışma ve motor arıza lambası (lambda sensörü oksijen okuması bozulur)",
+        "Isı kalkanı gevşediyse belirli devirlerde metalik zırıltı"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; periyodik kontrollerde çatlak, kurum izi (kaçak belirtisi), saplama gevşekliği ve ısı kalkanı sabitlemesi kontrol edilir. Egzoz gazı zehirli olduğundan herhangi bir kaçak bekletilmeden giderilmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Benzinli motorlarda egzoz gazı sıcaklığı tam yükte tipik olarak 700–900 °C aralığına çıkabilir. Manifold saplamaları yüksek ısıya dayanıklı özel çelikten yapılır ve bakır ya da kilitli somunlarla sıkılır. Bazı yeni motorlarda egzoz manifoldu ağırlığı ve ısınma süresini azaltmak için silindir kapağının içine bütünleşik dökülür."
+    },
+    "yag-filtresi": {
+      "ad": "Yağ filtresi",
+      "kisa": "Motor bloğunun yanına vidalanan ve dolaşımdaki motor yağını sürekli süzen metal kutulu filtredir.",
+      "gorev": "Yanma artığı kurumları, mikroskobik metal aşınma parçacıklarını ve tortuları yağdan ayırarak krank yatakları, eksantrik milleri ve turbo gibi hassas yüzeylerin çizilmesini önler.",
+      "nasil": "Yağ pompası karterden çektiği yağı filtrenin dış çevresindeki deliklerden içeri basar. Yağ, içindeki özel kıvrımlı filtre kâğıdından geçerek ortadaki çıkıştan temiz hâlde motor kanallarına gider. İçinde iki emniyet valfi bulunur: geri kaçırmazlık valfi motor durunca yağın filtreden kartere boşalmasını önleyip ilk çalıştırmada hızlı yağlama sağlar; baypas (aşırı basınç) valfi ise filtre tamamen tıkanırsa ya da yağ çok soğuk ve koyuysa motorun yağsız kalmaması için yağı doğrudan geçirir.",
+      "belirtiler": [
+        "Filtre dibindeki contadan motor yağı sızması",
+        "İlk çalıştırmada yağ basıncı lambasının birkaç saniyeden uzun yanık kalması (geri kaçırmazlık valfi zayıflığı)",
+        "Zamanında değiştirilmeyen tıkalı filtre nedeniyle yağın kirli dolaşması ve motor içi aşınmanın hızlanması"
+      ],
+      "bakim": "Her motor yağı değişiminde (tipik olarak 10.000–15.000 km ya da yılda bir) mutlaka yenilenir. Yeni filtrenin kauçuk contasına ince bir tabaka temiz yağ sürülüp üreticinin belirttiği torkla (genellikle elle sıkıp çeyrek-üç çeyrek tur) takılır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bu araçtaki vidalı (spin-on) tipin yanı sıra birçok modern motorda yalnızca iç kâğıt elemanın değiştiği kartuş tip filtre kullanılır. İyi bir yağ filtresi tipik olarak 15–30 mikron büyüklüğündeki parçacıkları yüksek oranda tutar. Baypas valfi genellikle yaklaşık 1–2 bar basınç farkında açılır."
+    },
+    "yag-cubugu": {
+      "ad": "Yağ çubuğu",
+      "kisa": "Karterdeki motor yağı seviyesini ve yağın durumunu elle kontrol etmeye yarayan, sarı tutamaklı ince metal çubuktur.",
+      "gorev": "Motor bloğunun yanındaki kılavuz borusundan karterin içine uzanarak yağ seviyesinin alt (MIN) ve üst (MAX) sınırlar arasında olup olmadığını doğrudan görmenizi sağlar.",
+      "nasil": "Çubuğun ucunda MIN ve MAX işaretleri bulunur; bu iki çizgi arası binek motorlarda tipik olarak yaklaşık 0,8–1,0 litre yağa karşılık gelir. Doğru ölçüm için araç düz zeminde olmalı, motor kapatıldıktan sonra yağın kartere süzülmesi için yaklaşık 5–10 dakika beklenmelidir. Çubuk çekilip temiz bir bezle silinir, sonuna kadar tekrar takılır ve çıkarılıp seviye okunur.",
+      "belirtiler": [
+        "Seviyenin MIN çizgisinin altında olması (yağ eksilmesi ya da sızıntı)",
+        "Seviyenin MAX çizgisinin belirgin biçimde üstünde olması (fazla doldurma ya da yağa yakıt/su karışması)",
+        "Çubuk ucunda sütlü kahverengi köpük (soğutma sıvısı karışması belirtisi)",
+        "Çubuğun üstündeki O-ring (sızdırmazlık halkası) aşınmışsa boru ağzında yağ terlemesi"
+      ],
+      "bakim": "Yağ seviyesi ayda bir ve uzun yolculuklardan önce mutlaka kontrol edilmelidir. Seviye MIN yakınına indiyse yalnızca üreticinin onayladığı özellikte yağ eklenir; MAX çizgisini aşmamaya özen gösterilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Tutamaktaki kauçuk conta karter içindeki hafif vakumun kaçmasını önler; çubuk tam oturmazsa bazı motorlarda rölanti düzensizliği ve yağ buharı kaçağı görülebilir. Yeni nesil bazı araçlarda fiziksel çubuk yerine yalnızca elektronik yağ seviye sensörü kullanılır."
+    },
+    "motor-takozu": {
+      "ad": "Motor ve şanzıman takozu",
+      "kisa": "Motor ve şanzıman grubunu gövdeye bağlayan, kauçuk ve hidrolik sönümleyicili üç adet taşıyıcı bağlantıdır.",
+      "gorev": "Motor ile şanzımanın ağırlığını taşır, gaza basma ve frenleme sırasında oluşan yüksek döndürme kuvvetini (torku) karşılar ve motor titreşiminin kabine iletilmesini büyük ölçüde keser.",
+      "nasil": "Bu önden çekişli yerleşimde üç takoz birlikte çalışır: sağdaki hidrolik (sıvı dolu) ana takoz motorun ağırlığını ve rölanti titreşimini sönümler; soldaki takoz şanzımanı destekler; alttaki tork çubuğu (arka takoz) ise hızlanma ve vites değişimlerinde motorun öne-arkaya aşırı devrilmesini sınırlar. Metal gövdeler arasındaki esnek kauçuk bloklar titreşimi ısıya çevirerek yutar.",
+      "belirtiler": [
+        "Rölantide direksiyonda, koltuklarda ve ön panelde artan titreşim",
+        "Kalkışta, gaza ani basıp bırakmada ya da vites geçişlerinde takırtı veya vuruntu sesi",
+        "Motor çalışırken gaza basıldığında motor bloğunun normalden çok fazla sallanması",
+        "Hidrolik takozun çevresinde koyu renkli sızmış sıvı izi ya da yırtık kauçuk"
+      ],
+      "bakim": "Düzenli değişim aralığı yoktur; periyodik bakımlarda kauçuk çatlakları, çökme ve sıvı sızıntısı açısından incelenir. Bir takoz yırtıldığında diğerlerine ekstra yük bindiği için gecikmeden yenilenmesi önerilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Hidrolik takozların içinde glikol bazlı sönümleme sıvısı ve dar geçitli odacıklar bulunur; böylece düşük frekanslı yol sarsıntıları ile yüksek frekanslı motor titreşimleri ayrı ayrı bastırılır. Tipik hizmet ömürleri yol şartlarına ve sürüş tarzına göre 100.000–160.000 km civarındadır."
+    },
+    "volan": {
+      "ad": "Volan (çift kütleli)",
+      "kisa": "Krank milinin şanzıman tarafındaki ucuna bağlı ağır çelik disktir. Motorun dönüşünü düzgünleştirir, debriyaja sürtünme yüzeyi sağlar ve marş dişlisini taşır.",
+      "gorev": "Pistonların aralıklı yanma darbelerini kütlesinin eylemsizliğiyle yumuşatır, marş motorunun motoru ilk kez döndürmesi için çevresindeki halka dişliyi taşır ve debriyaj balatasının bastığı yüzeyi oluşturur.",
+      "nasil": "Bu araçtaki çift kütleli volan (DMF) iki parçadan oluşur: krank miline bağlı birincil kütle ve debriyaj tarafındaki ikincil kütle. İki kütle arasına yerleştirilmiş güçlü yaylar, motorun burulma titreşimlerini emerek şanzıman dişlilerine ve kabine geçmesini önler. Dış çevresindeki çok dişli çelik halka, kontağı çevirdiğinizde marş motorunun pinyon dişlisiyle kavuşur.",
+      "belirtiler": [
+        "Rölantide ya da motor kapatılırken şanzıman tarafından gelen metalik şıkırtı ve takırtı",
+        "Debriyaj pedalına hafif basıldığında pedalda titreşim hissedilmesi",
+        "Kalkışta silkeleme ve düşük devirde hızlanırken uğultu",
+        "Marş basarken dişli sıyırma ya da boşa dönme sesi (halka dişli aşınması)"
+      ],
+      "bakim": "Bakım gerektirmez; debriyaj seti değişirken ikincil kütlenin boşluğu, yay direnci ve sürtünme yüzeyi mutlaka kontrol edilir. Çift kütleli volanlar genellikle tornalanmaz, aşınmışsa komple değiştirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Klasik tek kütleli döküm volanlara göre çift kütleli volan özellikle düşük devirde şanzıman dişli şıkırtısını belirgin biçimde azaltır. Marş halka dişlisi volan gövdesine ısıtılarak sıkı geçme (şrink) yöntemiyle oturtulur. Uzun süre çok düşük devirde yüksek viteste zorlamak volan yaylarının ömrünü kısaltır."
+    },
+    "alternator": {
+      "ad": "Alternatör",
+      "system": "elektrik",
+      "kisa": "Motor çalışırken mekanik dönme hareketini elektrik enerjisine çeviren üreteçtir. Aküyü şarj eder ve aracın tüm elektrik sistemini besler.",
+      "gorev": "Farlar, kontrol üniteleri, fanlar, yakıt pompası ve multimedya gibi tüm elektrik tüketicilerine enerji sağlar; aynı zamanda marş sırasında harcanan enerjiyi 12 V aküye geri doldurur.",
+      "nasil": "V kayışı alternatör kasnağını döndürdüğünde içindeki elektromıknatıs rotor, sabit stator sargılarının içinde dönerek alternatif akım (AA) üretir. Gövde içindeki diyot köprüsü (doğrultucu) bu akımı araç sisteminin kullandığı doğru akıma (DA) çevirir. Gerilim regülatörü ise motor devri değişse bile çıkış gerilimini tipik olarak 13,8–14,5 V aralığında sabit tutar; akü aşırı şarj olmaz.",
+      "belirtiler": [
+        "Gösterge tablosunda kırmızı akü (şarj) uyarı lambasının yanması",
+        "Motor çalışırken farların devirle birlikte parlaklaşıp sönükleşmesi",
+        "Akünün kısa sürede boşalması ve aracın marş almaması",
+        "Alternatör gövdesinden uğultu ya da ıslık sesi (rulman veya diyot arızası)"
+      ],
+      "bakim": "Özel bir bakım aralığı yoktur; V kayışı kontrol edilirken kasnak boşluğu, rulman sesi ve akü üzerindeki şarj gerilimi ölçülebilir. Kömür (fırça) ve regülatör grubu yüksek kilometrede aşınabilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek araç alternatörleri donanıma göre tipik olarak 90–180 amper çıkış akımı verir. Birçok modern alternatör kasnağında tek yönlü kavrama (serbest kasnak) bulunur; bu mekanizma motor devri aniden düştüğünde alternatör rotorunun kayışa ters darbe vurmasını önler. Elektrikli araçlarda alternatör yoktur; görevini DC-DC dönüştürücü üstlenir."
+    },
+    "mars-motoru": {
+      "ad": "Marş motoru",
+      "system": "elektrik",
+      "kisa": "Motoru ilk çalıştırmak için 12 V aküden güç alıp volanı döndüren yüksek torklu elektrik motorudur.",
+      "gorev": "İçten yanmalı motor kendi kendine dönmeye başlayamadığı için ilk emme, sıkıştırma ve ateşleme çevrimlerini başlatacak dönme hızını (tipik olarak dakikada 150–300 devir) sağlar.",
+      "nasil": "Kontak anahtarı ya da çalıştırma düğmesi çevrildiğinde marş gövdesinin üstündeki solenoid (elektromıknatıslı anahtar) iki işi aynı anda yapar: küçük pinyon dişlisini ileri iterek volanın halka dişlisine geçirir ve aküden gelen kalın güç kablosunu marş motoruna bağlar. Motor birkaç saniye içinde volanı çevirir; motor çalışıp devir yükseldiğinde pinyondaki tek yönlü kavrama marş motorunun aşırı devirlenmesini önler ve solenoid dişliyi geri çeker.",
+      "belirtiler": [
+        "Marş basıldığında yalnızca tek bir 'tık' sesi gelmesi ve motorun dönmemesi (solenoid ya da kömür arızası)",
+        "Motorun çok ağır ve yavaş dönmesi (zayıf akü, gevşek kablo ya da yıpranmış marş motoru)",
+        "Marş sırasında metalik sürtünme ya da boşa dönme vızıltısı (pinyon kavrama arızası)",
+        "Sıcak motorda marşın tutukluk yapması"
+      ],
+      "bakim": "Bakım gerektirmez; akü kutup başlarının ve marş kalın güç kablosunun temiz ve sıkı olması yeterlidir. Motor çalışmazsa marş motorunu 10–15 saniyeden uzun aralıksız zorlamamak ve denemeler arasında dinlendirmek aşırı ısınmayı önler. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek araç marş motorları tipik olarak 1,0–2,2 kW gücündedir ve özellikle soğuk havada aküden anlık 150–400 amper gibi çok yüksek akım çeker. Boyutu küçültüp torku artırmak için çoğunun içinde planet redüksiyon dişlisi bulunur. Start-stop özellikli araçlarda on binlerce ek çalıştırmaya dayanıklı güçlendirilmiş marş motoru kullanılır."
+    }
+  }
+}

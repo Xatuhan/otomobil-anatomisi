@@ -14,7 +14,7 @@
         "Akü gövdesinde şişme ya da sızıntı"
       ],
       "bakim": "Kutup başları temiz ve sıkı olmalı. Motor durmuşken ölçülen gerilim tipik olarak 12,4 V üzerindeyse akü iyi şarjlıdır; 12 V altı zayıf demektir. Akü tipik olarak 4–6 yılda ömrünü tamamlar; sık kısa yolculuk ve uzun bekleme ömrü kısaltır. Akü sökülürken önce eksi, takılırken en son eksi kutup bağlanır. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Tipik değerler: kapasite 45–70 Ah, soğuk çalıştırma akımı yaklaşık 400–700 A. Alternatör çalışırken sistem gerilimi 13,8–14,7 V arasındadır. Start-stop sistemli araçlarda daha dayanıklı EFB ya da AGM tipi akü kullanılır; değiştirilirken aynı tip seçilmelidir. Birçok yeni araçta eksi kutup üzerinde akü durumunu izleyen bir akım sensörü bulunur."
+      "teknik": "Tipik değerler: kapasite 45–70 Ah, soğuk çalıştırma akımı yaklaşık 400–700 A. Alternatör çalışırken sistem gerilimi tipik olarak 13,8–14,7 V arasındadır. Start-stop sistemli araçlarda daha dayanıklı, start-stop uyumlu (EFB ya da AGM) tipi akü kullanılır; değiştirilirken aynı tip seçilmelidir. Birçok yeni araçta eksi kutup üzerinde akü durumunu izleyen bir akım sensörü bulunur."
     },
     "sigorta-kutusu": {
       "ad": "Sigorta ve röle kutusu",
@@ -42,7 +42,7 @@
         "Konektörde oksit, nem ya da su girişi izi"
       ],
       "bakim": "Düzenli bakımı yoktur. Su ve nemden uzak tutulmalı, konektörlerin kilitleri sağlam olmalı. Arıza kodları tanı cihazıyla okunur; yazılım güncellemesi yalnızca yetkili servis tarafından yapılmalıdır. Aküyü sökerken ve takarken önce kontağın kapalı olması gerekir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Üniteler tipik olarak 32 bit işlemcilidir ve yüzlerce kilobayt ile birkaç megabayt arasında kalıcı bellek barındırır. Tanı soket (OBD-II) üzerinden CAN hattıyla okunur. Gövdesi, ısıyı atması ve titreşime dayanması için alüminyum olur. Elektrikli araçta karşılığı araç kontrol ünitesidir ve ayrı bir parça olarak anlatılır."
+      "teknik": "Üniteler tipik olarak 32 bit işlemcilidir ve yüzlerce kilobayt ile birkaç megabayt arasında kalıcı bellek barındırır. Tanı soketi (OBD-II) üzerinden CAN hattıyla okunur. Gövdesi, ısıyı atması ve titreşime dayanması için alüminyum olur. Elektrikli araçta karşılığı araç kontrol ünitesidir ve ayrı bir parça olarak anlatılır."
     },
     "kablo-demeti": {
       "ad": "Kablo demeti",
@@ -56,7 +56,7 @@
         "Sigortalar sebepsiz atıyor"
       ],
       "bakim": "Kablolar çekilmemeli, sivri kenara sürtmemeli. Onarımda yalnızca aynı kesitte kablo ve lehimli, ısıyla büzüşen kılıflı bağlantı kullanılmalıdır; bantla sarılmış sıradan bağlantı güvenli değildir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Bir binek aracın tüm kablo demetinin uzunluğu tipik olarak 1,5–3 km'ye ulaşabilir; toplam ağırlığı onlarca kilogramdır. Kablo kesiti akıma göre seçilir; örneğin 1 mm² civarı ince sinyal ve ışık kabloları için, 25–50 mm² ve üzeri marş ve akü kabloları için kullanılır. Birçok yeni araçta kabloları azaltmak için CAN ve LIN gibi veri hatları kullanılır."
+      "teknik": "Bir binek aracın tüm kablo demetinin uzunluğu tipik olarak 1,5–3 km'ye ulaşabilir; toplam ağırlığı onlarca kilogramdır. Kablo kesiti akıma göre seçilir; örneğin 1 mm² civarı ince sinyal ve ışık kabloları için, 25–50 mm² ve üzeri marş ve akü kabloları için kullanılır. Birçok yeni araçta kabloları azaltmak için CAN ve LIN gibi çoklu veri hatları kullanılır."
     },
     "korna": {
       "ad": "Korna",

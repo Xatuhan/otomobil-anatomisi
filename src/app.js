@@ -4,8 +4,8 @@ import { createViewer } from './core/viewer.js';
 import { createPicker } from './core/picking.js';
 import { parseHash, formatHash } from './core/router.js';
 import { VARIANTS, VARIANT_LABELS, isVariant } from './core/variants.js';
-import { buildVehicleAsync } from './models/index.js';
-import { contentOf } from './data/content.js';
+import { buildVehicleAsync, ensureVariant } from './models/index.js';
+import { contentOf, loadContent, isContentLoaded } from './data/content.js';
 import { SYSTEMS, systemName } from './data/systems.js';
 import { el, clear } from './ui/dom.js';
 import { createCatalog } from './ui/catalog.js';
@@ -51,11 +51,36 @@ export async function startApp() {
     noticeEl.hidden = false;
   }
 
-  // ── Model ─────────────────────────────────────────────────────────
+  // ── Model & İçerik ───────────────────────────────────────────────
+  const initialRoute = parseHash(location.hash, () => true);
+  state.variant = initialRoute.variant;
+
+  let contentFailed = false;
+  let uiReady = false;
+  function ensureContent() {
+    if (isContentLoaded()) return Promise.resolve();
+    contentFailed = false;
+    return loadContent().then(
+      () => {
+        contentFailed = false;
+        if (uiReady && state.mode === 'arac') refresh();
+      },
+      () => {
+        contentFailed = true;
+        if (uiReady && state.mode === 'arac') refresh();
+      },
+    );
+  }
+  ensureContent();
+
   const registry = createRegistry();
-  const root = await buildVehicleAsync(registry, (k) => {
-    loader.textContent = `Model hazırlanıyor… %${Math.round(k * 100)}`;
-  });
+  const root = await buildVehicleAsync(
+    registry,
+    (k) => {
+      loader.textContent = `Model hazırlanıyor… %${Math.round(k * 100)}`;
+    },
+    { variant: state.variant },
+  );
   const assembly = createAssembly(registry);
   if (viewer) {
     viewer.addEdges(root);
@@ -258,6 +283,7 @@ export async function startApp() {
   function select(info, { frame = false, updateHash = true } = {}) {
     const parts = info ? registry.byInfo(info).filter((p) => p.variants.includes(state.variant)) : [];
     state.selected = parts.length ? info : null;
+    if (state.selected && !isContentLoaded() && contentFailed) ensureContent();
     applyHighlight();
     if (frame && parts.length && viewer) viewer.frameObject(parts.map((p) => p.object));
     if (updateHash) syncHash();
@@ -265,16 +291,46 @@ export async function startApp() {
     if (state.selected) status.textContent = `Seçildi: ${contentOf(state.selected)?.ad ?? state.selected}`;
   }
 
-  function setVariant(v, { updateHash = true } = {}) {
+  let committedVariant = state.variant;
+  let variantToken = 0;
+  let activeVariantLoad = Promise.resolve();
+  async function setVariant(v, { updateHash = true } = {}) {
     if (!isVariant(v)) return;
+    const token = ++variantToken;
     state.variant = v;
-    assembly.setVariant(v);
     for (const b of variantButtons) b.setAttribute('aria-checked', String(b.dataset.variant === v));
-    if (state.selected && !registry.byInfo(state.selected).some((p) => p.variants.includes(v))) state.selected = null;
-    applyHighlight();
-    modeApi?.setVariant?.(v);
     if (updateHash) syncHash();
-    refresh();
+
+    const load = (async () => {
+      try {
+        const added = await ensureVariant(v, registry, root);
+        if (viewer) for (const g of added) viewer.addEdges(g);
+      } catch {
+        if (token !== variantToken) return;
+        state.variant = committedVariant;
+        for (const b of variantButtons) b.setAttribute('aria-checked', String(b.dataset.variant === committedVariant));
+        assembly.setVariant(state.variant);
+        applyHighlight();
+        modeApi?.setVariant?.(state.variant);
+        if (updateHash) syncHash();
+        refresh();
+        say('Tür modülü yüklenemedi; bağlantınızı kontrol edip yeniden deneyin.');
+        return;
+      }
+      if (token !== variantToken) {
+        assembly.setVariant(state.variant);
+        return;
+      }
+      committedVariant = v;
+      assembly.setVariant(state.variant);
+      if (state.selected && !registry.byInfo(state.selected).some((p) => p.variants.includes(v))) state.selected = null;
+      applyHighlight();
+      modeApi?.setVariant?.(v);
+      if (updateHash) syncHash();
+      refresh();
+    })();
+    activeVariantLoad = load;
+    await load;
   }
 
   function refresh() {
@@ -288,6 +344,8 @@ export async function startApp() {
           content: contentOf(sel.info),
           systemName: systemName(sel.system),
           detached: assembly.isInfoDetached(sel.info),
+          loading: !isContentLoaded() && !contentFailed,
+          loadError: contentFailed,
         });
       } else sheet.showIntro(state.variant);
     }
@@ -342,6 +400,11 @@ export async function startApp() {
     let mod;
     try {
       mod = mode === 'atolye' ? await import('./workshop/workshop.js') : await import('./faults/lab.js');
+      let loadWait;
+      while (loadWait !== activeVariantLoad) {
+        loadWait = activeVariantLoad;
+        await loadWait;
+      }
     } catch {
       if (token !== modeToken) return;
       loader.hidden = true;
@@ -376,11 +439,16 @@ export async function startApp() {
   }
 
   // ── Adres çubuğu ─────────────────────────────────────────────────
-  function applyHash() {
+  let hashToken = 0;
+  async function applyHash() {
+    const token = ++hashToken;
+    const prelim = parseHash(location.hash, () => true);
+    await setVariant(prelim.variant, { updateHash: false });
+    if (token !== hashToken) return;
     const r = parseHash(location.hash, (id) => registry.infoKeys().has(id));
-    setVariant(r.variant, { updateHash: false });
-    if (r.mode === 'arac' && r.partId) select(r.partId, { frame: true, updateHash: false });
-    setMode(r.mode, { updateHash: false });
+    if (r.mode === 'arac') select(r.partId, { frame: !!r.partId, updateHash: false });
+    await setMode(r.mode, { updateHash: false });
+    if (token !== hashToken) return;
     syncHash();
   }
   window.addEventListener('hashchange', applyHash);
@@ -392,9 +460,10 @@ export async function startApp() {
     }
   });
 
+  uiReady = true;
   assembly.setVariant(state.variant);
   modeButtons[0].setAttribute('aria-current', 'page');
-  applyHash();
+  await applyHash();
   viewer?.requestRender();
 
   return { registry, assembly, viewer, state };

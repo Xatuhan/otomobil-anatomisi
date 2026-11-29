@@ -1,0 +1,126 @@
+{
+  "system": "sasi",
+  "parts": {
+    "on-alt-sasi": {
+      "ad": "Ön alt şasi (beşik)",
+      "kisa": "Ön süspansiyon, direksiyon kremayeri ve motorun alt bağlantılarının toplandığı çelik taşıyıcı çerçevedir.",
+      "gorev": "Ön salıncaklardan, viraj demirinden ve kremayerden gelen yol ve direksiyon kuvvetlerini doğrudan ana gövdeye dağıtır. Kauçuk burçları sayesinde yol ve motor titreşimlerinin kabine geçmesini azaltır.",
+      "nasil": "H ya da U biçimli kapalı kesitli çelik profillerden kaynakla üretilir ve gövdenin ön şasi kollarına dört ana cıvata ve kauçuk takozlarla bağlanır. Kaza anında motor-şanzıman grubunu kontrollü biçimde aşağı yönlendirerek kabin içine girmesini zorlaştırır.",
+      "belirtiler": [
+        "Çukurlardan geçerken alt bölgeden tok kütürtü sesi (yıpranmış alt şasi burçları)",
+        "Rot ayarına rağmen direksiyonun hafif kayık durması (darbe sonrası eğilmiş alt şasi)",
+        "Alt yüzeyde derin paslanma ya da kaynak bölgelerinde çatlak"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; periyodik bakımda alt şasi cıvatalarının sıkılığı, burçların yırtılıp yırtılmadığı ve korozyon durumu gözle kontrol edilir. Alt darbe ya da kaza sonrası geometrisi ölçülmelidir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çoğu C segmenti araçta yüksek dayanımlı preslenmiş çelik sacdan ya da hidroform (yüksek basınçlı sıvıyla şekillendirilmiş) borulardan üretilir; bazı üst sınıf araçlarda alüminyum döküm kullanılır. Ön düzen ayarındaki tekerlek yönlendirme açılarının (kaster ve kamber) referans düzlemini oluşturur."
+    },
+    "on-amortisor": {
+      "ad": "Ön amortisör ve helezon yay (McPherson)",
+      "kisa": "Ön tekerleğin yol bozukluklarındaki yukarı-aşağı hareketini taşıyan yay ile bu salınımı durduran hidrolik sönümleyicinin tek ünitede birleşmiş hâlidir.",
+      "gorev": "Helezon yay aracın ağırlığını taşır ve darbeyi esneyerek emer; amortisör ise yayın zıplamasını hızla söndürerek lastiğin yolla temasını korur. McPherson düzeninde bu ünite aynı zamanda direksiyon dönüş ekseninin üst dayanağıdır.",
+      "nasil": "Yayın ortasındaki silindir içinde yağ (ve çoğu modern tipte basınçlı azot gazı) bulunur. Tekerlek yükselip indikçe piston, üzerindeki dar valf deliklerinden yağı zorlayarak hareket enerjisini ısıya çevirir. Üstteki kauçuk takoz ve rulman, direksiyon çevrilirken tüm kule ünitesinin sürtünmesiz dönmesini sağlar.",
+      "belirtiler": [
+        "Tümsek sonrası aracın birkaç kez zıplayıp salınması",
+        "Amortisör gövdesinde ıslak yağ izi (keçe kaçağı)",
+        "Bozuk yolda ve virajda yalpalama, fren mesafesinde uzama",
+        "Direksiyon çevirirken ön kule tarafından gıcırtı ya da tıkırtı (üst takoz rulmanı)"
+      ],
+      "bakim": "Her bakımda yağ sızıntısı, toz körüğü yırtığı ve yay çatlağı kontrol edilir. Amortisörler kullanım koşullarına bağlı olarak tipik 80.000–120.000 km aralığında zayıflar ve sağ-sol dengesinin bozulmaması için aks başına çift değiştirilir; değişim sonrası rot ayarı yapılır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "McPherson tipi süspansiyonda amortisör kulesi üstten içe doğru hafif eğimlidir (tipik 10–14° dingil pimi eğimi / KPI); bu geometri direksiyonun dönüş sonrası kendiliğinden toplanmasına yardım eder. Yay teli kalınlığı ve sarım sayısı aracın motor ağırlığına göre seçilir; elektrikli ve dizel sürümlerde daha sert yay kullanılabilir."
+    },
+    "on-salincak": {
+      "ad": "Ön alt salıncak",
+      "kisa": "Tekerlek grubunu alt şasiye bağlayan, tekerleğin yalnızca yukarı-aşağı hareket etmesine izin veren L biçimli taşıyıcı koldur.",
+      "gorev": "Frenleme, hızlanma ve viraj sırasında lastikten gelen öne-arkaya ve yanal kuvvetleri alt şasiye iletir. Tekerleğin iz genişliğini ve kamber (tekerin düşey eğimi) açısını belirlenen sınırlar içinde tutar.",
+      "nasil": "İç tarafta alt şasiye iki kauçuk-metal burçla menteşelenir; dış uçta ise rotil aracılığıyla aks taşıyıcının altına bağlanır. Arka burç genellikle daha büyük ve esnektir; bu sayede yoldaki keskin darbeleri geriye doğru hafifçe esneyerek yumuşatır.",
+      "belirtiler": [
+        "Frenleme ve kalkışta ön taraftan vuruntu ya da boşluk hissi",
+        "Bozuk yolda metalik takırtı (yırtık salıncak burcu)",
+        "Lastik iç ya da dış omuzlarında düzensiz aşınma",
+        "Hızlı giderken şerit takibinde kararsızlık"
+      ],
+      "bakim": "Bakımlarda burç kauçuklarında çatlak, kopma ve eğilme kontrol edilir. Çukur veya kaldırım darbesi sonrası salıncak eğildiyse doğrultulmaz, yenisiyle değiştirilir ve rot ayarı yaptırılır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çift kat preslenmiş çelik sac, dövme çelik ya da alüminyum döküm olarak üretilir. Ön burç yanal rijitliği (viraj kararlılığını) sağlarken, dikey eksenli arka konfor burcu boyuna darbe sönümlemesi için farklı yönlerde farklı sertlikte tasarlanır."
+    },
+    "rotil": {
+      "ad": "Rotil (alt küresel mafsal)",
+      "kisa": "Salıncak ile aks taşıyıcıyı birleştiren, tekerleğin hem aşağı-yukarı esnemesine hem de direksiyonla sağa-sola dönmesine izin veren küresel eklemdir.",
+      "gorev": "Alt salıncakla aks taşıyıcı arasında yük taşırken iki eksenli serbest hareket sağlar. McPherson süspansiyonun alt dönüş merkezini oluşturur.",
+      "nasil": "Çelik bir küre başlı saplama, düşük sürtünmeli polimer yatak içinde yağlı olarak döner. Dışındaki kauçuk körük gresi içeride, su ve çamuru dışarıda tutar. Körük yırtıldığında içeri giren toz mafsalı hızla aşındırır.",
+      "belirtiler": [
+        "Kasislerden ve parke taşından geçerken ön tekerlekten tıkırtı",
+        "Direksiyon çevirirken gıcırtı ya da sertleşme",
+        "Direksiyonda boşluk ve yol tutuşunda gezinme",
+        "Yırtılmış kauçuk körükten dışarı taşan koyu gres"
+      ],
+      "bakim": "Kapalı ve ömür boyu yağlı yapıdadır; her periyodik bakımda körük sağlamlığı ve boşluk kontrol edilir. Boşluk ilerlerse mafsal yerinden çıkıp tekerlek kontrolünün kaybolmasına yol açabileceğinden gecikmeden değiştirilmeli ve ardından rot ayarı yapılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Bazı araçlarda rotil salıncağa üç cıvata ya da perçinle ayrı parça olarak bağlanır, bazılarında ise salıncağa preslidir ve salıncakla birlikte değişir. Yük altında hem düşey hem yanal kesme kuvvetlerine dayanacak biçimde indüksiyonla sertleştirilmiş çelikten üretilir."
+    },
+    "aks-tasiyici": {
+      "ad": "Aks taşıyıcı (direksiyon mafsalı)",
+      "kisa": "Teker göbeği, amortisör, salıncak, rot başı ve fren kaliperinin tamamının birleştiği merkezi döküm parçadır.",
+      "gorev": "Tekerlek rulmanını içinde barındırır; frenleme torkunu, direksiyon döndürme kuvvetini ve aracın ağırlığını süspansiyon elemanlarına aktarır.",
+      "nasil": "Üstten McPherson amortisör kovanına, alttan rotile bağlanır; böylece bu iki nokta arasındaki hayali eksen etrafında dönerek tekerleği yönlendirir. Üzerindeki kulaklara fren kaliperi ve direksiyon rot başı cıvatalanır, sensör yuvasına ise ABS hız sensörü takılır.",
+      "belirtiler": [
+        "Sert kaldırım darbesi sonrası düzeltilemeyen kamber ya da teker açısı bozukluğu",
+        "Teker rulmanının sık sık boşluk yapması (aşınmış rulman yuvası)",
+        "Fren kaliperi ya da amortisör bağlantısında çatlak izi"
+      ],
+      "bakim": "Normal kullanımda aşınmayan, aracın ömrü boyunca dayanan bir parçadır. Yalnızca sert darbe, kaza ya da rulman sıkışması sonrası ölçü ve çatlak kontrolü gerekir; eğilmiş aks taşıyıcı kesinlikle düzeltilmez, değiştirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Genellikle küresel grafitli dökme demir (sfero döküm) ya da alüminyum alaşımdan üretilir; alüminyum olanlar yaylanmamış kütleyi (tekerlekle birlikte zıplayan ağırlığı) azaltarak yol tutuşu ve konforu iyileştirir."
+    },
+    "viraj-demiri": {
+      "ad": "Viraj demiri (denge çubuğu)",
+      "kisa": "Sol ve sağ ön süspansiyonu birbirine bağlayarak virajda aracın yana yatmasını sınırlayan yay çeliği burulma çubuğudur.",
+      "gorev": "Virajda dış tekerlek sıkışıp iç tekerlek açılmak istediğinde iki taraf arasında direnç oluşturarak gövdenin devrilme eğilimini (yana yatmayı) azaltır ve yol tutuşu dengeler.",
+      "nasil": "Alt şasiye iki kauçuk burçla yataklanır, iki ucu ise Z-rot adı verilen küçük mafsallı bağlantı çubuklarıyla sağ ve sol amortisörlere bağlanır. Her iki tekerlek aynı anda tümseğe girdiğinde çubuk yalnızca burçlarda döner ve konforu bozmaz; tek tekerlek yükseldiğinde ya da virajda çubuk burularak yay gibi direnç gösterir.",
+      "belirtiler": [
+        "Bozuk yolda ve çapraz kasislerde ön taraftan belirgin tıkırtı (boşluk yapmış Z-rotlar)",
+        "Soğuk havalarda tümseklerden geçerken kauçuk gıcırtısı (aşınmış viraj demiri burçları)",
+        "Virajlarda aracın normalden fazla yana yatması"
+      ],
+      "bakim": "Çubuğun kendisi nadiren arızalanır; ancak bağlantı çubukları (Z-rot) ve kauçuk burçlar yol durumuna bağlı olarak tipik 50.000–100.000 km aralığında aşınabilir. Bakımlarda boşluk ve körük yırtığı kontrol edilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Binek araçlarda tipik olarak 18–26 mm çaplı dolu ya da içi boş yay çeliği borudan üretilir. Çubuk çapındaki küçük bir artış bile burulma sertliğini dördüncü kuvvetle artırdığından ön-arka yol tutuş dengesini (önden/arkadan kayma eğilimini) ayarlamada kritik rol oynar."
+    },
+    "arka-torsiyon-kirisi": {
+      "ad": "Arka torsiyon kirişi",
+      "kisa": "İki arka tekerleği tek bir burulabilen enine kirişle birleştiren yarı bağımsız arka süspansiyon aksıdır.",
+      "gorev": "Arka tekerlekleri gövdeye bağlar, arka fren ve yol yüklerini taşır ve enine kirişin kontrollü esnemesi sayesinde dahili bir viraj demiri gibi çalışarak gövdenin yana yatmasını sınırlar.",
+      "nasil": "İki boyuna salıncak kolu önde kauçuk burçlarla gövdeye menteşelenir, ortada ters U ya da V kesitli bir enine kirişle birbirine kaynaklanır. Bir arka tekerlek çukura girdiğinde enine kiriş burularak diğer tekerleğin görece bağımsız kalmasını sağlar; virajda ise bu burulma direnci yanal denge üretir.",
+      "belirtiler": [
+        "Arka taraftan kasislerde tok vuruntu (yırtılmış ön pivot burçları)",
+        "Arka lastiklerde düzensiz aşınma ya da aracın yengeç yürüyüşü yapması (darbe sonrası eğilme)",
+        "Ağır yükte arka dingil çevresinde gıcırtı"
+      ],
+      "bakim": "Kirişin kendisi bakım gerektirmez; periyodik kontrollerde iki büyük pivot burcunun yırtığı, korozyon ve kaza sonrası tekerlek açıları incelenir. Burçlar aşındığında presle yenilenebilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çok kollu bağımsız süspansiyona göre daha hafif, kompakt ve dayanıklıdır; bu yüzden C segmenti araçlarda bagaj hacmini ve yakıt deposu / batarya yerleşimini kolaylaştırır. Enine kirişin kesit biçimi ve kaynak konumu, virajda tekerleklerin hafifçe içe kapanmasını sağlayarak kararlılığı artırır."
+    },
+    "arka-amortisor": {
+      "ad": "Arka amortisör",
+      "kisa": "Arka yayların salınımını sönümleyen, yaydan ayrı olarak konumlandırılmış hidrolik-gazlı teleskopik sönümleyicidir.",
+      "gorev": "Arka tekerleklerin bozuk zeminde zıplamasını önleyerek yol tutuşu, fren kararlılığını ve arka koltuk konforunu korur.",
+      "nasil": "Alt ucu arka torsiyon kirişine, üst ucu çamurluk içi gövde kulesine bağlanır. Yaydan ayrı yerleştirildiği için bagaj tabanı daralmaz ve amortisör değişimi daha kolay yapılır. İçindeki piston ve valfler, sıkışma ve açılma yönünde yağ akışını kısıtlayarak salınımı hızlıca durdurur.",
+      "belirtiler": [
+        "Arka kısmın tümseklerden sonra dalgalanması ve yüklü hâlde dibe vurması",
+        "Amortisör kovanında yağ terlemesi ya da akıntı",
+        "Arka lastik sırtında dalgalı (dişli) aşınma",
+        "Bozuk yolda arkadan tıkırtı (alt-üst burç boşluğu)"
+      ],
+      "bakim": "Her bakımda yağ kaçağı, toz kılıfı ve bağlantı burçları kontrol edilir. Tipik ömrü kullanım koşullarına göre 80.000–120.000 km civarındadır; performans farkı oluşmaması için daima sağ ve sol çift olarak değiştirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Çift borulu (twin-tube) ya da tek borulu (mono-tube) gaz destekli tipler yaygındır. İçindeki düşük basınçlı azot gazı (tipik 4–8 bar), hızlı sarsıntılarda yağın köpürmesini (kavitasyon) önleyerek sönümleme kaybını engeller."
+    },
+    "arka-yay": {
+      "ad": "Arka helezon yay",
+      "kisa": "Aracın arka bölümünün ağırlığını ve bagaj yükünü taşıyan, amortisörden ayrı yerleştirilmiş sarmal çelik yaydır.",
+      "gorev": "Arka gövde yüksekliğini (yerden yüksekliği) korur ve yol darbelerini esneyerek yumuşatır.",
+      "nasil": "Alt ucu arka torsiyon kirişindeki çanağa, üst ucu araç tabanındaki yay yuvasına kauçuk izolatörler aracılığıyla oturur. Kauçuk pedler yay ile şasi arasındaki metalik sesi keser. Tekerlek yükseldiğinde yay sıkışarak enerji depolar, ardından amortisörün kontrolünde açılır.",
+      "belirtiler": [
+        "Aracın bir arka köşesinin diğerine göre belirgin alçak durması (kırık yay ucu)",
+        "Kasislerde arkadan sert metalik şıngırtı ya da vurma",
+        "Yüklü araçta arka süspansiyonun kolayca dibe vurması (yorulmuş yay)"
+      ],
+      "bakim": "Düzenli bakım gerektirmez; bakımlarda alt ve üst son sarımlarda pas kaynaklı kırık olup olmadığı kontrol edilir. Bir yay kırılırsa araç yüksekliğinin ve sertliğinin eşit kalması için iki arka yay birlikte değiştirilir. Üreticinin bakım kitapçığı esastır.",
+      "teknik": "Yay çeliği telden soğuk ya da sıcak sarılıp ısıl işlem görür ve paslanmaya karşı epoksi boya ile kaplanır. Pek çok binek araçta yüksüzken konforlu, yüklüyken daha sert tepki vermesi için değişken tel çaplı ya da değişken hatveli (ilerlemeli / progresif) yaylar kullanılır."
+    }
+  }
+}
