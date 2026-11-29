@@ -57,9 +57,8 @@ npm run build    # dist/ — ilk JS ≤ 250 KB gzip, Vite uyarısı 0
 ## Çalışma düzeni
 
 - Alt ajanlar Sonnet ile çalışır, yalnızca işi yapıp kısa rapor verir; kontrol ve birleştirme ana oturumda.
-- Mimari görüş: Fable 5.2 (salt okunur) ya da Antigravity CLI ile Gemini (salt okunur):
-  `C:\Users\xatuh\AppData\Local\agy\bin\agy.exe --mode plan --model gemini-4-neon-high --settings '{"permissions":{"deny":["command(*)"]}}'`
-  istem stdin'den, gerekli dosyalar isteme gömülü (komut izni verilmez).
+- Mimari görüş: Fable 5.2 (salt okunur). Antigravity/Gemini işleri yalnızca kullanıcı düzeyindeki
+  `antigravity-delegate` skill'i üzerinden (Hydrogen: eş zamanlı rutin işler; Argon/Neon: ayrıntılı iş ve inceleme).
 - Belgeleme: Obsidian `Otomobil\FAZ N.md` + `Ertelenen Isler.md` (henüz yazılmadı — bkz. durum.md).
 
 ## Bağımlılık istisna günlüğü
