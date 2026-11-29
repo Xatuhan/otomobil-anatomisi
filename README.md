@@ -107,11 +107,23 @@ add_header X-Frame-Options "DENY" always;
 location /assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
 ```
 
-## Dallar
+## Dallar ve katkı akışı
 
-- `master` — kararlı sürüm.
-- `development` — süren geliştirme; değişiklikler testten geçip gözden geçirildikten sonra
-  `master`'a alınır.
+- `master` — kararlı sürüm, **korumalı**: doğrudan gönderim, zorla gönderim ve silme kapalı;
+  değişiklik yalnızca PR ile ve CI denetimi (testler + derleme + `npm audit`) geçince alınır.
+- `development` — süren geliştirme; işler burada yapılır, sonra `development → master` PR'ı açılır.
+
+Klonladıktan sonra yerel kancaları bir kez etkinleştirin:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+- `pre-commit`: eklenen satırlarda anahtar/token kalıbı ya da sır dosyası (`.env`, `.pem`…) varsa
+  commit'i durdurur.
+- `pre-push`: bu bilgisayardan `master`'a doğrudan gönderimi engeller.
+
+Dependabot bağımlılık açıklarını uyarır, haftalık güncelleme PR'larını `development`'a açar.
 
 ## İçerik uyarısı
 

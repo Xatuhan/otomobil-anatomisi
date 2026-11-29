@@ -1,0 +1,13 @@
+#!/bin/sh
+# master'a doğrudan gönderimi bu bilgisayarda engeller (GitHub kural setine ek, ikinci katman).
+# Değişiklikler development'tan PR ile master'a alınır.
+# Etkinleştirme (klon başına bir kez): git config core.hooksPath .githooks
+while read local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/master|refs/heads/main)
+      echo "Engellendi: $remote_ref dalına doğrudan gönderim yok. development'a gönderip PR açın." >&2
+      exit 1
+      ;;
+  esac
+done
+exit 0
