@@ -59,7 +59,7 @@ npm run build    # dist/ — ilk JS ≤ 250 KB gzip, Vite uyarısı 0
 - Alt ajanlar Sonnet ile çalışır, yalnızca işi yapıp kısa rapor verir; kontrol ve birleştirme ana oturumda.
 - Mimari görüş: Fable 5.2 (salt okunur). Antigravity/Gemini işleri yalnızca kullanıcı düzeyindeki
   `antigravity-delegate` skill'i üzerinden (Hydrogen: eş zamanlı rutin işler; Argon/Neon: ayrıntılı iş ve inceleme).
-- Belgeleme: Obsidian `Otomobil\FAZ N.md` + `Ertelenen Isler.md` (henüz yazılmadı — bkz. durum.md).
+- Belgeleme: Obsidian `Otomobil\FAZ N.md` + `Ertelenen Isler.md` (FAZ 1 yazıldı, 2026-11-29).
 
 ## Bağımlılık istisna günlüğü
 
