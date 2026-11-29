@@ -13,13 +13,13 @@
         "Gösterge tablosunda yanıp sönen ya da sabit yanan motor arıza lambası (ateşleme hatası)"
       ],
       "bakim": "Standart nikel elektrotlu bujiler tipik olarak 20.000–40.000 km'de, platin veya iridyum uçlu uzun ömürlü bujiler ise 60.000–100.000 km aralığında takım hâlinde değiştirilir. Doğru ısı değeri ve torkla takılması önemlidir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Bujiler 15.000–35.000 volt civarında gerilimle ateşlenir ve silindir içinde dakikada yüzlerce kez kıvılcım çakar. Bujinin ısı değeri (sıcak/soğuk buji), ucundaki ısının soğutma suyuna ne kadar hızlı aktarıldığını gösterir; yanlış tip buji erken ateşlemeye (vuruntuya) ya da kurumlanmaya yol açabilir. Dizel motorlarda buji yerine yalnızca soğuk çalıştırmaya yardım eden kızdırma bujisi bulunur."
+      "teknik": "Bujiler 15.000–35.000 volt civarında gerilimle ateşlenir ve silindir içinde dakikada yüzlerce kez kıvılcım çakar. Bujinin ısı değeri (sıcak/soğuk buji), ucundaki ısının soğutma suyuna ne kadar hızlı aktarıldığını gösterir; yanlış tip buji erken ateşlemeye, vuruntuya ya da kurumlanmaya yol açabilir. Dizel motorlarda buji yerine yalnızca soğuk çalıştırmaya yardım eden kızdırma bujisi bulunur."
     },
     "atesleme-bobini": {
       "ad": "Ateşleme bobini",
       "kisa": "Akünün 12 voltluk düşük gerilimini bujide kıvılcım oluşturacak on binlerce volta çıkaran kompakt yüksek gerilim transformatörüdür.",
       "gorev": "Motor kontrol ünitesinin verdiği milisaniyelik komutla her silindirin bujisine tam ateşleme anında yüksek gerilim darbesi gönderir.",
-      "nasil": "Bu araçta her bujinin doğrudan tepesine oturan ayrı bir kalem bobin (coil-on-plug) bulunur. İçinde az sarımlı birincil sargı ve çok sarımlı ikincil sargı yer alır. Birincil sargıdan geçen 12 V akım motor kontrol ünitesi tarafından aniden kesildiğinde çöken manyetik alan, ikincil sargıda tipik olarak 20.000–40.000 volt gerilim oluşturur. Bu gerilim altındaki kauçuk başlık içinden doğrudan bujiye iletilir.",
+      "nasil": "Bu araçta her bujinin doğrudan tepesine oturan ayrı bir kalem bobin (coil-on-plug) bulunur. İçinde az sarımlı birincil sargı ve çok sarımlı ikincil sargı yer alır. 12 V beslemeyle birincil sargıdan geçen akım motor kontrol ünitesi tarafından aniden kesildiğinde çöken manyetik alan, ikincil sargıda tipik olarak 20.000–40.000 volt gerilim oluşturur. Bu gerilim altındaki kauçuk başlık içinden doğrudan bujiye iletilir.",
       "belirtiler": [
         "Motorun sarsıntılı çalışması ve silindirlerden birinin devre dışı kalması (tekleme)",
         "Özellikle düşük devirde gaza yüklenince hızlanmada kesiklik ve güç kaybı",
@@ -119,7 +119,7 @@
       "nasil": "Çamurluk ağzından başlayan metal boru, arka tekerlek kemerinin arkasından dolanarak esnek kauçuk hortumla depoya bağlanır. Ağzındaki vidalı iç kapak contasının yardımıyla depoyu hava geçirmez kapatır ve kapağı aşırı sıkmayı önleyen tıkırtılı bir tork mekanizmasına sahiptir. Benzinli araçlarda dolum ağzı, daha kalın olan dizel tabancasının yanlışlıkla girmesini engelleyecek darlıkta yapılır; ayrıca alt kısımda aracın devrilmesi hâlinde yakıtın geri akmasını önleyen çekvalf bulunabilir.",
       "belirtiler": [
         "Yakıt alırken tabancanın sürekli erken atması ya da yakıtın geri taşması",
-        "İç kapak gevşek ya da contası bozuksa yakıt kokusu ve emisyon (EVAP) uyarı lambası",
+        "İç kapak gevşek ya da contası bozuksa yakıt kokusu ve buharlaşmalı emisyon (EVAP) kaçağı nedeniyle motor arıza lambasının yanması",
         "Dolum sırasında ya da depo doluyken arka tekerlek çevresinden yakıt damlaması (kauçuk hortum çatlağı)",
         "Metal boruda paslanma veya çamur birikmesine bağlı delinme"
       ],

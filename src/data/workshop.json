@@ -7,7 +7,7 @@
       "gorev": "Pistonların içinde aşağı yukarı kaydığı dört silindir yuvasını barındırır, krank milini ana yataklarla taşır ve yanma ısısını soğutma suyu ceketleriyle dışarı aktarır. Yağ ve soğutma sıvısı kanallarının büyük bölümü bu gövdenin içinden geçer.",
       "nasil": "Blok, içindeki yüksek yanma basıncına dayanacak biçimde dökme demir ya da çelik gömlekli alüminyum alaşımdan üretilir. Silindir duvarlarının çevresindeki boşluklarda soğutma sıvısı dolaşır; alt bölümdeki beş ana yatak köprüsü krank milini ekseninde tutar. Silindir çapı (iç çap) ile pistonun en üst ve en alt konumu arasındaki strok (kurs) mesafesi, motorun toplam hacmini belirler.",
       "belirtiler": [
-        "Soğutma suyuna yağ karışması ya da suya sürekli eksilme (blok çatlağı veya silindir kapağı contası)",
+        "Soğutma suyuna yağ karışması ya da soğutma suyunun sürekli eksilmesi (blok çatlağı veya silindir kapağı contası)",
         "Egzozdan yoğun mavi duman ve yüksek yağ tüketimi (aşınmış silindir duvarları)",
         "Kompresyon (sıkıştırma) kaybı, çekiş düşüşü ve tekleme",
         "Motor bloğu dış yüzeyinde antifriz veya yağ sızıntısı"
@@ -336,7 +336,7 @@
         "Faz dengesizliğine bağlı titreşimli kalkış veya çekiş kaybı"
       ],
       "bakim": "Bakır sargılar kapalı gövde içinde bakım gerektirmez; aşırı ısınma emaye yalıtımını yaşlandıracağından soğutma sisteminin bakımı önemlidir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Kalıcı mıknatıslı senkron motorda (PMSM) en yüksek tork, dönen manyetik alan vektörü rotorun manyetik kutup ekseninden 90° elektriksel açı önde tutulduğunda elde edilir. Geri kazanımlı frenlemede invertör alan açısını rotorun gerisine çeker; böylece motor jeneratör gibi çalışıp kinetik enerjiyi elektriğe çevirerek bataryayı şarj eder."
+      "teknik": "Yüzey mıknatıslı senkron motorlarda en yüksek tork, dönen manyetik alan vektörü rotorun manyetik kutup ekseninden 90° elektriksel açı önde tutulduğunda elde edilir; bu kesitteki gibi içten mıknatıslı (IPM) motorlarda ise relüktans torkundan da yararlanmak için bu açı 90°'nin üzerine çıkarılır. Geri kazanımlı frenlemede invertör alan açısını rotorun gerisine çeker; böylece motor jeneratör gibi çalışıp kinetik enerjiyi elektriğe çevirerek bataryayı şarj eder."
     },
     "rotor": {
       "system": "ev",

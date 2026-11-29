@@ -9,7 +9,7 @@
       "belirtiler": [
         "Fren veya hızlanmada koltukta hafif ileri-geri oynama ve tıkırtı (aşınmış kızak kilidi)",
         "Sırtlık ayarının kayması veya yükseklik kolunun tutmaması",
-        "Koltuk altından gelen hava yastığı veya emniyet kemeri uyarı lambası (gevşemiş koltuk altı soketi)"
+        "Gösterge tablosunda hava yastığı veya emniyet kemeri uyarı lambasının yanması (gevşemiş koltuk altı soketi)"
       ],
       "bakim": "Koltuk başlığı üst kenarı başın tepe hizasına gelecek ve başa olabildiğince yakın olacak biçimde ayarlanmalıdır. Kızak raylarında bozuk para veya sert cisim birikmemesi kontrol edilmeli, yan hava yastıklı koltuklara uyumsuz kılıf takılmamalıdır. Üreticinin bakım kitapçığı esastır.",
       "teknik": "Koltuk iskeleti yalnızca oturma ağırlığını değil, arkadan şiddetli bir çarpışmada yolcunun sırtıyla uyguladığı tonlarca anlık yükü de kırılmadan taşıyacak biçimde test edilir. Koltuk altı kablo demeti yan hava yastığı, emniyet kemeri tokası sensörü, ağırlık sensörü ve varsa ısıtma pedini besler."
@@ -61,7 +61,7 @@
       "nasil": "Arkasında iki A direğini birbirine bağlayan çelik enine taşıyıcı boru (cross-car beam) bulunur; bu boru hem direksiyon kolonunu taşır hem de yandan darbelere karşı gövdeyi destekler. Dış kabuk darbe enerjisini emen yumuşak köpük ve mat yansıma önleyici kaplamayla üretilir; ön camda parlama yapmaması için koyu ve mat doku tercih edilir.",
       "belirtiler": [
         "Bozuk yolda ön panel içinden gelen tıkırtı veya gıcırtı (gevşemiş klips ya da hava kanalı)",
-        "Havalandırma menfezlerinden yönlendirme kanatçıklarının kırılması",
+        "Havalandırma menfezlerindeki yönlendirme kanatçıklarının kırılması",
         "Uzun süreli güneş maruziyeti sonrası yüzeyde çatlama veya yapışkanlaşma"
       ],
       "bakim": "Ön panel mat ve antistatik bakım ürünleriyle silinmeli; parlak silikon spreyler ön camda tehlikeli yansıma oluşturduğundan kullanılmamalıdır. Yolcu hava yastığı açılma bölgesine ağır veya sert eşya konulmamalıdır. Üreticinin bakım kitapçığı esastır.",
@@ -124,7 +124,7 @@
       "ad": "Debriyaj pedalı",
       "kisa": "Manuel vitesli içten yanmalı araçlarda motor ile şanzıman arasındaki bağlantıyı geçici olarak kesen soldaki pedal.",
       "gorev": "Kalkışta motor gücünü tekerleklere sarsıntısız aktarmayı ve vites değiştirirken dişliler üzerindeki yükü kaldırarak yumuşak geçiş yapmayı sağlar.",
-      "nasil": "Pedala basıldığında bağlı olduğu hidrolik debriyaj üst merkezi (veya eski tip araçlarda çelik halat), şanzıman içindeki ayırma rulmanını iterek baskı plakasını balatadan ayırır. Böylece motor dönmeye devam ederken şanzıman giriş mili boşa çıkar. Pedalı yavaşça bıraktıkça balata volana sürtünerek hızları eşitler. Elektrikli araçlarda çok kademeli manuel şanzıman olmadığı için debriyaj pedalı bulunmaz.",
+      "nasil": "Pedala basıldığında hidrolik debriyaj sistemi (üst ve alt merkez) ya da eski tip araçlarda çelik halat, şanzıman içindeki ayırma rulmanını iterek baskı plakasını balatadan ayırır. Böylece motor dönmeye devam ederken şanzıman giriş mili boşa çıkar. Pedalı yavaşça bıraktıkça balata volana sürtünerek hızları eşitler. Elektrikli araçlarda çok kademeli manuel şanzıman olmadığı için debriyaj pedalı bulunmaz.",
       "belirtiler": [
         "Pedalın çok yukarıda kavraması ve gaza basınca devrin artıp aracın hızlanmaması (aşınmış debriyaj balatası)",
         "Pedalın dipte kalıp geri gelmemesi (hidrolik üst/alt merkez kaçağı veya hava yapması)",
@@ -149,7 +149,7 @@
     },
     "vites-secici": {
       "ad": "Elektronik vites seçici",
-      "kisa": "Elektrikli araçlarda P (Park), R (Geri), N (Boş) ve D (İleri) sürüş yönünü kablo bağlantısı olmadan elektronik olarak seçen kumanda.",
+      "kisa": "Elektrikli araçlarda P (Park), R (Geri), N (Boş) ve D (İleri) sürüş konumunu mekanik bağlantı olmadan elektronik olarak seçen kumanda.",
       "gorev": "Elektrik motorunun dönüş yönünü (ileri veya geri), serbest yuvarlanma (boş) durumunu ve park kilidini tek hareketle güvenli biçimde seçer.",
       "nasil": "Mekanik vites halatı kullanmayan elektronik seçici (shift-by-wire) sistemidir. Döner düğme veya kol çevrildiğinde içindeki Hall etkili (manyetik) sensörler seçilen konumu araç kontrol ünitesine bildirir. Elektrikli araçlarda geri vites için ayrı bir dişli bulunmaz; invertör elektrik motorunun dönme yönünü tersine çevirerek aracı geri hareket ettirir. Park (P) düğmesine basıldığında redüktördeki elektrikli park kilidi dili devreye girer.",
       "belirtiler": [

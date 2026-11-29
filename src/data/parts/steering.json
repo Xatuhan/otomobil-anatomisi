@@ -8,11 +8,11 @@
       "nasil": "İçinde magnezyum ya da çelik bir iskelet, dışında darbeyi yumuşatan köpük ve deri/poliüretan kaplama bulunur. Ortadaki göbekte kaza anında açılan sürücü hava yastığı ile korna düzeneği yer alır; arkadaki sarmal kablo (direksiyon zembereği), simit dönerken hava yastığı ve düğmelerin elektrik bağlantısını kopmadan sürdürür.",
       "belirtiler": [
         "Düz yolda giderken direksiyon simidinin eğri durması (rot ayarı bozukluğu)",
-        "Belirli hızlarda simitte belirgin titreme (balans ya da fren diski salgısı)",
+        "Belirli hızlarda simitte belirgin titreme (tekerlek balans bozukluğu; frenleme sırasında titreme varsa fren diski salgısı)",
         "Hava yastığı uyarısı ya da korna/düğmelerin çalışmaması (sarmal kablo arızası)"
       ],
       "bakim": "Özel mekanik bakım gerektirmez; deri yüzey nötr temizleyicilerle korunur. Simidin sökülmesi gerekiyorsa hava yastığının kazara açılmaması için 12 V akü sökülüp üreticinin belirttiği bekleme süresi beklenmelidir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Modern binek araçlarda çapı tipik olarak 360–380 mm aralığındadır ve sürücü ergonomisi için yatayla yaklaşık 20–24° eğik konumlandırılır. Simidin tam soldan tam sağa dönüşü genellikle 2,6–3,0 turdur."
+      "teknik": "Modern binek araçlarda çapı tipik olarak 360–380 mm aralığındadır ve sürücü ergonomisi için düşeyden yaklaşık 20–24° eğik konumlandırılır. Simidin tam soldan tam sağa dönüşü genellikle 2,6–3,0 turdur."
     },
     "direksiyon-mili": {
       "ad": "Direksiyon mili ve kolonu",

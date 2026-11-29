@@ -31,7 +31,7 @@
     "fren-balatasi": {
       "ad": "Ön fren balatası",
       "kisa": "Frene basıldığında fren diskine sürtünerek aracı durduran, çelik sırt plakası üzerine preslenmiş yüksek sürtünmeli aşınma parçasıdır.",
-      "gorev": "Diski aşındırmadan yüksek ve kararlı sürtünme katsayısı sağlayarak aracı soğukta, yağmurda ve yüksek sıcaklıkta güvenle yavaşlatır.",
+      "gorev": "Diski aşırı aşındırmadan yüksek ve kararlı sürtünme katsayısı sağlayarak aracı soğukta, yağmurda ve yüksek sıcaklıkta güvenle yavaşlatır.",
       "nasil": "Özel reçine, mineral lifler, grafit ve metal ya da seramik tozlarının karışımından oluşan sürtünme bloğu, çelik sırt plakasına yapıştırılır. Plakanın arkasındaki titreşim önleyici sac (şim) fren ıslığını azaltır. Pek çok balatada sürtünme malzemesi inceldiğinde diske değerek ince bir ötme sesi çıkaran mekanik aşınma uyarı dili bulunur.",
       "belirtiler": [
         "Frene basarken tiz ötme sesi (aşınma uyarı sacı diske değiyor)",
@@ -68,7 +68,7 @@
         "Soğuk ve nemli havalarda ilk birkaç frende arka tekerin sert tutması"
       ],
       "bakim": "Ön balatalara göre çok daha yavaş aşınır; ömrü tipik 80.000–140.000 km civarındadır. Periyodik bakımda pabuç kalınlığı, geri çekme yayları, otomatik ayar mekanizması ve teker silindiri keçelerinde kaçak kontrol edilir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "İleri gidişte dönme yönüyle sürüklenen birincil pabuç, kampana duvarına kendi kendini daha sıkı bastırır (kendi kendine takviye etkisi). Bu özellik aynı hidrolik basınçla yüksek tutma kuvveti sağlar ve mekanik el freni için ayrı mekanizma ihtiyacını ortadan kaldırır."
+      "teknik": "İleri gidişte dönme yönüyle sürüklenen birincil pabuç, kampana duvarına kendi kendini daha sıkı bastırır (kendi kendine takviye etkisi). Bu özellik aynı hidrolik basınçla yüksek tutma kuvveti sağlar."
     },
     "fren-ana-merkezi": {
       "ad": "Fren ana merkezi ve hidrolik haznesi",
@@ -120,7 +120,7 @@
         "Sert frende tekerleklerin kilitlenmesi ve pedalda ABS titreşiminin oluşmaması",
         "Kontak kapalıyken bile üniteden sürekli pompa sesi gelmesi (röle arızası)"
       ],
-      "bakim": "Ünitenin içindeki hassas valfler temiz fren hidroliğine ihtiyaç duyar; hidroliğin tipik 2 yılda bir değiştirilmesi valflerin paslanıp sıkışmasını önler. Havalandırma işlemi sırasında genellikle arıza tespit cihazıyla ünite pompasının çalıştırılması gerekir. Üreticinin bakım kitapçığı esastır.",
+      "bakim": "Ünitenin içindeki hassas valfler temiz fren hidroliğine ihtiyaç duyar; hidroliğin tipik 2 yılda bir değiştirilmesi valflerin paslanıp sıkışmasını önler. Hava alma işlemi sırasında genellikle arıza tespit cihazıyla ünite pompasının çalıştırılması gerekir. Üreticinin bakım kitapçığı esastır.",
       "teknik": "Aynı hidrolik ünite ABS (kilitlenme önleyici), EBD (elektronik fren gücü dağılımı), ASR/TCS (patinaj önleme), ESP (elektronik denge programı) ve yokuş kalkış desteğini tek donanımda birleştirir. Valfler saniyede tipik 10–15 kez açılıp kapanabilir."
     },
     "fren-hatlari": {

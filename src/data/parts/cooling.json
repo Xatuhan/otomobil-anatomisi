@@ -23,7 +23,7 @@
       "nasil": "Motor kontrol ünitesi, sıvı sıcaklık sensörünün değerine göre fanı rölesi ya da elektronik sürücüsü üzerinden devreye alır. Davlumbaz havanın radyatör yüzeyinin tamamından geçmesini sağlar. Klima basınç sensörü de fanı devreye alabilir.",
       "belirtiler": [
         "Trafikte ya da rölantide sıcaklık göstergesi yükseliyor",
-        "Klima durunca ve hareket edince soğuyor, beklerken ısınıyor",
+        "Klima hareket edince soğutuyor, durunca ya da beklerken soğutmuyor",
         "Fan sürekli yüksek hızda çalışıyor ya da hiç çalışmıyor",
         "Fandan gürültü ya da titreşim geliyor"
       ],
@@ -52,7 +52,7 @@
       "belirtiler": [
         "Termostat açık kalmışsa motor geç ısınır ya da hiç ısınmaz, kalorifer zayıf üfler",
         "Yakıt tüketimi artar",
-        "Termostat kapalı kalmışsa motor çok çabuk ısınır, üst hortum sıcak olsa da radyatör alt hortumu soğuk kalır",
+        "Termostat kapalı kalmışsa motor çok çabuk ısınır; sıcak sıvı geçemediği için radyatör ve hortumları soğuk kalır",
         "Sıcaklık göstergesi dalgalı hareket eder"
       ],
       "bakim": "Sıvı yenilenirken ya da su pompası değişirken kontrol edilir; arıza durumunda yenilenir. Hatalı ya da çıkarılmış termostatla araç kullanılmamalıdır. Üreticinin bakım kitapçığı esastır.",
@@ -62,7 +62,7 @@
       "ad": "Genleşme kabı",
       "kisa": "Soğutma sıvısının ısınınca genleşen hacmini karşılayan ve sıvı seviyesinin kontrol edildiği şeffaf plastik haznedir. Basınç kapağı bu kabın üzerindedir.",
       "gorev": "Sıvı ısınınca genişler, soğuyunca daralır; kap bu hacim farkını emer. Aynı zamanda sistemde basıncı tutar, havayı ayırır ve sıvı seviyesinin görülmesini sağlar.",
-      "nasil": "Kap, MIN ve MAX çizgileri arasında dolu olmalıdır. Kapaktaki basınç valfi, belirli bir basıncın üzerinde sıvı ya da buharı dışarı bırakır; soğuyunca ikinci bir valf sıvıyı geri çeker. Soğuk motorda seviye MIN ile MAX arasında olmalıdır.",
+      "nasil": "Kap, MIN ve MAX çizgileri arasında dolu olmalıdır. Kapaktaki basınç valfi, belirli bir basıncın üzerinde buhar ya da sıvıyı dışarı bırakır; motor soğuyup içeride vakum oluşunca ikinci bir valf içeri hava alarak basıncı dengeler. Soğuk motorda seviye MIN ile MAX arasında olmalıdır.",
       "belirtiler": [
         "Seviye MIN çizgisinin altına düşüyor (dışarı sızıntı ya da iç kaçak olabilir)",
         "Kapağın çevresinde kuruyup kristalleşmiş sıvı izi var",
@@ -80,7 +80,7 @@
       "belirtiler": [
         "Hortum yüzeyinde çatlak, kabarma ya da yumuşamış bölgeler var",
         "Bağlantı yerlerinde sıvı sızıntısı ve kristalleşmiş antifriz izi",
-        "Motor sıcakken hortum çok sert ya da sıcaktan çökmüş",
+        "Motor sıcakken hortum aşırı sert ya da motor soğuduğunda vakum nedeniyle içeri çökmüş",
         "Aşırı ısınma ve sıvı kaybı"
       ],
       "bakim": "Her bakımda gözle ve elle (motor soğukken) kontrol edilir; sertleşen, çatlayan ya da kabaran hortum ve kelepçesi birlikte değiştirilir. Sıvı değişiminde hortum bağlantıları gözden geçirilir. Üreticinin bakım kitapçığı esastır.",

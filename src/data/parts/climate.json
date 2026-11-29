@@ -8,11 +8,11 @@
       "nasil": "Klima açılınca kavrama bobini enerjilenir ve kasnağı mile bağlar; kompresör gazı evaporatörden (soğutucu petekten) emer ve sıkıştırıp sıcak, yüksek basınçlı halde kondensere gönderir. Klima kapanınca kavrama ayrılır, kasnak boşta döner. Yağlama için gazla birlikte özel kompresör yağı dolaşır.",
       "belirtiler": [
         "Klima soğutmuyor ya da zayıf soğutuyor",
-        "Kavrama devreye girerken sesli tık ya da gıcırtı geliyor",
+        "Kavrama devreye girerken aşırı sert vuruntu, sürtme ya da gıcırtı geliyor",
         "Kasnak rulmanından uğultu ve gürültü geliyor",
         "Klima açılınca motor devri belirgin düşüyor ya da yakıt tüketimi çok artıyor"
       ],
-      "bakim": "Klima, kış aylarında da arada çalıştırılarak içindeki yağın dolaşması sağlanır. Gaz seviyesi ve kaçaklar bakımda kontrol edilir; klima gazı doldurma ve kompresör değişimi sistemin açılmasını gerektirir ve yetkili servisle yapılır. Üreticinin bakım kitapçığı esastır.",
+      "bakim": "Klima, kış aylarında da arada çalıştırılarak içindeki yağın dolaşması sağlanır. Gaz seviyesi ve kaçaklar bakımda kontrol edilir; klima gazı doldurma servis portlarından özel cihazla yapılır, kompresör değişimi ise sistemin açılmasını gerektirir. Bu işlemler yetkili ya da uzman serviste yapılmalıdır. Üreticinin bakım kitapçığı esastır.",
       "teknik": "Kompresörün çalışma basıncı yüksek tarafta tipik olarak 12–20 bar, alçak tarafta 1,5–3 bar arasındadır. Yaygın tipler eğik plakalı (swash plate) ve değişken hacimli tiplerdir. Elektrikli araçlarda kompresör yüksek gerilimle doğrudan elektrik motoruyla döner; bu araçta kayışlı tipi yalnızca içten yanmalı türlerde bulunur."
     },
     "kondenser": {
@@ -21,19 +21,19 @@
       "gorev": "Kompresörden gelen sıcak gazı soğutarak yoğuşturur. Gazın taşıdığı ısı, kabinden ve kompresörün sıkıştırma işinden gelir ve dışarıya verilir.",
       "nasil": "Sıcak gaz kondenserin üst girişinden girer, ince boruların içinden aşağı doğru akar. Dışarıdan geçen hava (yol ya da fan) boruları soğutur; gaz sıvıya dönüşür. Yan tarafta kurutucu şişe bulunur; nemi tutar ve gazı süzer. Sıvı alt çıkıştan genleşme valfine gider.",
       "belirtiler": [
-        "Klima yavaş ya da yüksek hızda soğutuyor, trafikte soğutmuyor",
+        "Klima seyir halinde (yüksek hızda) soğutuyor, dur-kalk trafikte soğutmuyor",
         "Kondenserin ön yüzü ezik, çamurla ya da böcekle kaplı",
         "Kondenser çevresinde yağlı bir leke var (gaz ve yağ sızıntısı)",
         "Klima açılınca radyatör fanı hiç çalışmıyor ve motor ısınıyor"
       ],
-      "bakim": "Kondenserin ön yüzü arada alçak basınçlı suyla yıkanarak temizlenir; kanatçıklar eğilmemelidir. Kondenser ve kurutucu şişe sistem açıldığında yenilenir. Sızdıran kondenser kendi başına onarılmaz. Üreticinin bakım kitapçığı esastır.",
+      "bakim": "Kondenserin ön yüzü arada alçak basınçlı suyla yıkanarak temizlenir; kanatçıklar eğilmemelidir. Sistem açıldığında kurutucu şişe yenilenir; sızıntı ya da tıkanıklık varsa kondenser de değiştirilir. Sızdıran kondenser kendi başına onarılmaz. Üreticinin bakım kitapçığı esastır.",
       "teknik": "Kondenser alüminyum, paralel akış tipidir. Gaz giriş sıcaklığı tipik olarak 60–100 °C, çıkışta 40–50 °C civarındadır. Yoğuşma sırasında gaz çevrimdeki ısının büyük kısmını bırakır. Klimalı araçta radyatör ve kondenser birlikte hava akışı bekler."
     },
     "hvac-kutusu": {
       "ad": "HVAC kutusu (ısıtma-havalandırma-klima ünitesi)",
-      "kisa": "Ön panelin altındaki plastik kutu. İçinde körük, evaporatör (soğutucu petek) ve kalorifer radyatörü bulunur; havanın nereye ve hangi sıcaklıkta gideceğini belirler.",
+      "kisa": "Ön panelin altındaki plastik kutu. İçinde üfleyici fan, evaporatör (soğutucu petek) ve kalorifer radyatörü bulunur; havanın nereye ve hangi sıcaklıkta gideceğini belirler.",
       "gorev": "Kabine gelen havayı hem soğutur hem ısıtır, sürücünün istediği karışıma getirir ve yüze, ayağa ve ön cama dağıtır.",
-      "nasil": "Körük (üfleyici fan) dışarıdan ya da kabinden hava çeker. Hava önce evaporatörden geçer: içindeki sıvı soğutucu buharlaşırken havadan ısı alır ve nemi yoğuşturur. Sonra isteğe bağlı olarak kalorifer radyatöründen geçerek ısıtılır. Kapaklar, küçük elektrik motorlarla hava yönünü ve sıcak-soğuk karışımını ayarlar. Yoğuşan su aracın altından dışarı akar.",
+      "nasil": "Üfleyici fan dışarıdan ya da kabinden hava çeker. Hava önce evaporatörden geçer: içindeki sıvı soğutucu buharlaşırken havadan ısı alır ve nemi yoğuşturur. Sonra isteğe bağlı olarak kalorifer radyatöründen geçerek ısıtılır. Kapaklar, küçük elektrik motorlarla hava yönünü ve sıcak-soğuk karışımını ayarlar. Yoğuşan su aracın altından dışarı akar.",
       "belirtiler": [
         "Klima soğutmuyor ya da hava çok zayıf geliyor",
         "Havalandırmadan küf ya da ekşi koku geliyor",
@@ -56,13 +56,13 @@
         "Filtre siyahlaşmış, yaprak ve toz dolu"
       ],
       "bakim": "Tipik olarak yılda bir ya da 15.000–20.000 km'de bir değiştirilir; tozlu ya da kirli havada daha sık. Takarken üzerindeki hava yönü okuna dikkat edin. Temizlenip tekrar takılmaz. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Bir filtre tipik olarak 3 mikrometreye kadar parçacıkların büyük bölümünü tutar. Aktif karbonlu tipler ek olarak kokuyu ve bazı kirletici gazları azaltır. Çok kirli filtre hava debisini düşürür ve körük motorunu zorlar."
+      "teknik": "Bir filtre tipik olarak 3 mikrometreye kadar parçacıkların büyük bölümünü tutar. Aktif karbonlu tipler ek olarak kokuyu ve bazı kirletici gazları azaltır. Çok kirli filtre hava debisini düşürür ve üfleyici fan motorunu zorlar."
     },
     "klima-borulari": {
       "ad": "Klima boruları ve hortumları",
       "kisa": "Klima gazını kompresörden kondensere, oradan yangın duvarına ve geri kompresöre taşıyan alüminyum borular ve kauçuk hortumlar.",
       "gorev": "Soğutucu akışkanı (bu araçta R1234yf) kapalı bir çevrimde dolaştırır. Çevrim: kompresör → kondenser → genleşme valfi → evaporatör → kompresör.",
-      "nasil": "Yüksek basınçlı sıcak gaz hattı (kompresörden kondensere) ve sıvı hattı (kondenserden genleşme valfine) ince alüminyum borudur. Genleşme valfi, yangın duvarında basıncı aniden düşürür; soğuyan sıvı evaporatörde buharlaşır. Düşük basınçlı emiş hattı kalın kauçuk hortumdur ve gazı kompresöre geri taşır. Mavi başlık düşük, kırmızı başlık yüksek basınç servis portudur.",
+      "nasil": "Yüksek basınçlı sıcak gaz hattı (kompresörden kondensere) motor titreşimini sönümlemek için alüminyum boru ile esnek kauçuk hortumun birleşiminden oluşur; sıvı hattı (kondenserden genleşme valfine) ise ince alüminyum borudur. Genleşme valfi, yangın duvarında basıncı aniden düşürür; soğuyan sıvı evaporatörde buharlaşır. Düşük basınçlı emiş hattı da alüminyum boru ve kalın kauçuk hortumun birleşiminden oluşur; gazı kompresöre geri taşır. Mavi başlık düşük, kırmızı başlık yüksek basınç servis portudur.",
       "belirtiler": [
         "Klima zamanla soğutmayı kaybediyor (gaz sızıntısı)",
         "Boru bağlantılarında yağlı, tozu çeken lekeler",

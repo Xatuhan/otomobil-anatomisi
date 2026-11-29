@@ -7,7 +7,7 @@
       "gorev": "Aracın ağırlığını taşır, yoldaki küçük darbeleri sönümler ve motorun, frenin ve direksiyonun kuvvetini yola aktarır. Diş kanalları ıslak zeminde suyu temas yüzeyinin dışına atar.",
       "nasil": "Lastik, içindeki basınçlı havayla şeklini korur; yükü aslında hava taşır. Kauçuk sırt yolla sürtünme kurar, altındaki çelik kuşaklar sırtı düz tutar, yanaklardaki kord katları ise esneyerek konfor sağlar. 205/55 R16 ifadesi şunu anlatır: 205 mm kesit genişliği, yanak yüksekliği genişliğin yüzde 55'i, R radyal yapı, 16 inç jant çapı.",
       "belirtiler": [
-        "Sırtın ortası ya da kenarları tek taraflı aşınıyor (yanlış hava basıncı ya da rot ayarı bozukluğu)",
+        "Sırtın ortası, her iki kenarı ya da tek bir kenarı aşınıyor (yanlış hava basıncı ya da rot/kamber ayarı bozukluğu)",
         "Belli bir hızda direksiyonda titreme (balans bozukluğu)",
         "Araç bir tarafa çekiyor (basınç farkı ya da rot ayarı)",
         "Yanakta kabarcık ya da çatlak: lastik içten hasar görmüş, değiştirilmeli"
@@ -44,7 +44,7 @@
     "teker-gobegi": {
       "ad": "Teker göbeği ve rulmanı",
       "kisa": "Tekerleğin bağlandığı, rulman sayesinde az sürtünmeyle dönen flanş.",
-      "gorev": "Tekerleği ve fren diskini taşır, aracın ağırlığını aksa aktarır ve tekerleğin serbestçe dönmesini sağlar. Önden çekişli araçta ön göbekler aks milinden gelen dönme kuvvetini tekerleğe iletir.",
+      "gorev": "Tekerleği ve fren diskini taşır, aracın ağırlığını aks taşıyıcısından tekerleğe aktarır ve tekerleğin serbestçe dönmesini sağlar. Önden çekişli araçta ön göbekler aks milinden gelen dönme kuvvetini tekerleğe iletir.",
       "nasil": "Göbek, içindeki çift sıralı rulmanla aks taşıyıcısına bağlanır. Rulmanın bilyeleri iç ve dış bilezik arasında yuvarlanarak sürtünmeyi en aza indirir. Modern göbeklerde ABS sensörünün okuduğu manyetik halka da rulmanın içindedir.",
       "belirtiler": [
         "Hızla artan uğultu, virajda bir yöne dönünce artıp diğerinde azalması",

@@ -5,7 +5,7 @@
       "ad": "Gövde iskeleti (monokok şasi)",
       "kisa": "Aracın tüm mekanik parçalarını taşıyan ve yolcuları çevreleyen bütünleşik çelik güvenlik kafesi.",
       "gorev": "Motoru, süspansiyonu, kabini ve dış panelleri tek bir rijit yapıda birleştirir. Çarpışma anında darbe enerjisini ön ve arka ezilme bölgelerinde (kontrollü katlanarak enerjiyi emen bölümler) sönümlerken yolcu kabinini sağlam tutar.",
-      "nasil": "Modern binek araçlar ayrı bir alt şasi çerçevesi yerine monokok (kendinden taşıyıcı) yapı kullanır. Taban sacı, orta tünel, marşpiyeller (yan eşik kirişleri), A/B/C tavan direkleri, yangın duvarı ve ön/arka şasi kolları binlerce punta kaynağıyla birleştirilir. Ön ve arka şasi kolları nispeten yumuşak çelikten katlanacak biçimde, yolcu kafesi ve B direkleri ise ultra yüksek dayanımlı sıcak şekillendirilmiş çelikten yapılır; böylece çarpışma yükü taban, marşpiyel ve tavan rayı üzerinden güvenli yollara dağıtılır.",
+      "nasil": "Modern binek araçlar ayrı bir merdiven şasi (taşıyıcı çerçeve) yerine monokok (kendinden taşıyıcı) yapı kullanır. Taban sacı, orta tünel, marşpiyeller (yan eşik kirişleri), A/B/C tavan direkleri, yangın duvarı ve ön/arka şasi kolları binlerce punta kaynağıyla birleştirilir. Ön ve arka şasi kolları nispeten yumuşak çelikten katlanacak biçimde, yolcu kafesi ve B direkleri ise ultra yüksek dayanımlı sıcak şekillendirilmiş çelikten yapılır; böylece çarpışma yükü taban, marşpiyel ve tavan rayı üzerinden güvenli yollara dağıtılır.",
       "belirtiler": [
         "Kapı, kaput veya bagaj aralıklarının bozulması ya da kapıların sürterek kapanması (şasi geometrisinde kayma)",
         "Taban altından ya da marşpiyellerden gelen paslanma ve yapısal çürüme",
@@ -97,7 +97,7 @@
     "arka-camurluk": {
       "ad": "Arka çamurluk (yan gövde paneli)",
       "kisa": "Arka kapıdan arka tampona ve C direğine uzanan, gövde iskeletine kaynaklı geniş yan panel.",
-      "gorev": "Arka tekerleği çevreler, C direğini ve arka omuz çizgisini oluşturur; sağ tarafta yakıt veya şarj dolum kapağı yuvasını barındırır.",
+      "gorev": "Arka tekerleği çevreler, C direğini ve arka omuz çizgisini oluşturur; çoğu araçta modele göre sağ veya sol tarafta yakıt ya da şarj dolum kapağı yuvasını barındırır.",
       "nasil": "Ön çamurluktan farklı olarak cıvatalı değil, gövde iskeletine punta ve lazer kaynağıyla kalıcı olarak birleştirilir. Bu nedenle arka gövdenin burulma dayanımına doğrudan katkıda bulunur. Arka tekerlek kemerinin içi, paslanma ve taş sesine karşı davlumbaz kaplaması ve koruyucu mastikle korunur.",
       "belirtiler": [
         "Arka tekerlek kemerinde kabarma veya paslanma (iç davlumbazda nem birikmesi)",
@@ -117,7 +117,7 @@
         "Alt rüzgâr saptırıcının kasis veya kaldırım sürtmesiyle yırtılması",
         "Park sensörü veya ön radar hizasının bozulması (hafif darbe sonrası)"
       ],
-      "bakim": "Alt hava girişindeki yaprak ve kalıntılar temizlenmeli, gevşeyen alt muhafaza bağlantıları sıkılmalıdır. Park sensörlü veya radarlı tamponlarda boya tamiri sensör kalınlık sınırına uygun yapılmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "bakim": "Alt hava girişindeki yaprak ve kalıntılar temizlenmeli, gevşeyen alt muhafaza bağlantıları sıkılmalıdır. Park sensörlü veya radarlı tamponlarda boya tamiri üreticinin belirttiği boya kalınlık sınırına uygun yapılmalıdır. Üreticinin bakım kitapçığı esastır.",
       "teknik": "Modern ön tamponlar görünüşte büyük tek parça olsa da metal darbe kirişini gizleyen aerodinamik bir kabuktur. Yaya koruma testlerine uygun olarak alt kenarda diz ve bacak ekleminin aşırı bükülmesini önleyen destek çıkıntıları bulunur."
     },
     "arka-tampon": {
@@ -162,7 +162,7 @@
     "radyator-izgarasi": {
       "ad": "Radyatör ızgarası",
       "kisa": "Motor bölmesinin önündeki ana hava giriş açıklığını örten kanatçıklı ön ızgara.",
-      "gorev": "Radyatör, klima kondenseri ve dizel araçlarda intercooler için gerekli soğutma havasını içeri alırken taş, kuş ve büyük cisimlerin peteklere zarar vermesini engeller.",
+      "gorev": "Radyatör, klima kondenseri ve turbo beslemeli araçlarda intercooler için gerekli soğutma havasını içeri alırken taş, kuş ve büyük cisimlerin peteklere zarar vermesini engeller.",
       "nasil": "Darbe dayanımlı sert plastikten (ABS) yatay kanatçıklarla üretilir ve ön tampona tırnaklarla kilitlenir. Bazı modern araçlarda ızgara arkasında motor kontrol ünitesince açılıp kapatılan aktif hava kapakçıkları (panjurlar) bulunur; soğutma gerekmediğinde kapanarak hava direncini düşürür ve motorun daha çabuk ısınmasını sağlar.",
       "belirtiler": [
         "Taş çarpması sonucu kırık kanatçık veya gevşemiş ızgara çerçevesi",
@@ -189,7 +189,7 @@
       "ad": "Arka cam",
       "kisa": "Arka görüşü sağlayan, üzerinde elektrikli buz ve buğu çözücü rezistans hatları bulunan temperli cam.",
       "gorev": "İç dikiz aynasından arka trafiği izlemeyi sağlar, kabinin arka yalıtımını tamamlar ve soğuk/nemli havalarda buğu ile kırağıyı hızla eritir.",
-      "nasil": "Temperli (ısıl işlemle güçlendirilmiş) güvenlik camından üretilir: yüksek sıcaklığa ısıtılıp hızla soğutulduğundan darbe dayanımı normal camın yaklaşık dört-beş katıdır ve kırıldığında keskin hançerler yerine küçük, künt taneciklere ayrılır. İç yüzeyine pişirilmiş ince gümüş-seramik iletken şeritlerden 12 V akım geçirilerek cam ısıtılır.",
+      "nasil": "Temperli (ısıl işlemle güçlendirilmiş) güvenlik camından üretilir: yüksek sıcaklığa ısıtılıp hızla soğutulduğundan darbe dayanımı normal camın yaklaşık dört-beş katıdır ve kırıldığında keskin hançerler yerine küçük, künt taneciklere ayrılır. İç yüzeyine pişirilmiş ince gümüş-seramik iletken şeritlere 12 V gerilim uygulanıp akım geçirilerek cam ısıtılır.",
       "belirtiler": [
         "Buğu çözme düğmesine basıldığında bazı yatay çizgilerin buğuyu çözmemesi (kopuk rezistans hattı)",
         "Rezistansın hiç çalışmaması (sigorta, röle veya cam soketi kopukluğu)",
@@ -255,7 +255,7 @@
     },
     "yakit-kapagi": {
       "ad": "Yakıt / şarj kapağı",
-      "kisa": "Sağ arka çamurlukta yer alan, yakıt dolum ağzını veya elektrikli araçlarda şarj soketini örten dış kapak.",
+      "kisa": "Genellikle arka çamurlukların birinde (bazı elektrikli araçlarda ön çamurlukta veya ön bölümde) yer alan, yakıt dolum ağzını veya elektrikli araçlarda şarj soketini örten dış kapak.",
       "gorev": "Dolum ağzını veya yüksek gerilimli şarj soketini su, toz, çamur ve yetkisiz erişimden korur; kapalıyken kaporta yüzeyiyle hemzemin kalarak hava akışını bozmaz.",
       "nasil": "Menteşeli dış kapak merkezi kilit sistemiyle birlikte kilitlenir; kilit açıkken üzerine hafifçe bastırarak (bas-aç mekanizması) veya kabin içi açma koluyla açılır. İçten yanmalı araçlarda kapağın altında vidalı yakıt depo kapağı (ve LPG'li araçlarda kimi zaman LPG dolum ağzı) yer alır. Elektrikli (EV) araçlarda aynı kapak şarj kapağı olarak görev yapar ve altında Tip 2 / CCS şarj soketi ile koruyucu lastik kapaklar bulunur.",
       "belirtiler": [

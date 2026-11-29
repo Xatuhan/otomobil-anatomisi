@@ -81,7 +81,7 @@
         "Fiş çevresinde yanık, erimiş plastik ya da koku"
       ],
       "bakim": "Fişi yalnızca eğitimli teknisyen çıkarır; çıkardıktan sonra kondansatörlerin boşalması için üreticinin belirttiği süre (tipik olarak birkaç dakika) beklenir. Yüksek gerilim parçasına dokunmadan önce yalıtım eldiveni ve gerilim yokluğunu ölçen aygıt kullanılır. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Fişte genellikle kilitleme kolu, HVIL denilen ayrı bir denetim devresi vardır. Fiş çıkarılırsa ya da yarım takılırsa HVIL devresi açılır ve kontaktörler kapanmaz. Çarpışmada pirotekniğe bağlı bazı sistemler de bu bağlantıyı kendiliğinden keser."
+      "teknik": "Fişte genellikle kilitleme kolu ve buna bağlı, HVIL (yüksek gerilim kilit devresi) denilen ayrı bir denetim devresi vardır. Fiş çıkarılırsa ya da yarım takılırsa HVIL devresi açılır ve kontaktörler kapanmaz. Çarpışmada ise bazı araçlarda piroteknik sigorta (küçük patlayıcı kapsüllü kesici) ana yüksek gerilim hattını kendiliğinden keser."
     },
     "elektrik-motoru": {
       "ad": "Elektrik motoru (PMSM)",
@@ -101,7 +101,7 @@
       "ad": "İnvertör (evirici)",
       "kisa": "Bataryadaki doğru akımı motor için üç fazlı alternatif akıma çeviren güç elektroniği ünitesi.",
       "gorev": "Gaz pedalının isteğine göre motora giden akımın frekansını ve şiddetini ayarlar. Yavaşlamada ise motorun ürettiği alternatif akımı bataryaya doğru akıma çevirir (geri kazanım).",
-      "nasil": "İçinde güç yarı iletkenleri (IGBT ya da silisyum karbür MOSFET) vardır. Bu anahtarlar saniyede binlerce kez açılıp kapanarak bataryanın doğru akımını üç fazlı alternatif akıma çevirir. Anahtarlama genişliği oranı değişince motor gücü ve hızı değişir. Güç elektroniği ısındığı için sıvı soğutmalıdır; DA (doğru akım) ve AA (alternatif akım) arasındaki dönüşüm iki yönlüdür.",
+      "nasil": "İçinde güç yarı iletkenleri (IGBT ya da silisyum karbür MOSFET) vardır. Bu anahtarlar saniyede binlerce kez açılıp kapanarak bataryanın doğru akımını üç fazlı alternatif akıma çevirir. Anahtarlama zamanlaması ve darbe genişliği ayarlanarak motora giden akımın frekansı ve şiddeti, dolayısıyla motorun hızı ve gücü değiştirilir. Güç elektroniği ısındığı için sıvı soğutmalıdır; DA (doğru akım) ve AA (alternatif akım) arasındaki dönüşüm iki yönlüdür.",
       "belirtiler": [
         "Güç kaybı, aracın düşük güç moduna girmesi",
         "Isı ya da invertör uyarısı",
@@ -153,7 +153,7 @@
         "Şarj sırasında anormal ses ya da yanık kokusu"
       ],
       "bakim": "Kullanıcı bakımı yoktur; şarj kablosu ve soket temiz tutulmalı, hasarlı kablo kullanılmamalıdır. Evde şarj için tesisat ve sigorta uygunluğu bir elektrik teknisyenine kontrol ettirilmelidir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Verim tipik olarak yüzde 90–95 civarındadır. Güç kaybı ısıya dönüşür; bu yüzden aynı kWh için AA şarj istasyon gücünden biraz daha fazla enerji çeker. Bazı araçlar çift yönlü OBC ile aracın bataryasından eve elektrik verebilir (V2H)."
+      "teknik": "Verim tipik olarak yüzde 90–95 civarındadır. Güç kaybı ısıya dönüşür; bu yüzden bataryaya depolanan aynı miktardaki enerji (kWh) için AA şarj istasyonundan biraz daha fazla elektrik çekilir. Bazı araçlar çift yönlü OBC ile aracın bataryasından eve elektrik verebilir (V2H)."
     },
     "dc-dc-donusturucu": {
       "ad": "DC-DC dönüştürücü",
@@ -186,7 +186,7 @@
     "yuksek-gerilim-kablolari": {
       "ad": "Yüksek gerilim kabloları",
       "kisa": "Bataryayı, invertörü, motoru ve şarj cihazını birbirine bağlayan turuncu renkli, kalın ve yalıtımlı kablolar.",
-      "gorev": "Yüksek gerilimli elektriği paketten motora, şarj cihazına, DC-DC dönüştürücüye ve klima kompresörüne taşır. Turuncu renk, kabloya yüksek gerilim olduğunu gösterir.",
+      "gorev": "Yüksek gerilimli elektriği paketten motora, şarj cihazına, DC-DC dönüştürücüye ve klima kompresörüne taşır. Turuncu renk, kabloda yüksek gerilim olduğunu gösterir.",
       "nasil": "Kablolar kalın bakır iletkeni, çok katlı yalıtımı ve çoğu zaman örgülü metal ekranı olan özel kablolardır; ekran elektromanyetik gürültüyü tutar ve yalıtım kaçaklarında koruma sağlar. Güç dağıtım kutusu, sigortaları ve bağlantı baralarını barındırır; kabloların köküdür. Kablolar şasi boyunca bağlantı kelepçeleriyle gövdeye yalıtımlı olarak tutturulur. Fişler su geçirmez ve kilitli tiptedir.",
       "belirtiler": [
         "Yalıtım hatası ya da yüksek gerilim uyarısı",
@@ -201,7 +201,7 @@
       "system": "klima",
       "ad": "Elektrikli klima kompresörü",
       "kisa": "Klima gazını sıkıştıran, motoru yüksek gerilimle çalışan kompresör. Motor kayışına bağlı değildir.",
-      "gorev": "Klima çevriminde soğutucu akışkanı sıkıştırarak yüksek basınçlı ve sıcak hale getirir. Böylece kabinin soğutulmasını ve ısı pompalı sistemlerde ısıtılmasını sağlar. Motor kapalıyken de çalışabildiği için araç dururken kabin ısıtılıp soğutulabilir.",
+      "gorev": "Klima çevriminde soğutucu akışkanı sıkıştırarak yüksek basınçlı ve sıcak hale getirir. Böylece kabinin soğutulmasını ve ısı pompalı sistemlerde ısıtılmasını sağlar. Çekiş motorundan bağımsız çalıştığı için araç park halindeyken de kabin ısıtılıp soğutulabilir.",
       "nasil": "Kompresör, içindeki spiral (scroll) mekanizmayı elektrik motoruyla döndürür. Motor sürücüsü kompresörün üzerindedir ve yüksek gerilimden beslenir. Soğutucu akışkan (çoğunlukla R1234yf) düşük basınçlı buhar halinde girer, sıkıştırılıp sıcak ve yüksek basınçlı çıkar. Devir istenen soğutmaya göre ayarlanır; bu yüzden yalnızca gerektiği kadar enerji harcar.",
       "belirtiler": [
         "Klima soğutmuyor ya da yeterince ısıtmıyor",
@@ -240,7 +240,7 @@
         "Eşanjör çevresinde sıvı ya da gaz kaçağı"
       ],
       "bakim": "Bakım gerektirmez; sıvı ve gaz devresi bağlantıları servis sırasında kontrol edilir. Klima gazı ile soğutma sıvısı karışmamalı, sızıntıda araç sürülmemelidir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Çalışma gücü tipik olarak birkaç kW'tır. Batarya sıcaklık sensörlerinden gelen bilgiyle araç kontrol ünitesi genleşme valfini açar. Isı pompalı sistemlerde chiller, atık ısıyı kabin ısıtmasında kullanmak için de yön değiştirebilir."
+      "teknik": "Çalışma gücü tipik olarak birkaç kW'tır. Batarya sıcaklık sensörlerinden gelen bilgiyle araç kontrol ünitesi genleşme valfini açar. Isı pompalı sistemlerde valfler aracılığıyla chiller, atık ısıyı kabin ısıtmasında kullanmak için de devreye alınabilir."
     },
     "elektrikli-su-pompasi": {
       "system": "sogutma",

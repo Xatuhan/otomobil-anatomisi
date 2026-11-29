@@ -45,7 +45,7 @@
     },
     "aks-mili": {
       "ad": "Aks mili (homokinetik mafsallı)",
-      "kisa": "Diferansiyelden çıkan dönme kuvvetini ön tekerlek göbeklerine ileten iki adet yarım mil ve uçlarındaki esnek mafsallardır. Elektrikli dahil tüm araç türlerinde bulunur.",
+      "kisa": "Önden çekişli bu araçta diferansiyelden çıkan dönme kuvvetini ön tekerlek göbeklerine ileten iki adet yarım mil ve uçlarındaki esnek mafsallardır. Elektrikli araçlar dahil modern binek araçların çoğunda (sabit dingilli veya tekerlek içi motorlu modeller hariç) çekiş tekerleklerinde benzer aks milleri bulunur.",
       "gorev": "Tekerlek süspansiyonla yukarı-aşağı hareket ederken ve direksiyonla sağa-sola dönerken dönme hareketini hız dalgalanması olmadan, kesintisiz ve sarsıntısız biçimde tekerleğe aktarır.",
       "nasil": "Her aks milinin iki ucunda homokinetik (sabit hızlı) mafsal bulunur: tekerlek tarafındaki bilyalı dış mafsal direksiyonun yaklaşık 45°'ye varan büyük dönüş açılarını karşılar; şanzıman tarafındaki üç ayaklı (tripod) iç mafsal ise süspansiyon inip kalkarken milin uzunluğunun birkaç santimetre uzayıp kısalmasına izin verir. Her iki mafsalın üzeri özel gres yağıyla dolu akordeon biçimli kauçuk körüklerle kaplıdır. Körük yırtılırsa gres dışarı savrulur, içeri giren su ve kum mafsalı kısa sürede aşındırır.",
       "belirtiler": [
@@ -55,7 +55,7 @@
         "Kalkışta ya da geri viteste tek bir metalik klik sesi (mafsal ya da göbek yivi boşluğu)"
       ],
       "bakim": "Her periyodik bakımda ve lastik değişiminde kauçuk körükler çatlak, yırtık ve kelepçe gevşekliği açısından kontrol edilmelidir. Körük yırtıldığı erken fark edilip değiştirilirse mafsal kurtarılabilir; geç kalınırsa aks mafsalı ya da komple aks mili yenilenir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Önden çekişli araçlarda diferansiyel genellikle aracın tam ortasında olmadığından sağ ve sol aks milleri farklı uzunluktadır; uzun tarafta tork yönlendirmesini (ani hızlanmada direksiyonun bir yana çekmesini) azaltmak için ara destek rulmanlı iki parçalı mil kullanılabilir. Elektrikli araçlarda aks milleri tek kademeli redüktörün içindeki diferansiyelden ön tekerleklere bağlanır."
+      "teknik": "Önden çekişli araçlarda diferansiyel genellikle aracın tam ortasında olmadığından sağ ve sol aks milleri farklı uzunluktadır; uzun tarafta tork yönlendirmesini (ani hızlanmada direksiyonun bir yana çekmesini) azaltmak için ara destek rulmanlı iki parçalı mil kullanılabilir. Elektrikli araçlarda aks milleri, çekiş düzenine göre (önden çekişli, arkadan itişli veya dört çeker) ilgili akstaki tek kademeli redüktörün içindeki diferansiyelden tekerleklere bağlanır."
     },
     "vites-halatlari": {
       "ad": "Vites halatları",

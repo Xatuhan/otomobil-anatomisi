@@ -130,7 +130,7 @@
       "ad": "Gaz kelebeği",
       "kisa": "Benzinli motorda emme manifolduna giren hava miktarını ayarlayan döner kapakçıklı valftir. Motorun gücünü doğrudan belirler.",
       "gorev": "Sürücünün gaz pedalına basma oranına göre motora giren hava akışını kısar ya da açar. Motor kontrol ünitesi bu hava miktarına karşılık gelen yakıtı enjektörlerden püskürterek istenen gücü üretir.",
-      "nasil": "Alüminyum bir boğazın içinde ekseni etrafında dönen dairesel bir kelebek plakası bulunur. Modern elektronik gaz kelebeğinde (telsiz gaz sistemi) pedal ile kelebek arasında mekanik tel yoktur; pedal sensörünün bilgisini okuyan motor kontrol ünitesi, gövdeye bağlı küçük bir elektrik motoruyla plakayı hassas açıda döndürür. Aynı sistem rölanti devrini ve hız sabitleyiciyi de yönetir.",
+      "nasil": "Alüminyum bir boğazın içinde ekseni etrafında dönen dairesel bir kelebek plakası bulunur. Modern elektronik gaz kelebeğinde pedal ile kelebek arasında mekanik tel yoktur; pedal sensörünün bilgisini okuyan motor kontrol ünitesi, gövdeye bağlı küçük bir elektrik motoruyla plakayı hassas açıda döndürür. Aynı sistem rölanti devrini ve hız sabitleyiciyi de yönetir.",
       "belirtiler": [
         "Rölanti devrinde dalgalanma, ışıklarda dururken motorun stop etmesi (boğazda kurum birikimi)",
         "Gaz pedalına basınca geç tepki verme ya da tekleme",
@@ -152,7 +152,7 @@
         "Hava akış sensörü kirli ya da kaçak hava alıyorsa motor arıza lambası"
       ],
       "bakim": "Kutu içindeki hava filtresi elemanı tipik olarak her 15.000–30.000 km'de ya da yılda bir (tozlu ortamlarda daha sık) yenilenir. Değişim sırasında kutu içi silinmeli, emiş kanalı kelepçeleri ve körükleri çatlak açısından incelenmelidir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Kuru tip kıvrımlı kâğıt filtreler birkaç mikron (milimetrenin binde biri) büyüklüğündeki tozların yüzde 99'undan fazlasını tutar. Emiş kanalı üzerine genellikle motora giren havanın kütlesini ve sıcaklığını ölçen sensör (MAF veya IAT) yerleştirilir; bu sensörden sonra oluşacak herhangi bir hava kaçağı yakıt hesabını bozar."
+      "teknik": "Kuru tip kıvrımlı kâğıt filtreler birkaç mikron (milimetrenin binde biri) büyüklüğündeki tozların yüzde 99'undan fazlasını tutar. Emiş kanalı üzerine genellikle motora giren havanın kütlesini ölçen hava akış sensörü (MAF) ve/veya sıcaklığını ölçen emme havası sıcaklık sensörü (IAT) yerleştirilir; MAF sensöründen sonra oluşacak bir hava kaçağı motora ölçülmemiş hava girmesine yol açarak yakıt hesabını bozar."
     },
     "egzoz-manifoldu": {
       "ad": "Egzoz manifoldu",

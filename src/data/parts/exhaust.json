@@ -14,7 +14,7 @@
         "Emisyon muayenesinden geçemiyor"
       ],
       "bakim": "Düzenli bakımı yoktur; ömrü motorun sağlıklı yanma yapmasına bağlıdır. Yağ yakan motor, yanmamış yakıt gönderen ateşleme arızası ya da kurşunlu yakıt katalizörü kısa sürede bozar. Yakıt deposu boşalana kadar kullanmak ve arızalı bujiyle uzun süre sürmekten kaçının. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Seramik petek tipik olarak inç kare başına 400–600 hücre taşır. Tipik çalışma sıcaklığı 400–800 °C, aşırı ısındığında (yaklaşık 950 °C üzeri) seramik erir. Katalizör motor çalıştıktan sonra ısınana kadar verimsizdir; bu yüzden soğuk çalıştırma emisyonu yüksektir. LPG'li araçta aynı katalizör kullanılır."
+      "teknik": "Seramik petek tipik olarak inç kare başına 400–600 hücre taşır. Tipik çalışma sıcaklığı 400–800 °C'dir; aşırı ısındığında (yaklaşık 950 °C üzeri) katalitik kaplama zarar görür, daha yüksek sıcaklıklarda seramik eriyebilir. Katalizör motor çalıştıktan sonra ısınana kadar verimsizdir; bu yüzden soğuk çalıştırma emisyonu yüksektir. LPG'li araçta aynı katalizör kullanılır."
     },
     "lambda-sondasi": {
       "ad": "Lambda sondası (oksijen sensörü)",
@@ -28,14 +28,14 @@
         "Egzozdan siyah duman ya da yakıt kokusu geliyor",
         "Emisyon değerleri yüksek"
       ],
-      "bakim": "Sondalar zamanla yaşlanır ve yavaşlar; üretici tarafından belirtilen aralıkta ya da arıza kodu görüldüğünde yenilenir. Sökerken dişine uygun anahtar kullanılır, takarken sonda dişine yağlı olmayan, üreticinin önerdiği yüksek ısı yağlayıcısı sürülür. Kabloya ve konektöre su ve yağ kaçmamalıdır. Üreticinin bakım kitapçığı esastır.",
+      "bakim": "Sondalar zamanla yaşlanır ve yavaşlar; üretici tarafından belirtilen aralıkta ya da arıza kodu görüldüğünde yenilenir. Sökerken sondaya uygun anahtar kullanılır, takarken sonda dişine yağ ve silikon içermeyen, üreticinin önerdiği yüksek ısıya dayanıklı tutukluk önleyici macun sürülür. Kabloya ve konektöre su ve yağ kaçmamalıdır. Üreticinin bakım kitapçığı esastır.",
       "teknik": "Zirkonya (zirkonyum dioksit) tipi sondalar yaklaşık 300 °C üzerinde çalışır. İdeal karışımın lambda değeri 1'dir (benzin için yaklaşık 14,7 kg hava/1 kg yakıt). Geniş bantlı sondalar lambda değerini sürekli ölçer; basit sondalar yalnızca zengin/fakir bilgisi verir. Benzinli motorlarda ve çoğu dizel motorda da bulunur."
     },
     "egzoz-hatti": {
       "ad": "Egzoz hattı",
       "kisa": "Egzoz gazını motordan aracın arkasına taşıyan boru takımı. Taban altından, orta tünelin altından geçer; esnek bir bağlantı ve kauçuk askılarla gövdeye asılıdır.",
       "gorev": "Sıcak ve zehirli egzoz gazını yolcu bölümünden uzakta, arkada atmosfere bırakır. Katalizör ve susturucuları bir araya getirir.",
-      "nasil": "Boru, manifold ve katalizör çıkışından başlayıp taban altı boyunca uzanır. Motor sarsıldığında hat kırılmasın diye başlangıcında örgülü, körüklü esnek bir bağlantı bulunur. Hat, kauçuk askılarla gövdeye asılıdır; askılar hem titreşimi emer hem de hattı ısıdan ve darbeden korur. Dizel araçlarda bu hattın düz bölümüne (orta tünel altında) SCR katalizörü yerleşir.",
+      "nasil": "Boru, manifold ve katalizör çıkışından başlayıp taban altı boyunca uzanır. Motor sarsıldığında hat kırılmasın diye başlangıcında örgülü, körüklü esnek bir bağlantı bulunur. Hat, kauçuk askılarla gövdeye asılıdır; askılar titreşimi emer ve hattı esnek tutarak darbelere karşı korur. Modern dizel araçlarda bu hattın düz bölümüne (orta tünel altında) ya da motor yakınına egzoz gazındaki azot oksitleri azaltan SCR (Seçici Katalitik İndirgeme) katalizörü yerleşebilir.",
       "belirtiler": [
         "Motorun yanından ya da altından patlama, tıkırtı ya da kaçak sesi geliyor",
         "Egzoz sesi ansızın yükseldi (delinme ya da kopma)",

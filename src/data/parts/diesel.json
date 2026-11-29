@@ -13,7 +13,7 @@
         "Yakıtta su ya da kirlilik sonrası pompadan metalik ses ve metal talaşı"
       ],
       "bakim": "Yakıt filtresi aralıklarında değiştirilmeli ve kaliteli yakıt kullanılmalıdır; pompa yakıtın kendisiyle yağlanır, kirli ya da sulu yakıt pompayı çabuk bozar. Pompa onarılırken enjektör ve rail de kontrol edilmelidir, çünkü pompadan kopan metal parçacıkları tüm hatta yayılır. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Tipik çalışma basıncı 1.600–2.500 bar aralığındadır, bazı yeni sistemler daha yüksektir. Pompa silindir başına yakıt dozajını değil yalnızca rail basıncını belirler; dozaj enjektörlerin açık kalma süresiyle yapılır. Bu yapıda yakıt basıncı ile püskürtme zamanı birbirinden bağımsızdır; eski pompa-enjektör sistemlerinden farkı budur."
+      "teknik": "Azami çalışma basıncı tipik olarak 1.600–2.500 bar aralığındadır, bazı yeni sistemler daha yüksektir. Pompa silindir başına yakıt dozajını değil yalnızca rail basıncını belirler; dozaj enjektörlerin açık kalma süresiyle yapılır. Bu yapıda yakıt basıncı ile püskürtme zamanı birbirinden bağımsızdır; eski pompa-enjektör sistemlerinden farkı budur."
     },
     "common-rail": {
       "ad": "Common rail (ortak yakıt borusu)",
@@ -60,7 +60,7 @@
       "ad": "Turboşarj",
       "kisa": "Egzoz gazının enerjisiyle dönen bir çark, motora basınçlı hava basar ve aynı hacimden çok daha fazla güç çıkarır.",
       "gorev": "Motora normalden daha yoğun hava gönderir; daha çok hava daha çok yakıtın yanması demektir. Böylece küçük hacimli bir dizel motor, büyük bir motorun gücünü ve çekişini verir.",
-      "nasil": "Turboşarjın iki çarkı tek milin iki ucundadır. Egzoz gazı türbin çarkını döndürür, aynı milin diğer ucundaki kompresör çarkı dışarıdan emdiği havayı sıkıştırıp ara soğutucuya gönderir. Yüksek devirlerde basıncın fazla çıkmaması için değişken kanatlı türbin ya da atık kapak kullanılır. Mil, motor yağıyla yağlanıp soğutulan kaygan yataklar üzerinde dakikada yüz binlerce devirle döner.",
+      "nasil": "Turboşarjın iki çarkı tek milin iki ucundadır. Egzoz gazı türbin çarkını döndürür, aynı milin diğer ucundaki kompresör çarkı dışarıdan emdiği havayı sıkıştırıp ara soğutucuya gönderir. Yüksek devirlerde basıncın fazla çıkmaması için değişken kanatlı türbin ya da egzoz baypas valfi (wastegate) kullanılır. Mil, motor yağıyla yağlanıp soğutulan kaymalı yataklar üzerinde dakikada yüz binlerce devirle döner.",
       "belirtiler": [
         "Güç kaybı, ivmelenmede gecikme (turbo gecikmesi artar)",
         "Mavi ya da gri duman, yağ tüketiminde artış (yağ kaçıyor)",
@@ -81,7 +81,7 @@
         "Gaz verirken hortumlardan hava kaçağı ıslığı",
         "Yakıt tüketiminde artış"
       ],
-      "bakim": "Hortum kelepçeleri ve bağlantılar periyodik olarak kontrol edilmeli; radyatör kanatçıkları böcek ve çamurdan temizlenmeli. Kaçak ya da yağ birikimi varsa iç kısım yıkanmalıdır. Üreticinin bakım kitapçığı esastır.",
+      "bakim": "Hortum kelepçeleri ve bağlantılar periyodik olarak kontrol edilmeli; radyatör kanatçıkları böcek ve çamurdan temizlenmeli. Yağ birikimi varsa sökülüp iç kısım yıkanmalı ve tamamen kurutulmalı; kaçak varsa onarılmalı ya da değiştirilmelidir. Üreticinin bakım kitapçığı esastır.",
       "teknik": "Soğutma, giren havanın sıcaklığını tipik olarak 30–60 °C kadar düşürür. Hava sıcaklığı 10 °C düştüğünde yoğunluğu yaklaşık yüzde 3 artar. Basınç kaybı küçük tutulur; fazla basınç düşüşü turbonun verimini azaltır."
     },
     "egr-valfi": {
@@ -124,7 +124,7 @@
         "Turbo aktüatörü çalışmıyor, güç kaybı"
       ],
       "bakim": "Düzenli bakım gerektirmez; yağ değişim aralıklarına uyulması ömrünü uzatır. Fren pedalı sertleştiğinde araç kullanılmamalı, fren sistemi mutlaka kontrol ettirilmelidir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Tipik pompalar servo vakumunu birkaç saniyede yaklaşık 0,7–0,8 bar'a (atmosfer basıncının altında) çeker. Vakum kesilirse fren hidroliği çalışmaya devam eder, fakat pedal kuvveti ciddi biçimde artar. Bazı araçlarda aynı iş küçük bir elektrikli vakum pompasıyla yapılır."
+      "teknik": "Tipik pompalar servo basıncını birkaç saniyede atmosfer basıncının yaklaşık 0,7–0,8 bar altına (-0,7 ile -0,8 bar gösterge basıncına) çeker. Vakum kesilirse fren hidroliği çalışmaya devam eder, fakat pedal kuvveti ciddi biçimde artar. Bazı araçlarda aynı iş küçük bir elektrikli vakum pompasıyla yapılır."
     },
     "dizel-yakit-filtresi": {
       "ad": "Dizel yakıt filtresi",
@@ -159,7 +159,7 @@
       "ad": "Dizel partikül filtresi (DPF)",
       "kisa": "Egzozdaki kurum parçacıklarını tutan, dolunca kendini yakarak temizleyen seramik filtre.",
       "gorev": "Dizel yanmasından çıkan çok ince kurum (partikül) parçacıklarının büyük bölümünü tutarak havaya karışmasını önler. Kurum dolunca filtre bir süre çok yüksek sıcaklıkta çalıştırılıp içindeki birikim yakılır.",
-      "nasil": "Filtre, kanalları dönüşümlü olarak tıkalı seramik bir petektir; gaz duvardan geçmek zorunda kalır ve kurum duvarda birikir. Filtrenin önü ve arkasındaki fark basınç hatları doluluğu ölçer. Kontrol ünitesi dolulukta rejenerasyon başlatır: son püskürtmelerle egzoz sıcaklığı yaklaşık 550–650 °C'ye çıkarılır ve kurum karbondioksite dönüşür. Yanmayan çok az miktar kül ise zamanla birikir.",
+      "nasil": "Filtre, kanalları dönüşümlü olarak tıkalı seramik bir petektir; gaz duvardan geçmek zorunda kalır ve kurum duvarda birikir. Filtrenin önü ve arkasındaki basınç hatlarına bağlı fark basınç sensörü doluluğu ölçer. Kontrol ünitesi dolulukta rejenerasyon başlatır: son püskürtmelerle egzoz sıcaklığı yaklaşık 550–650 °C'ye çıkarılır ve kurum karbondioksite dönüşür. Yanmayan çok az miktar kül ise zamanla birikir.",
       "belirtiler": [
         "DPF uyarı lambası yanıyor ya da güç azaltma (limp) moduna giriliyor",
         "Rejenerasyon sırasında rölanti yükseliyor, yakıt tüketimi artıyor",
@@ -212,7 +212,7 @@
         "Egzozdan keskin amonyak kokusu"
       ],
       "bakim": "Düzenli bakım gerektirmez. Püskürtme ucu zamanla kristalleşebilir; temizlik ya da değişim yetkili serviste yapılmalı, standart dışı sıvı kullanılmamalıdır. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Üre sıcak egzozda önce su kaybedip isosiyanik aside, sonra amonyağa dönüşür; bu nedenle enjektör ile katalizör arasında yeterli uzunlukta düz boru bulunur. Düşük egzoz sıcaklığında (tipik olarak yaklaşık 180 °C altı) üre birikinti yapacağından dozaj durdurulur.",
+      "teknik": "Üre sıcak egzozda önce amonyak ve izosiyanik aside ayrışır, ardından izosiyanik asit suyla tepkimeye girerek ek amonyak ve karbondioksite dönüşür; bu nedenle enjektör ile katalizör arasında yeterli uzunlukta düz boru bulunur. Düşük egzoz sıcaklığında (tipik olarak yaklaşık 180 °C altı) üre birikinti yapacağından dozaj durdurulur.",
       "system": "egzoz"
     },
     "nox-sensoru": {

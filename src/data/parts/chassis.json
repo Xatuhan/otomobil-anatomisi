@@ -30,7 +30,7 @@
     },
     "on-salincak": {
       "ad": "Ön alt salıncak",
-      "kisa": "Tekerlek grubunu alt şasiye bağlayan, tekerleğin yalnızca yukarı-aşağı hareket etmesine izin veren L biçimli taşıyıcı koldur.",
+      "kisa": "Tekerlek grubunu alt şasiye bağlayan, süspansiyonun yukarı-aşağı salınımını yönlendiren (çoğunlukla L ya da A biçimli) taşıyıcı koldur.",
       "gorev": "Frenleme, hızlanma ve viraj sırasında lastikten gelen öne-arkaya ve yanal kuvvetleri alt şasiye iletir. Tekerleğin iz genişliğini ve kamber (tekerin düşey eğimi) açısını belirlenen sınırlar içinde tutar.",
       "nasil": "İç tarafta alt şasiye iki kauçuk-metal burçla menteşelenir; dış uçta ise rotil aracılığıyla aks taşıyıcının altına bağlanır. Arka burç genellikle daha büyük ve esnektir; bu sayede yoldaki keskin darbeleri geriye doğru hafifçe esneyerek yumuşatır.",
       "belirtiler": [
@@ -45,7 +45,7 @@
     "rotil": {
       "ad": "Rotil (alt küresel mafsal)",
       "kisa": "Salıncak ile aks taşıyıcıyı birleştiren, tekerleğin hem aşağı-yukarı esnemesine hem de direksiyonla sağa-sola dönmesine izin veren küresel eklemdir.",
-      "gorev": "Alt salıncakla aks taşıyıcı arasında yük taşırken iki eksenli serbest hareket sağlar. McPherson süspansiyonun alt dönüş merkezini oluşturur.",
+      "gorev": "Alt salıncakla aks taşıyıcı arasında yük taşırken çok yönlü (üç eksenli) dönme hareketi sağlar. McPherson süspansiyonun alt dönüş merkezini oluşturur.",
       "nasil": "Çelik bir küre başlı saplama, düşük sürtünmeli polimer yatak içinde yağlı olarak döner. Dışındaki kauçuk körük gresi içeride, su ve çamuru dışarıda tutar. Körük yırtıldığında içeri giren toz mafsalı hızla aşındırır.",
       "belirtiler": [
         "Kasislerden ve parke taşından geçerken ön tekerlekten tıkırtı",
@@ -107,7 +107,7 @@
         "Bozuk yolda arkadan tıkırtı (alt-üst burç boşluğu)"
       ],
       "bakim": "Her bakımda yağ kaçağı, toz kılıfı ve bağlantı burçları kontrol edilir. Tipik ömrü kullanım koşullarına göre 80.000–120.000 km civarındadır; performans farkı oluşmaması için daima sağ ve sol çift olarak değiştirilir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Çift borulu (twin-tube) ya da tek borulu (mono-tube) gaz destekli tipler yaygındır. İçindeki düşük basınçlı azot gazı (tipik 4–8 bar), hızlı sarsıntılarda yağın köpürmesini (kavitasyon) önleyerek sönümleme kaybını engeller."
+      "teknik": "Çift borulu (twin-tube) ya da tek borulu (mono-tube) gaz destekli tipler yaygındır. Çift borulu tiplerde düşük basınçlı (tipik 4–8 bar), tek borulu tiplerde ise yüksek basınçlı (tipik 20–30 bar) azot gazı, hızlı sarsıntılarda yağın köpürmesini (kavitasyon) önleyerek sönümleme kaybını engeller."
     },
     "arka-yay": {
       "ad": "Arka helezon yay",

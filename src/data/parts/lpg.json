@@ -21,7 +21,7 @@
       "gorev": "Gaz akışını ve emniyet işlevlerini tek gövdede toplar: dolum valfi, yüzde 80 dolum sınırlayıcı, çıkış solenoid valfi, aşırı akış valfi ve seviye sensörü. Arıza ya da kazada gazın kontrolsüz çıkmasını engeller.",
       "nasil": "Dolum sırasında şamandıralı mekanizma sıvı seviyesi yüzde 80'e ulaşınca dolum yolunu kapatır. Motor çalışırken solenoid valf elektrikle açılır, gaz sıvı fazda hatta çıkar; kontak kapanınca ya da motor durduğunda yay, valfi kapatır. Hatta bir kopma olursa aşırı akış valfi, akış ani artınca kendiliğinden kapanarak tüm gazın boşalmasını önler. Sıcaklıkla basınç tehlikeli seviyeye çıkarsa emniyet valfi ya da termal sigorta açılır.",
       "belirtiler": [
-        "Dolum yüzde 80'e gelmeden ya da hiç durmuyor",
+        "Dolum yüzde 80'e gelmeden duruyor ya da hiç durmuyor",
         "Gaz kesiliyor, araç benzine geçiyor ve gaza dönmüyor",
         "Valf çevresinde gaz kokusu ya da buz tutma",
         "Yakıt seviye göstergesi hatalı"
@@ -33,7 +33,7 @@
       "ad": "LPG dolum ağzı",
       "kisa": "Pompadaki tabancanın bağlandığı, arka tampon altında bulunan pirinç dolum rakoru.",
       "gorev": "LPG'nin tanka doldurulduğu bağlantı noktasıdır. İstasyondaki tabanca bu ağıza kilitlenerek sızdırmaz bir bağlantı kurar; gaz borudan çoklu valfe iletilir.",
-      "nasil": "Ağız bir geri dönüşsüz valf içerir; tabanca takılıp basınç uygulanınca açılır, çıkarılınca kapanır ve gazı içeride tutar. Ülkeden ülkeye farklı tabanca standartları (ör. bağlantı çapı ve diş tipi) kullanıldığından seyahatlerde adaptör gerekebilir. Dolum hortumu çoklu valfin dolum girişine kadar bakır boruyla taşınır.",
+      "nasil": "Ağız bir geri dönüşsüz valf içerir; tabanca takılıp basınç uygulanınca açılır, çıkarılınca kapanır ve gazı içeride tutar. Ülkeden ülkeye farklı tabanca standartları (ör. bağlantı çapı ve diş tipi) kullanıldığından seyahatlerde adaptör gerekebilir. LPG, dolum ağzından çoklu valfin dolum girişine kadar bakır boruyla ya da yüksek basınçlı LPG hortumuyla taşınır.",
       "belirtiler": [
         "Dolum sırasında ağız çevresinde gaz kaçağı sesi ya da buz",
         "Tabanca kilitlenmiyor, dolum başlamıyor",
@@ -83,13 +83,13 @@
         "Motor gazda çalışırken sık sık benzine geçiyor"
       ],
       "bakim": "Filtre üretici aralıklarında (tipik olarak 10.000–20.000 km civarı) değiştirilmelidir; yağlı artık ya da kirlilik varsa daha sık. Değişimden sonra bağlantılar sızdırmazlık için kontrol edilmelidir. Üreticinin bakım kitapçığı esastır.",
-      "teknik": "Filtre inceliği tipik olarak birkaç mikrometredir. Kirli filtre, enjektörlere giden gaz basıncını düşürür; bu durum kontrol ünitesi tarafından ölçülür ve karışım zenginleştirilerek telafi edilmeye çalışılır, tüketim artar."
+      "teknik": "Filtre inceliği tipik olarak birkaç mikrometredir. Kirli filtre, enjektörlere giden gaz basıncını düşürür; kontrol ünitesi bu düşüşü algılayıp enjeksiyon süresini uzatarak telafi etmeye çalışır, ancak akış yetersiz kalırsa karışım fakirleşir, tekleme ve benzine geçiş yaşanır."
     },
     "lpg-enjektor-rampasi": {
       "ad": "LPG enjektör rampası",
       "kisa": "Her silindirin emme kanalına ayrı gaz püskürten, elektronik kumandalı küçük enjektör bloğu.",
       "gorev": "Gazı silindirlerin emme kanalına sıralı olarak (her silindire ayrı, doğru zamanda) püskürtür. Sıralı gaz enjeksiyonu, karışımı silindir başına ayarlayarak güç ve temiz yanma sağlar.",
-      "nasil": "Rampa dört gaz enjektörünü bir arada taşır; her enjektörden bir hortum, emme manifoldundaki bir meme deliğine gider. LPG beyni, benzin enjektörü sinyalini dinleyerek aynı süreyi gaz enjektörlerine uygular. Böylece benzin enjektörleri devre dışı kalırken yakıt dozajı, motorun bildiği düzende gazla sağlanır.",
+      "nasil": "Rampa, silindir sayısına göre (örneğin 4 silindirli motorlarda dört) gaz enjektörünü bir arada taşır; her enjektörden bir hortum, emme manifoldundaki bir meme deliğine gider. LPG beyni, benzin enjektörü sinyalini dinleyerek yakıt haritası ve düzeltme katsayılarına göre gaz enjektörleri için uygun püskürtme süresini hesaplar. Böylece benzin enjektörleri devre dışı kalırken yakıt dozajı, motorun bildiği düzende gazla sağlanır.",
       "belirtiler": [
         "Gazda silindir tekleme, rölantide düzensizlik",
         "Gazda güç kaybı, benzine göre belirgin yakıt farkı",

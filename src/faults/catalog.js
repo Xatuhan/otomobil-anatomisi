@@ -281,7 +281,7 @@ const RAW_FAULTS = [
     variants: PETROL,
     parts: ['yakit-deposu', 'yakit-pompasi', 'benzin-enjektoru', 'buji', 'katalitik-konvertor'],
     aciklama:
-      'Depo büyük ölçüde dizel yakıtla dolduruldu. Dizel buji kıvılcımıyla iyi tutuşmaz: hatlardaki benzin bitince tekleme, koyu duman ve güç kaybı başlar, motor durur. Yanmayan yakıt katalizöre zarar verebilir. LPG modunda çalışan araç gaz kullandığı için benzine dönene kadar etkilenmez.',
+      'Depo büyük ölçüde dizel yakıtla dolduruldu. Dizel buji kıvılcımıyla iyi tutuşmaz: hatlardaki benzin bitince tekleme, koyu duman ve güç kaybı başlar, motor durur. Yanmayan yakıt katalizöre zarar verebilir. LPG ile seyir hâlindeyken araç gaz kullandığı için benzine geçene kadar etkilenmez; ancak motor durdurulup yeniden çalıştırıldığında ilk çalıştırma benzinle yapıldığı için yakıt sistemine dizel çekilir.',
     surucu:
       'Fark ettiyseniz kontağı hiç açmayın. Yolda fark ederseniz güvenli yerde durun; depo boşaltılmadan yeniden çalıştırmayın.',
     onarim: 'Deponun ve yakıt hatlarının boşaltılıp temizlenmesi, yakıt filtresi, gerekirse buji değişimi; katalizör kontrolü.',
@@ -422,7 +422,7 @@ const RAW_FAULTS = [
     aciklama:
       'Turbo mili keçeleri aşındı: türbin yeterli basınç üretmiyor ve yağ emme tarafına kaçıyor. Motor güç kaybeder (koruma modu), egzozdan mavi duman çıkar. Yük altında emmeye kaçan yağ fazlaysa dizel motor bu yağı yakıt gibi yakar ve kendi kendine devirlenir; kontak kapatmak bunu durdurmaz (kontrolsüz devirlenme).',
     surucu:
-      'Kontrolsüz devirlenmede: aracı en yüksek viteste tutup frene sonuna kadar basın ve debriyajı bırakarak motoru boğun. Kaputu açmayın, motorun yanına yaklaşmayın; araçtan uzaklaşıp 112\'yi arayın. Mavi duman ve güç kaybında yükten kaçınıp servise gidin.',
+      'Kontrolsüz devirlenmede: yalnızca manuel vitesli araçlarda en yüksek viteste frene sonuna kadar basıp debriyajı bırakarak motoru boğmayı deneyebilirsiniz; otomatik şanzımanlı araçta motor bu şekilde boğulamaz. Motor durmuyorsa ya da araç otomatikse güvenli şekilde durun, kaputu açmayın, motorun yanına yaklaşmayın; araçtan uzaklaşıp 112\'yi arayın. Mavi duman ve güç kaybında yükten kaçınıp servise gidin.',
     onarim:
       'Turbo değişimi; yağ besleme/dönüş hatları ve intercooler temizliği. Kontrolsüz devirlenme yaşandıysa motor iç aksamı (yataklar, pistonlar) kontrol edilir.',
     apply(s) {
@@ -464,7 +464,7 @@ const RAW_FAULTS = [
     parts: ['adblue-deposu', 'adblue-dozaj-unitesi', 'scr-katalizoru'],
     aciklama:
       'Azot oksitleri SCR katalizöründe azaltan üre çözeltisi (AdBlue) bitti. Euro 6 dizel otomobillerde yasal gereklilik olarak motor çalışırken durmaz ama kapatıldıktan sonra AdBlue eklenmeden yeniden çalıştırılamaz. Uyarılar genelde birkaç bin km önceden başlar.',
-    surucu: 'Motoru kapatmadan önce AdBlue doldurun (en az birkaç litre). Uyarıları erken dikkate alın.',
+    surucu: 'AdBlue temin edebileceğiniz bir yere ulaşmadan motoru kapatmayın; durup motoru kapattıktan sonra en az birkaç litre AdBlue doldurun. Uyarıları erken dikkate alın.',
     onarim: 'AdBlue doldurma; uyarı sönmezse seviye sensörü ve dozaj ünitesinin kontrolü.',
     apply(s) {
       s.adblueSeviyesi = 0;
