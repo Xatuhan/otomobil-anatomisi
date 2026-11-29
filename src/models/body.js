@@ -381,8 +381,9 @@ function buildSkeleton(S, D) {
   const light = []; // M.celik: güvenlik kafesi (A/B/C direkleri, tavan rayları, ön/arka şasi kolları, amortisör kuleleri)
 
   // 1) Ana yolcu taban sacı (alt yüz y = 0.26, EV bataryası y ≤ 0.25'in üstünde)
+  // Ön ve arka ayak bölgesi: yangın duvarından (x 0.93) arka koltuk basamağına (x -0.55) kadar.
   for (const side of [1, -1]) {
-    dark.push(S.xf(S.box(1.74, 0.012, 0.63), { p: [0.06, D.tabanY + 0.006, side * 0.435] }));
+    dark.push(S.xf(S.box(1.48, 0.012, 0.63), { p: [0.19, D.tabanY + 0.006, side * 0.435] }));
   }
   // Orta tünel (z ±0.12, tepe y = 0.36, altı egzoz için boş)
   dark.push(S.xf(S.box(1.74, 0.012, 0.24), { p: [0.06, D.tunelYukseklik - 0.006, 0] }));
@@ -390,13 +391,10 @@ function buildSkeleton(S, D) {
     dark.push(S.xf(S.box(1.74, 0.10, 0.012), { p: [0.06, D.tabanY + 0.05, side * 0.118] }));
   }
 
-  // Arka koltuk yükseltisi (kick-up: yakıt deposu ve arka torsiyon kirişi üstünden geçer)
-  dark.push(
-    S.xf(S.box(0.32, 0.014, 1.48), {
-      r: [0, 0, -0.52],
-      p: [-0.94, 0.35, 0],
-    }),
-  );
+  // Arka koltuk basamağı (heel board) ve koltuk altı yükseltilmiş taban: yakıt deposu (tepe ≈0.38),
+  // pompa modülü (≈0.42) ve torsiyon kirişi bu tabanın altında kalır; arka koltuk (alt yüz 0.43) üstüne oturur.
+  dark.push(S.xf(S.box(0.012, 0.17, 1.48), { r: [0, 0, 0.25], p: [-0.575, 0.344, 0] }));
+  dark.push(S.xf(S.box(0.47, 0.014, 1.48), { p: [-0.83, 0.428, 0] }));
   // Arka koltuk altı düz sahanlık + bagaj tabanı (stepne/LPG yuvası [-1.88, 0.34, 0] üstünde temiz çevre)
   dark.push(S.xf(S.box(0.52, 0.014, 1.42), { p: [-1.32, 0.445, 0] }));
   // Bagaj taban yan kanatları ve arka panel (stepne yuvası etrafında açık orta boşluk)
@@ -673,7 +671,8 @@ function buildRearBumper(S) {
 /** Alüminyum darbe kirişi + ezilme kutuları (ön/arka). */
 function buildCrashBeam(S, { front }) {
   const s = front ? 1 : -1;
-  const beamX = front ? 2.155 : -2.195;
+  // Kirişler tampon kabuğunun içinde kalsın (önceki değerlerde uçlar tamponu ~3 cm deliyordu).
+  const beamX = front ? 2.13 : -2.17;
   const beamY = front ? 0.44 : 0.48;
   const zRail = front ? 0.46 : 0.48;
   const railX = front ? 1.94 : -2.01;
@@ -681,8 +680,8 @@ function buildCrashBeam(S, { front }) {
   // Hafif yaylı ekstrüde alüminyum kiriş
   const parts = [];
   const nSeg = 14;
-  const halfZ = front ? 0.61 : 0.58;
-  const curveDepth = front ? 0.045 : 0.035;
+  const halfZ = front ? 0.54 : 0.52;
+  const curveDepth = front ? 0.075 : 0.06;
   const pts = [];
   for (let i = 0; i <= nSeg; i++) {
     const t = -1 + (2 * i) / nSeg;
