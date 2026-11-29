@@ -9,11 +9,15 @@ Ayrıntılı rapor: Obsidian `Otomobil\FAZ 1.md`; ertelenenler: `Otomobil\Ertele
 - Türkçe metin çapraz okuması (Hydrogen tarama + Neon hakemliği, 71 satır, elle doğrulandı).
 - Çakışma testleri: kaput, yolcu tabanı, darbe kirişleri (`tests/clearance.test.js`).
 
-## Sırada
-1. Tam görsel QA (sök/tak yönleri, patlatma, tür bazında motor bölmesi).
-2. Mobil 375 px, ekran okuyucu, Lighthouse.
-3. Arıza kataloğu parça kimlikleri için sözleşme testi.
-4. İnsan uzman içerik incelemesi (yayın öncesi zorunlu).
+## Ek olarak bitti (2026-11-29 öğleden sonra)
+- Arıza kataloğu ↔ model sözleşme testi; mobil dokunma hedefleri ≥ 40 px; sökme yönü düzeltmeleri;
+  üretim önizlemesinde CSP ihlali ve konsol hatası 0. `npm run preview` için .claude/launch.json → 4273.
+
+## Sırada (çoğu kullanıcı kararı ister)
+1. İnsan uzman içerik incelemesi (yayın öncesi zorunlu).
+2. Ekran okuyucu testi; Lighthouse (kurulu değil — kurulum onayı).
+3. Barındırma, alan adı, og:image.
+4. Ayrıntılı görsel QA (parça parça yakın inceleme).
 
 ## Tuzaklar
 - Windows'ta `aux`, `con`, `nul`, `prn` dosya adı olamaz.
