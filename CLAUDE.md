@@ -61,6 +61,15 @@ npm run build    # dist/ — ilk JS ≤ 250 KB gzip, Vite uyarısı 0
   `antigravity-delegate` skill'i üzerinden (Hydrogen: eş zamanlı rutin işler; Argon/Neon: ayrıntılı iş ve inceleme).
 - Belgeleme: Obsidian `Otomobil\FAZ N.md` + `Ertelenen Isler.md` (FAZ 1 yazıldı, 2026-11-29).
 
+## Git ve GitHub
+
+- Uzak depo: `origin` = github.com/Xatuhan/otomobil-anatomisi (gizli). İş `development` dalında yapılır.
+- `master` korumalı (kural seti `master-koruma`: PR zorunlu, zorla gönderim ve silme yok, CI geçmeli).
+  `master`'a hiçbir zaman doğrudan gönderilmez; `development → master` PR'ı ve birleştirme
+  kullanıcının açık onayıyla.
+- Yerel kancalar `.githooks/` (`git config core.hooksPath .githooks`): sır taraması + master'a push engeli.
+- CI: `.github/workflows/ci.yml` (npm ci, audit high, test, build); eylemler SHA ile sabit.
+
 ## Bağımlılık istisna günlüğü
 
 - 2026-11-28 — `three`, `vite`, `vitest`: temel araç zinciri (tasarımda onaylı).
