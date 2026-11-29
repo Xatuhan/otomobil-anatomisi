@@ -96,8 +96,10 @@ export function createViewer(canvas, { onContextLost } = {}) {
 
   const camera = new PerspectiveCamera(30, 1, 0.05, 60);
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.12;
+  // Ataletli yavaşlama kapalı: OrbitControls her fare hareketinde update() çağırıyor; yavaşlama açıkken
+  // yüksek örnekleme hızlı farelerde (500–1000 Hz) kare başına değişen sayıda azaltma uygulanıyor ve
+  // döndürme 300 fps'te bile takılarak ilerliyordu. Kapalıyken dönüş fareyi birebir izler.
+  controls.enableDamping = false;
   controls.minDistance = 0.6;
   controls.maxDistance = 16;
   controls.maxPolarAngle = Math.PI * 0.495;
