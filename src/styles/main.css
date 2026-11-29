@@ -1001,3 +1001,37 @@ input[type='checkbox'] {
   pointer-events: none;
   white-space: pre;
 }
+
+/* Dokunmatik: dar ekranda dokunma hedefleri en az ~40 px (WCAG 2.5.8 alt sınırı 24 px) */
+@media (max-width: 900px) {
+  .variants button {
+    margin: 0;
+    min-height: 44px;
+  }
+  .variants button[aria-checked='true']::after {
+    bottom: 0;
+  }
+  .modes button {
+    min-height: 44px;
+  }
+  .row {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .sys-toggle {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .search {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .tool,
+  .toolbar label {
+    min-height: 40px;
+  }
+  .choice {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
