@@ -1,17 +1,32 @@
 # Otomobil Anatomisi
 
 Bir otomobilin kaportasını, iskeletini, motorunu ve tüm aksamını etkileşimli 3D olarak anlatan,
-öğretme amaçlı bir web sitesi. Benzinli, dizel, LPG'li ve tam elektrikli güç aktarma türlerini
-kapsar.
+öğretme amaçlı bir web sitesi. Arayüz ve bütün metinler Türkçedir.
 
-- **Araç:** her parçaya tıklayın; ne işe yaradığını, nasıl çalıştığını, arıza belirtilerini ve
-  bakımını okuyun. Parçaları tek tek söküp takın, aracı katman katman parçalayın.
-- **Motor Atölyesi:** motor sehpada; pistonlar, krank, eksantrikler, supaplar tek tek sökülür,
-  dört zamanlı çevrim (ateşleme sırası 1-3-4-2) canlandırılır. Elektrikli türde elektrik motoru.
-- **Arıza Laboratuvarı:** aracın durumunu ve en fazla üç arızayı seçin; etkisini gösterge
-  panelinde, zaman damgalı olay akışında ve 3D sahnede izleyin.
+Model jenerik bir C segmenti sedandır (belirli bir marka değildir) ve dört güç aktarma türüyle
+gösterilir: **benzinli, dizel, LPG'li ve tam elektrikli**. Her türün kendine özgü bileşenleri
+(ör. dizelde common rail, kızdırma bujisi, DPF ve AdBlue; LPG'de toroidal tank, multivalf ve
+redüktör; elektriklide batarya paketi, invertör, araç üstü şarj cihazı ve turuncu yüksek gerilim
+kabloları) ayrıca modellenmiş ve anlatılmıştır.
 
-## Geliştirme
+## Özellikler
+
+- **Araç:** 90–126 parça (türe göre). Her parçaya tıklayın: ne işe yaradığı, nasıl çalıştığı,
+  arıza belirtileri, bakımı ve açılır teknik ayrıntı. Parçaları tek tek ya da takım halinde
+  söküp takın, aracı kaydırıcıyla katman katman parçalayın, kaportayı saydamlaştırın, sistemleri
+  gizleyin. Her parçanın paylaşılabilir bağlantısı vardır (`#/arac/dizel/turbosarj`).
+- **Motor Atölyesi:** motor sehpada; krank, biyeller, pistonlar, eksantrikler, supaplar ve triger
+  kayışı tek tek sökülür. Dört zamanlı çevrim (ateşleme sırası 1-3-4-2, supap bindirmesi)
+  yavaş çekimde canlandırılır; benzinde kıvılcım, dizelde sıkıştırmayla ateşleme. Elektrikli
+  türde stator, rotor ve dönen manyetik alanıyla elektrik motoru açılır.
+- **Arıza Laboratuvarı:** aracın durumunu (kapalı, kontak açık, rölanti, şehir içi, otoyol) ve en
+  fazla üç arızayı seçin; sonucu gösterge panelinde (devir, hız, hararet, uyarı lambaları), zaman
+  damgalı olay akışında ve 3D sahnede (tonlanan parçalar, kopan kayış, motor titreşimi, duman
+  rengi) izleyin. Yaklaşık 40 arıza; sonuçlar elle yazılmış senaryolardan değil, aracın
+  neden-sonuç modelinden üretilir, bu yüzden her birleşim tutarlıdır.
+- Mobil uyumlu, klavyeyle kullanılabilir, WebGL olmayan cihazda katalog ve metinler çalışır.
+
+## Başlangıç
 
 Gerekenler: Node.js 20 veya üstü.
 
@@ -23,30 +38,60 @@ npm install
 npm run dev
 ```
 
-```powershell
-npm test
-```
+Tarayıcıda `http://localhost:5173` adresini açın.
 
-```powershell
-npm run build
-```
+| Komut | Ne yapar |
+|---|---|
+| `npm run dev` | Geliştirme sunucusu (dosya değişince sayfa yenilenir) |
+| `npm test` | Bütün testler (Vitest) |
+| `npm run build` | Üretim derlemesi → `dist/` (tamamen statik) |
+| `npm run preview` | Üretim derlemesini yerelde açar |
 
-Derleme çıktısı `dist/` klasörüne yazılır ve tamamen statiktir.
+Performansı ölçmek için adrese `?perf` ekleyin (`http://localhost:5173/?perf`): sağ üstte GPU
+adı, fps, kare süresi, piksel oranı ve çizim çağrısı görünür. Hiçbir veri gönderilmez.
+
+## Proje yapısı
+
+```
+src/
+  core/        görüntüleyici, parça kayıt defteri, montaj durumu, seçim, yönlendirici, arama
+  models/      kodla modellenmiş parçalar (sistem başına bir modül) + dims.js (ortak ölçüler)
+  data/        parça metinleri (parts/*.json), atölye metinleri, sistem listesi
+  workshop/    Motor Atölyesi (çevrim kinematiği, motor ve elektrik motoru modelleri)
+  faults/      Arıza Laboratuvarı (benzetim, arıza kataloğu, gösterge paneli, sahne etkileri)
+  ui/          katalog, parça sayfası, araç bandı, ölçüm paneli
+tests/         birim, sözleşme, çakışma ve benzetim testleri
+docs/          tasarım belgesi, uygulama planı, modelleme rehberi, geliştirme notları
+```
 
 ## Mimari
 
 - Vite + sade JavaScript (ES modülleri). Çalışma zamanı bağımlılığı yalnızca `three`.
-- Parçalar kodla modellenir (`src/models/`); dış model dosyası ya da lisanslı varlık yoktur.
-- Parça metinleri `src/data/parts/*.json` içindedir; her parça kimliği bir metin kaydıyla eşleşir
-  (`tests/vehicle.contract.test.js` bunu denetler).
-- Arıza benzetimi saf JavaScript'tir (`src/faults/sim.js`), DOM ve Three.js'ten bağımsızdır ve
-  testle sınanır.
-- Sahne yalnızca bir şey değiştiğinde çizilir; boşta işlemci/GPU kullanılmaz.
-- Modelleme kuralları: [docs/modelleme-rehberi.md](docs/modelleme-rehberi.md).
+- Parçalar kodla modellenir; dış model dosyası ya da lisanslı varlık yoktur. Kurallar:
+  [docs/modelleme-rehberi.md](docs/modelleme-rehberi.md).
+- Her parça kimliği bir metin kaydıyla eşleşir; sözleşme testi iki yönlü denetler.
+- Sahne yalnızca bir şey değişince çizilir (boşta GPU kullanılmaz); yavaş cihazda çözünürlük
+  kademeli düşer. Atölye, laboratuvar, dizel/LPG/elektrikli modülleri ve metinler tembel yüklenir.
+- Arıza benzetimi saf JavaScript'tir (DOM ve Three.js'ten bağımsız), belirlenimcidir ve her
+  arıza × koşul × tür birleşimiyle test edilir.
 
-## Yayınlama
+Ayrıntı: [tasarım belgesi](docs/superpowers/specs/2026-11-28-otomobil-anatomisi-tasarim.md) ·
+[uygulama planı](docs/superpowers/plans/2026-11-28-otomobil-anatomisi.md) ·
+[güncel durum](docs/gelistirme/durum.md).
 
-`dist/` klasörünü herhangi bir statik barındırmaya koyun. Güvenlik başlıkları:
+## Kalite
+
+- 125 otomatik test: kayıt defteri, yönlendirici, Türkçe arama, şekil kitaplığı, montaj durumu,
+  araç ve arıza kataloğu sözleşmeleri, kaporta/taban/darbe kirişi çakışmaları, çevrim
+  kinematiği, arıza benzetimi senaryoları ve kapsamlı birleşim taraması.
+- Lighthouse (masaüstü, üretim derlemesi): erişilebilirlik 100, en iyi uygulamalar 100, SEO 100.
+- İlk yüklenen JavaScript ≈ 203 KB (gzip).
+
+## Güvenlik
+
+Site hiçbir üçüncü taraf kaynağa istek göndermez; analitik ve çerez kullanmaz. Sıkı İçerik
+Güvenliği Politikası (CSP) derlemede sayfaya eklenir; barındırmada aynı politika başlık olarak
+gönderilmelidir:
 
 - **Netlify / Cloudflare Pages:** `public/_headers` derlemeyle birlikte gelir, ek iş gerekmez.
 - **nginx:** sunucu bloğuna ekleyin:
@@ -62,9 +107,14 @@ add_header X-Frame-Options "DENY" always;
 location /assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
 ```
 
-Site hiçbir üçüncü taraf kaynağa istek göndermez; analitik ve çerez kullanmaz.
+## Dallar
+
+- `master` — kararlı sürüm.
+- `development` — süren geliştirme; değişiklikler testten geçip gözden geçirildikten sonra
+  `master`'a alınır.
 
 ## İçerik uyarısı
 
-Model jenerik bir C segmenti sedandır ve belirli bir markayı temsil etmez. Sayısal değerler tipik
-aralıklardır; bir aracın bakımı için üreticinin bakım kitapçığı esastır.
+Metinler öğretme amaçlıdır ve henüz bir insan uzman (otomotiv öğretmeni/teknisyen) tarafından
+incelenmemiştir; bu inceleme yayından önce planlanmıştır. Sayısal değerler tipik aralıklardır;
+bir aracın bakımı ve onarımı için üreticinin bakım kitapçığı esastır.
