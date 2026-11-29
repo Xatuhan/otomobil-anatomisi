@@ -86,6 +86,9 @@ export async function startApp() {
     viewer.addEdges(root);
     viewer.scene.add(root);
     viewer.addAnimator((dt) => assembly.update(dt));
+    if (new URLSearchParams(location.search).has('perf')) {
+      import('./ui/perf-hud.js').then((m) => m.mountPerfHud(viewer, viewportEl));
+    }
     const dark = window.matchMedia('(prefers-color-scheme: dark)');
     viewer.setTheme(dark.matches);
     dark.addEventListener('change', (e) => viewer.setTheme(e.matches));

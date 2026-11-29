@@ -986,3 +986,18 @@ input[type='checkbox'] {
   white-space: nowrap;
   border: 0;
 }
+
+/* ?perf ölçüm paneli */
+.perf-hud {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  margin: 0;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #d8f5d0;
+  font: 11px/1.4 var(--mono);
+  pointer-events: none;
+  white-space: pre;
+}
