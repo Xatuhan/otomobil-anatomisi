@@ -241,6 +241,29 @@ export function createViewer(canvas, { onContextLost } = {}) {
     });
   }
 
+  /**
+   * Kenar çizgilerini küçük gruplar halinde, tarayıcı boştayken ekler; ana iş parçacığı uzun süre
+   * kilitlenmez (Lighthouse: tek seferde ekleme açılışta ~2 sn engelleme yaratıyordu).
+   */
+  function addEdgesAsync(root, { batch = 24 } = {}) {
+    const meshes = [];
+    root.traverse((o) => {
+      if (o.isMesh) meshes.push(o);
+    });
+    const idle = (cb) => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 120 }) : setTimeout(cb, 0));
+    return new Promise((resolve) => {
+      let i = 0;
+      const step = () => {
+        const end = Math.min(i + batch, meshes.length);
+        for (; i < end; i++) addEdges(meshes[i]);
+        requestRender();
+        if (i < meshes.length) idle(step);
+        else resolve();
+      };
+      idle(step);
+    });
+  }
+
   function setEdgesVisible(on) {
     edgesVisible = Boolean(on);
     scene.traverse((o) => {
@@ -302,6 +325,7 @@ export function createViewer(canvas, { onContextLost } = {}) {
     frameObject,
     setView,
     addEdges,
+    addEdgesAsync,
     setEdgesVisible,
     setTheme,
     lowerQuality,

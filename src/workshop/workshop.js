@@ -134,7 +134,7 @@ export function mount({ viewer, vehicleRoot, variant, els, say }) {
     assembly.setHiddenSystems(hidden);
     selected = null;
     if (viewer) {
-      viewer.addEdges(model.root);
+      viewer.addEdgesAsync(model.root);
       viewer.scene.add(model.root);
       viewer.frameObject(model.root, { keepDirection: false });
       picker = createPicker(viewer, model.registry);

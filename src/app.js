@@ -83,8 +83,15 @@ export async function startApp() {
   );
   const assembly = createAssembly(registry);
   if (viewer) {
-    viewer.addEdges(root);
+    viewer.addEdgesAsync(root); // araç hemen görünür, çizgiler boşta eklenir
     viewer.scene.add(root);
+    // Gölgelendiricileri ilk çizimden önce arka planda derle (KHR_parallel_shader_compile varsa
+    // ana iş parçacığını kilitlemez); destek yoksa ya da hata olursa ilk çizim derler.
+    try {
+      await viewer.renderer.compileAsync(viewer.scene, viewer.camera);
+    } catch {
+      /* ilk çizimde derlenir */
+    }
     viewer.addAnimator((dt) => assembly.update(dt));
     if (new URLSearchParams(location.search).has('perf')) {
       import('./ui/perf-hud.js').then((m) => m.mountPerfHud(viewer, viewportEl));
