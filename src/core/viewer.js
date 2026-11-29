@@ -134,10 +134,15 @@ export function createViewer(canvas, { onContextLost } = {}) {
     for (const fn of animators) if (fn(dt)) keep = true;
     renderer.render(scene, camera);
     frames++;
-    // Uyarlanır kalite: ilk sürekli karelerde ortalama kare süresi 1/30 s'yi aşarsa piksel oranını düşür.
-    if (probe.n < PROBE_FRAMES && last && dt < 0.1) {
+    // Uyarlanır kalite: sürekli çizilen karelerde ortalama ~28 fps altına inerse piksel oranı bir kademe
+    // düşer (eşik 36 ms: tarayıcının pil tasarrufu için 30 fps'e kısması kaliteyi boşuna düşürmesin).
+    if (last && dt < 0.1) {
       probe.sum += dt;
-      if (++probe.n === PROBE_FRAMES && probe.sum / PROBE_FRAMES > 1 / 30) lowerQuality();
+      if (++probe.n === PROBE_FRAMES) {
+        if (probe.sum / PROBE_FRAMES > 0.036) lowerQuality();
+        probe.n = 0;
+        probe.sum = 0;
+      }
     }
     if (keep) raf = requestAnimationFrame(frame);
     else last = 0;
@@ -211,11 +216,21 @@ export function createViewer(canvas, { onContextLost } = {}) {
    * Aynı geometriyi paylaşan mesh'ler (ör. dört lastik) aynı kenar geometrisini paylaşır.
    */
   const edgeCache = new WeakMap();
-  function addEdges(root, thresholdDeg = 32) {
+  // 46°: 8 segmentli boru/silindirlerin her yüzey kenarı çizilmesin (32°'de 98,6 bin → 46°'de 68,5 bin parça).
+  // Çok yoğun ayrıntılı geometride yalnızca keskin kenarlar kalır; tümleşik GPU'da çizgi maliyeti sınırlanır.
+  const EDGE_DENSE = 2500;
+  function addEdges(root, thresholdDeg = 46) {
     root.traverse((o) => {
       if (!o.isMesh || o.userData.noEdges || o.children.some((c) => c.userData.edge)) return;
       let eg = edgeCache.get(o.geometry);
-      if (!eg) edgeCache.set(o.geometry, (eg = new EdgesGeometry(o.geometry, thresholdDeg)));
+      if (!eg) {
+        eg = new EdgesGeometry(o.geometry, thresholdDeg);
+        if (eg.getAttribute('position').count / 2 > EDGE_DENSE) {
+          eg.dispose();
+          eg = new EdgesGeometry(o.geometry, 75);
+        }
+        edgeCache.set(o.geometry, eg);
+      }
       const l = new LineSegments(eg, EDGE);
       l.userData.edge = true;
       l.visible = edgesVisible;
@@ -241,11 +256,14 @@ export function createViewer(canvas, { onContextLost } = {}) {
     requestRender();
   }
 
-  /** Düşük güçlü cihazda piksel oranını düşürür. */
+  /** Düşük güçlü cihazda piksel oranını kademeli düşürür: 2 → 1.5 → 1.25 → 1 → 0.85. */
+  const DPR_STEPS = [2, 1.5, 1.25, 1, 0.85];
   function lowerQuality() {
-    if (maxDpr <= 1.25) return;
-    maxDpr = 1.25;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+    const current = renderer.getPixelRatio();
+    const next = DPR_STEPS.find((s) => s < current - 0.01);
+    if (next === undefined) return;
+    maxDpr = next;
+    renderer.setPixelRatio(next);
     resize();
     requestRender();
   }

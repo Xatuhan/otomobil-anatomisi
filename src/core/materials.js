@@ -6,7 +6,7 @@ import { MeshStandardMaterial, LineBasicMaterial, DoubleSide, Color } from 'thre
 
 /** Kenar çizgileri (teknik resim görünümü). Renkler tema değişince viewer tarafından güncellenir. */
 export const EDGE = new LineBasicMaterial({ color: 0x1d1f22, transparent: true, opacity: 0.55 });
-export const EDGE_GHOST = new LineBasicMaterial({ color: 0x1d1f22, transparent: true, opacity: 0.12, depthWrite: false });
+export const EDGE_GHOST = new LineBasicMaterial({ color: 0x1d1f22, transparent: true, opacity: 0.2, depthWrite: false });
 
 const std = (color, roughness, metalness, extra = {}) =>
   new MeshStandardMaterial({ color, roughness, metalness, ...extra });
@@ -47,13 +47,18 @@ export const TINTS = {
 };
 
 const ghostCache = new Map();
-/** Hayalet (soluk) kopya. */
+/**
+ * Hayalet kopya: yüzey hiç çizilmez (visible=false), yalnızca parçanın kenar çizgileri soluk kalır
+ * (teknik resimdeki gizli çizgi). Yarı saydam yüzeylerin üst üste karışması tümleşik GPU'larda
+ * kare süresini ~5 kat artırıyordu (Intel UHD, 1250×976: 4,9 → 23,9 ms).
+ */
 export function ghostOf(mat) {
   let g = ghostCache.get(mat);
   if (!g) {
     g = mat.clone();
+    g.visible = false;
     g.transparent = true;
-    g.opacity = Math.min(mat.opacity ?? 1, 0.1);
+    g.opacity = 0;
     g.depthWrite = false;
     g.name = mat.name + ':hayalet';
     ghostCache.set(mat, g);
