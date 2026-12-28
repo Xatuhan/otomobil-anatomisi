@@ -63,7 +63,7 @@ npm run build    # dist/ — ilk JS ≤ 250 KB gzip, Vite uyarısı 0
 
 ## Git ve GitHub
 
-- Uzak depo: `origin` = github.com/Xatuhan/otomobil-anatomisi (gizli). İş `development` dalında yapılır.
+- Uzak depo: `origin` = github.com/Xatuhan/otomobil-anatomisi (public). İş `development` dalında yapılır.
 - `master` korumalı (kural seti `master-koruma`: PR zorunlu, zorla gönderim ve silme yok, CI geçmeli).
   `master`'a hiçbir zaman doğrudan gönderilmez; `development → master` PR'ı ve birleştirme
   kullanıcının açık onayıyla.

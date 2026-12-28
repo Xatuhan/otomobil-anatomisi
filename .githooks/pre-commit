@@ -1,5 +1,5 @@
 #!/bin/sh
-# Commit öncesi sır taraması (GitHub'ın gizli depolarda sır taraması bu planda yok).
+# Commit öncesi sır taraması: GitHub'ın sır taramasına ve gönderim engeline ek, yerel ilk katman.
 # Eklenen satırlarda bilinen anahtar/token kalıpları ya da sır dosyası varsa commit durur.
 files=$(git diff --cached --name-only --diff-filter=ACM)
 for f in $files; do
