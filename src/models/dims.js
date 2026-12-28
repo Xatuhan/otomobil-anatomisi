@@ -81,7 +81,7 @@ export const D = Object.freeze({
   egzozTunelY: 0.22,
   ortaSusturucu: [-0.25, 0.20, 0.0],
   arkaSusturucu: [-1.95, 0.28, -0.30],
-  egzozUcu: [-2.28, 0.27, -0.52],
+  egzozUcu: [-2.25, 0.27, -0.52],
 
   // Yakıt
   yakitDeposu: [-0.88, 0.30, 0.0], // arka koltuk altında, ~50 L

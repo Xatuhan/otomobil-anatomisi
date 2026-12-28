@@ -40,6 +40,7 @@ export function mount({ viewer, vehicleRoot, variant, els, say }) {
   els.setBand(false);
   els.titleblock?.setAttribute('hidden', '');
   if (vehicleRoot) vehicleRoot.visible = false;
+  viewer?.setContactShadow(false);
 
   // ── Sağ panel: çevrim kutusu + parça sayfası ──────────────────────
   const cycleBox = el('div', { class: 'cycle' });
@@ -212,6 +213,7 @@ export function mount({ viewer, vehicleRoot, variant, els, say }) {
       }
       model = null;
       if (vehicleRoot) vehicleRoot.visible = true;
+      viewer?.setContactShadow(true);
       els.setBand(true);
       els.titleblock?.removeAttribute('hidden');
       viewer?.requestRender();

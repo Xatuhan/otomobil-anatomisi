@@ -245,3 +245,137 @@ export function merge(geoms) {
   if (!out) throw new Error('Geometriler birleştirilemedi');
   return out;
 }
+
+/**
+ * Sürekli bir yüzeyden kesilmiş sac/cam panel.
+ *
+ *   surf(a, b, out)  yüzey noktası; normal bu fonksiyonun türevinden gelir (ızgaradan değil), bu yüzden
+ *                    düzensiz kesilen panellerde de yansıma kırılmaz ve komşu paneller aynı gölgelenir.
+ *   map(u, v)        ızgara → [a, b]; panel kenarlarını (kemer, far yuvası…) bu eşleme verir.
+ *   mask(u, v)       hücre merkezinde false dönerse orası deliktir; delik ağzı da kenar gibi kıvrılır.
+ *   hem              kıvrılmış kenar payı: panel aralıkları gerçek araçtaki gibi ışık yakalar.
+ *   thickness 0      tek katman (cam).
+ */
+export function panel({ surf, map = (u, v) => [u, v], us, vs, mask = null, thickness = 0.01, hem = 0.0025, outward }) {
+  const nu = us.length;
+  const nv = vs.length;
+  const E = 1e-3;
+  const P = [];
+  const N = [];
+  const a0 = new Vector3();
+  const a1 = new Vector3();
+  const b0 = new Vector3();
+  const b1 = new Vector3();
+  for (let j = 0; j < nv; j++) {
+    for (let i = 0; i < nu; i++) {
+      const [a, b] = map(us[i], vs[j]);
+      const p = surf(a, b, new Vector3());
+      surf(a - E, b, a0);
+      surf(a + E, b, a1);
+      surf(a, b - E, b0);
+      surf(a, b + E, b1);
+      const n = a1.sub(a0).cross(b1.sub(b0)).normalize();
+      if (n.dot(outward(p)) < 0) n.negate();
+      P.push(p);
+      N.push(n.clone());
+    }
+  }
+  const on = (i, j) =>
+    i >= 0 && j >= 0 && i < nu - 1 && j < nv - 1 && (!mask || mask((us[i] + us[i + 1]) / 2, (vs[j] + vs[j + 1]) / 2));
+
+  // Kenar bulma: komşusu olmayan her hücre kenarı bir panel (ya da delik) kenarıdır.
+  const rims = [];
+  const dir = new Map();
+  const c = new Vector3();
+  for (let j = 0; j < nv - 1; j++) {
+    for (let i = 0; i < nu - 1; i++) {
+      if (!on(i, j)) continue;
+      const q = [j * nu + i, j * nu + i + 1, (j + 1) * nu + i + 1, (j + 1) * nu + i];
+      c.set(0, 0, 0);
+      for (const k of q) c.addScaledVector(P[k], 0.25);
+      for (const [k0, k1, ni, nj] of [[q[0], q[1], i, j - 1], [q[1], q[2], i + 1, j], [q[2], q[3], i, j + 1], [q[3], q[0], i - 1, j]]) {
+        if (on(ni, nj)) continue;
+        const t = new Vector3().subVectors(P[k1], P[k0]);
+        const len = t.length();
+        if (len < 1e-6) continue;
+        t.divideScalar(len);
+        const e = new Vector3().addVectors(P[k0], P[k1]).multiplyScalar(0.5).sub(c);
+        e.addScaledVector(t, -e.dot(t)).addScaledVector(N[k0], -e.dot(N[k0]));
+        if (e.lengthSq() < 1e-14) continue;
+        e.normalize();
+        rims.push([k0, k1]);
+        for (const k of [k0, k1]) {
+          if (!dir.has(k)) dir.set(k, new Vector3());
+          dir.get(k).add(e);
+        }
+      }
+    }
+  }
+  for (const e of dir.values()) e.normalize();
+
+  const pos = [];
+  const nor = [];
+  const uv = [];
+  const idx = [];
+  const put = (p, n, k) => {
+    pos.push(p.x, p.y, p.z);
+    nor.push(n.x, n.y, n.z);
+    uv.push((k % nu) / (nu - 1), Math.floor(k / nu) / (nv - 1));
+    return pos.length / 3 - 1;
+  };
+  const t1 = new Vector3();
+  const t2 = new Vector3();
+  const pt = (k, out) => out.fromArray(pos, k * 3);
+  /** Üçgeni köşe normallerinin gösterdiği yöne bakacak sırada ekler. */
+  const tri = (a, b, d) => {
+    const A = pt(a, new Vector3());
+    t1.subVectors(pt(b, new Vector3()), A);
+    t2.subVectors(pt(d, new Vector3()), A);
+    t1.cross(t2);
+    if (t1.lengthSq() < 1e-18) return;
+    const s = t1.x * (nor[a * 3] + nor[b * 3] + nor[d * 3]) + t1.y * (nor[a * 3 + 1] + nor[b * 3 + 1] + nor[d * 3 + 1]) + t1.z * (nor[a * 3 + 2] + nor[b * 3 + 2] + nor[d * 3 + 2]);
+    if (s >= 0) idx.push(a, b, d);
+    else idx.push(a, d, b);
+  };
+  const solid = thickness > 0;
+  const top = P.map((p, k) => put(solid && dir.has(k) ? p.clone().addScaledVector(dir.get(k), -hem) : p, N[k], k));
+  const bot = solid ? P.map((p, k) => put(p.clone().addScaledVector(N[k], -thickness), N[k].clone().negate(), k)) : null;
+  for (let j = 0; j < nv - 1; j++) {
+    for (let i = 0; i < nu - 1; i++) {
+      if (!on(i, j)) continue;
+      const [q0, q1, q2, q3] = [j * nu + i, j * nu + i + 1, (j + 1) * nu + i + 1, (j + 1) * nu + i];
+      tri(top[q0], top[q1], top[q2]);
+      tri(top[q0], top[q2], top[q3]);
+      if (solid) {
+        tri(bot[q0], bot[q1], bot[q2]);
+        tri(bot[q0], bot[q2], bot[q3]);
+      }
+    }
+  }
+  if (solid) {
+    const side = new Map();
+    const lip = (k) => {
+      let s = side.get(k);
+      if (!s) {
+        const e = dir.get(k);
+        s = [put(P[k].clone().addScaledVector(N[k], -hem * 1.8), e, k), put(P[k].clone().addScaledVector(N[k], -thickness), e, k)];
+        side.set(k, s);
+      }
+      return s;
+    };
+    for (const [k0, k1] of rims) {
+      const [u0, d0] = lip(k0);
+      const [u1, d1] = lip(k1);
+      tri(top[k0], top[k1], u1);
+      tri(top[k0], u1, u0);
+      tri(u0, u1, d1);
+      tri(u0, d1, d0);
+    }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}

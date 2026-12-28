@@ -81,7 +81,7 @@ Ayrıntı: [tasarım belgesi](docs/superpowers/specs/2026-11-28-otomobil-anatomi
 
 ## Kalite
 
-- 125 otomatik test: kayıt defteri, yönlendirici, Türkçe arama, şekil kitaplığı, montaj durumu,
+- 131 otomatik test: kayıt defteri, yönlendirici, Türkçe arama, şekil kitaplığı, montaj durumu,
   araç ve arıza kataloğu sözleşmeleri, kaporta/taban/darbe kirişi çakışmaları, çevrim
   kinematiği, arıza benzetimi senaryoları ve kapsamlı birleşim taraması.
 - Lighthouse (masaüstü, üretim derlemesi): erişilebilirlik 100, en iyi uygulamalar 100, SEO 100.

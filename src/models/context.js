@@ -24,6 +24,8 @@ export function createContext(registry, parent) {
     if (Array.isArray(s)) m.scale.set(...s);
     else m.scale.setScalar(s);
     m.matrixAutoUpdate = true;
+    m.castShadow = !material.transparent || Boolean(material.userData.castShadow);
+    m.receiveShadow = !material.transparent;
     return m;
   }
 

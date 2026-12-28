@@ -4,80 +4,72 @@
  * aynı malzemeli alt şekiller `S.merge` ile tek mesh'e birleştirilir, tekrar eden parçalar
  * köşe başına ayrı kimlikle ama ortak `info` ile eklenir, ölçüler gerçek değerlerden türetilir.
  */
+import { Vector3 } from 'three';
 const TAU = Math.PI * 2;
 
 /** 205/55 R16 lastik kesiti: sırt, omuz, yanak; sırtta 3 boyuna diş kanalı. */
+const TREAD_FROM = 6; // profilde sırtın başladığı nokta
 function tireProfile(D) {
   const R = D.tekerYaricap;
   const rb = D.jantYaricap + 0.006; // topuk
   const hw = D.lastikGenislik / 2;
   const g = 0.006; // kanal derinliği
-  return [
-    [rb, -hw * 0.86],
-    [rb + 0.03, -hw * 0.98],
-    [R - 0.05, -hw * 1.02], // yanak şişkinliği
-    [R - 0.018, -hw * 0.97],
-    [R - 0.004, -hw * 0.86], // omuz
-    [R, -hw * 0.74],
-    [R, -0.052],
-    [R - g, -0.048],
-    [R - g, -0.036],
-    [R, -0.032],
-    [R, -0.006],
-    [R - g, -0.004],
-    [R - g, 0.008],
-    [R, 0.012],
-    [R, 0.032],
-    [R - g, 0.036],
-    [R - g, 0.048],
-    [R, 0.052],
-    [R, hw * 0.74],
-    [R - 0.004, hw * 0.86],
-    [R - 0.018, hw * 0.97],
-    [R - 0.05, hw * 1.02],
-    [rb + 0.03, hw * 0.98],
-    [rb, hw * 0.86],
+  const half = [
+    [rb, 0.84], [rb + 0.012, 0.95], [rb + 0.035, 1.0], [R - 0.045, 1.02], [R - 0.022, 0.985], [R - 0.009, 0.925], [R - 0.0025, 0.84],
+  ].map(([r, k]) => [r, hw * k]);
+  const tread = [
+    [R, -hw * 0.72], [R, -0.052], [R - g, -0.049], [R - g, -0.039], [R, -0.036], [R, -0.009], [R - g, -0.006], [R - g, 0.006],
+    [R, 0.009], [R, 0.036], [R - g, 0.039], [R - g, 0.049], [R, 0.052], [R, hw * 0.72],
   ];
+  return [...half.map(([r, z]) => [r, -z]), ...tread, ...[...half].reverse()];
 }
 
-/** 5 kollu jant yüzü: dış halka + kollar + göbek; kollar arasında pencereler. */
+/** Lastik gövdesi; doku koordinatı kesit boyunca: yanak 0–0,24, sırt 0,24–0,76, dış yanak 0,76–1. */
+function tireGeometry(S, D) {
+  const prof = tireProfile(D);
+  const n = prof.length;
+  const len = [0];
+  for (let i = 1; i < n; i++) len.push(len[i - 1] + Math.hypot(prof[i][0] - prof[i - 1][0], prof[i][1] - prof[i - 1][1]));
+  const [t0, t1] = [len[TREAD_FROM], len[n - 1 - TREAD_FROM]];
+  const v = len.map((l) => (l < t0 ? (l / t0) * 0.24 : l > t1 ? 0.76 + ((l - t1) / (len[n - 1] - t1)) * 0.24 : 0.24 + ((l - t0) / (t1 - t0)) * 0.52));
+  const g = S.lathe(prof, 96);
+  const uv = g.getAttribute('uv');
+  for (let k = 0; k < uv.count; k++) uv.setY(k, v[k % n]);
+  return g;
+}
+
+/** Beş çift kollu jant yüzü: göbeğe doğru içe çökük, kolları dışa doğru açılan döküm (dış yüz +Z). */
 function rimFace(S, D) {
-  const ro = D.jantYaricap - 0.004;
-  const outline = [];
-  for (let i = 0; i < 64; i++) outline.push([Math.cos((i / 64) * TAU) * ro, Math.sin((i / 64) * TAU) * ro]);
-  const holes = [];
-  const spokes = 5;
-  const rIn = 0.075;
-  const rOut = ro - 0.022;
-  const halfSpoke = 0.11; // radyan, kol yarı genişliği (içte)
-  for (let k = 0; k < spokes; k++) {
-    const a0 = (k / spokes) * TAU + halfSpoke;
-    const a1 = ((k + 1) / spokes) * TAU - halfSpoke;
-    const pts = [];
-    const n = 10;
-    // pencere: içte dar, dışta geniş (kollar dışa doğru incelir)
-    for (let i = 0; i <= n; i++) {
-      const a = a0 + 0.05 + ((a1 - a0 - 0.1) * i) / n;
-      pts.push([Math.cos(a) * rOut, Math.sin(a) * rOut]);
+  const r0 = 0.05;
+  const r1 = D.jantYaricap - 0.005;
+  const parts = [];
+  const N = 9;
+  for (let k = 0; k < 10; k++) {
+    const mid = (Math.floor(k / 2) / 5) * TAU + TAU / 10;
+    const s = k % 2 ? 1 : -1;
+    const [cx, cy] = [Math.cos(mid), Math.sin(mid)];
+    const rings = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N;
+      const r = r0 + (r1 - r0) * t;
+      const off = s * (0.0135 + 0.0265 * t ** 1.3); // kolun çift ekseninden uzaklığı
+      const hw = 0.0098 - 0.0028 * Math.sin(Math.PI * Math.min(1, t * 1.05)) + 0.004 * t ** 6;
+      const zf = 0.054 + 0.024 * t * t;
+      const zb = zf - (0.028 - 0.008 * t);
+      // yuvarlak omuzlu kesit
+      const sec = [[-1.12, zb], [-1.08, zf - 0.007], [-0.86, zf - 0.0018], [-0.4, zf], [0.4, zf], [0.86, zf - 0.0018], [1.08, zf - 0.007], [1.12, zb]];
+      const across = Math.sqrt(Math.max(r * r - off * off, 0));
+      rings.push(sec.map(([a, z]) => {
+        const q = off + a * hw;
+        return new Vector3(cx * across - cy * q, cy * across + cx * q, z);
+      }));
     }
-    for (let i = n; i >= 0; i--) {
-      const a = a0 + 0.12 + ((a1 - a0 - 0.24) * i) / n;
-      pts.push([Math.cos(a) * rIn, Math.sin(a) * rIn]);
-    }
-    holes.push(pts.reverse());
+    parts.push(S.loft(rings));
   }
-  // göbek deliği ve 5 bijon deliği
-  const circ = (r, cx, cy, n = 16) => {
-    const a = [];
-    for (let i = 0; i < n; i++) a.push([cx + Math.cos((-i / n) * TAU) * r, cy + Math.sin((-i / n) * TAU) * r]);
-    return a;
-  };
-  holes.push(circ(0.03, 0, 0, 20));
-  for (let k = 0; k < 5; k++) {
-    const a = (k / 5) * TAU + TAU / 10;
-    holes.push(circ(0.008, Math.cos(a) * 0.054, Math.sin(a) * 0.054, 10));
-  }
-  return S.extrudeProfile(outline, 0.022, { bevel: 0.003, holes, curveSegments: 6 });
+  const lathe = (p, n) => S.xf(S.lathe(p, n), { r: [Math.PI / 2, 0, 0] });
+  parts.push(lathe([[0.001, 0.03], [0.074, 0.03], [0.077, 0.044], [0.073, 0.0535], [0.066, 0.056], [0.001, 0.056]], 48)); // göbek tablası
+  parts.push(lathe([[D.jantYaricap - 0.004, 0.056], [0.186, 0.066], [0.1845, 0.074], [0.188, 0.0795], [0.194, 0.083], [D.jantYaricap, 0.0845]], 96)); // dış dudak
+  return S.merge(parts);
 }
 
 function rimBarrel(S, D) {
@@ -104,10 +96,9 @@ function rimBarrel(S, D) {
 export function build(ctx) {
   const { S, M, D, V, mesh, part } = ctx;
 
-  const tireGeo = S.xf(S.lathe(tireProfile(D), 72), { r: [Math.PI / 2, 0, 0] });
+  const tireGeo = S.xf(tireGeometry(S, D), { r: [Math.PI / 2, 0, 0] });
   const barrelGeo = S.xf(rimBarrel(S, D), { r: [Math.PI / 2, 0, 0] });
-  const faceGeo = S.xf(rimFace(S, D), { p: [0, 0, 0.045] });
-  const rimGeo = S.merge([barrelGeo, faceGeo]);
+  const faceGeo = rimFace(S, D);
 
   // bijon somunları: altıgen gövde + konik oturma yüzeyi, eksen Z
   const lug = (a) =>
@@ -120,6 +111,8 @@ export function build(ctx) {
     r: [Math.PI / 2, 0, 0],
     p: [0, 0, 0.058],
   });
+
+  const rimGeo = S.merge([barrelGeo, faceGeo, capGeo]); // göbek kapağı jantla tek mesh
 
   // teker göbeği: flanş + rulman yuvası + saplamalar (eksen Z, dışa bakan yüz +Z)
   const hubGeo = S.merge([
@@ -150,7 +143,7 @@ export function build(ctx) {
       variants: V.ALL,
       at,
       rot,
-      meshes: [mesh(tireGeo, M.kaucuk)],
+      meshes: [mesh(tireGeo, M.lastik)],
       detach: [0, 0, side * 0.75],
       explode: [x > 0 ? 0.35 : -0.35, 0, side * 0.9],
     });
@@ -161,7 +154,7 @@ export function build(ctx) {
       variants: V.ALL,
       at,
       rot,
-      meshes: [mesh(rimGeo, M.aluminyum), mesh(capGeo, M.plastik)],
+      meshes: [mesh(rimGeo, M.jant)],
       detach: [0, 0, side * 0.55],
       explode: [x > 0 ? 0.35 : -0.35, 0, side * 0.72],
     });

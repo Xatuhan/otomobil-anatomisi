@@ -3,353 +3,35 @@
  * radyatör ızgarası, camlar, yan aynalar, farlar, stoplar ve yakıt/şarj kapağı.
  * Tüm dış paneller aynı analitik gövde yüzeyinden ~4 mm panel boşluklarıyla kesilir.
  */
-import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
+import { Vector3 } from 'three';
+import {
+  ARCH_R, DECK_C, HOOD_C, LEN, archY, beltY, clamp, creaseY, deckX, deckY, deckZ, drop, hoodX, hoodY, hoodZ,
+  lAtX, lerp, outward, rail, railY, railZ, rockerY, roof, shell, side as sideSurf, sideZ, smooth, inset, hoodInset, deckInset,
+} from './body-surface.js';
 
-const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-const lerp = (a, b, t) => a + (b - a) * t;
-const smooth = (t) => {
-  const c = clamp(t, 0, 1);
-  return c * c * (3 - 2 * c);
+const linspace = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
+/** Verilen kırılma noktaları arasını bölerek ızgara düğümleri üretir. */
+const steps = (knots, n) => {
+  const out = [knots[0]];
+  for (let i = 1; i < knots.length; i++) {
+    const k = Array.isArray(n) ? n[i - 1] : n;
+    for (let j = 1; j <= k; j++) out.push(lerp(knots[i - 1], knots[i], j / k));
+  }
+  return out;
 };
+const J = 1e-4; // sıçramalı kenarlarda (kemer ağzı, far başlangıcı) iki düğüm arası
+const GAP = 0.004; // panel aralığı
 
-// --- Yerel gövde ölçü sabitleri (D ile uyumlu) ---
-const ARCH_R = 0.375; // çamurluk kemeri kesit yarıçapı (teker 0.316 + 59 mm boşluk)
-const FRONT_DOOR_X0 = -0.146;
-const FRONT_DOOR_X1 = 0.898;
-const REAR_DOOR_X0 = -1.10;
-const REAR_DOOR_X1 = -0.15;
-const PANEL_GAP = 0.004;
-
-/** X boyunca bel çizgisi yarı genişliği (burun/kuyruk plan daralması + çamurluk kabartması). */
-function halfWidthBelt(x) {
-  let w = 0.878;
-  // Ön ve arka çamurluk omuz kabartması
-  const fHaunch = Math.exp(-Math.pow((x - 1.32) / 0.42, 2));
-  const rHaunch = Math.exp(-Math.pow((x + 1.32) / 0.48, 2));
-  w += 0.014 * fHaunch + 0.015 * rHaunch;
-  // Burun daralması (x > 1.55)
-  if (x > 1.55) {
-    const t = clamp((x - 1.55) / (2.24 - 1.55), 0, 1);
-    w *= 1 - 0.34 * Math.pow(t, 2.25);
-  }
-  // Kuyruk daralması (x < -1.55)
-  if (x < -1.55) {
-    const t = clamp((-1.55 - x) / (2.31 - 1.55), 0, 1);
-    w *= 1 - 0.27 * Math.pow(t, 2.15);
-  }
-  return w;
-}
-
-/** X boyunca bel çizgisi / omuz yüksekliği (önden arkaya hafif dinamik yükseliş). */
-function beltY(x) {
-  if (x >= 0.98) {
-    const t = clamp((x - 0.98) / (2.22 - 0.98), 0, 1);
-    return 0.945 - 0.225 * Math.pow(t, 1.55);
-  }
-  if (x >= -1.55) {
-    const t = (0.98 - x) / (0.98 + 1.55);
-    return lerp(0.945, 1.015, smooth(t));
-  }
-  const t = clamp((-1.55 - x) / (2.30 - 1.55), 0, 1);
-  return 1.015 - 0.032 * Math.pow(t, 1.8);
-}
-
-/** Alt marşpiyel / tampon alt kenar yüksekliği. */
-function rockerY(x) {
-  if (x > 1.68) {
-    const t = clamp((x - 1.68) / (2.24 - 1.68), 0, 1);
-    return lerp(0.215, 0.232, smooth(t));
-  }
-  if (x < -1.68) {
-    const t = clamp((-1.68 - x) / (2.31 - 1.68), 0, 1);
-    return lerp(0.225, 0.275, smooth(t));
-  }
-  return 0.22;
-}
-
-/** Tekerlek kemeri alt sınırı (çamurluk ve arka kapı kesiti için). */
-function archCutY(x, axleX, r = ARCH_R, baseY = 0.316) {
-  const dx = x - axleX;
-  const d2 = r * r - dx * dx;
-  if (d2 <= 0) return -1;
-  return baseY + Math.sqrt(d2);
-}
-
-/** Bel çizgisi altındaki yan gövde profili: altta içe çekik, ortada dolgun, üstte omuz kırımı. */
-function flankHalfZ(x, y) {
-  const y0 = rockerY(x);
-  const y1 = beltY(x);
-  const s = clamp((y - y0) / Math.max(y1 - y0, 0.05), 0, 1);
-  const wb = halfWidthBelt(x);
-  // Altta -55 mm içe çekik, s=0.45'te tam genişlik, s=0.78'de keskin omuz çizgisi, üstte -24 mm içe dönüş
-  const belly = Math.sin(s * Math.PI) * 0.022;
-  const lowerTuck = -0.058 * Math.pow(1 - s, 2.2);
-  const shoulderRoll = -0.028 * Math.pow(s, 3.2);
-  const crease = 0.009 * Math.exp(-Math.pow((s - 0.78) / 0.08, 2));
-  return wb + belly + lowerTuck + shoulderRoll + crease;
-}
-
-/** Tavan / sera orta çizgi yüksekliği (x ∈ [-1.55, 0.98]). */
-function greenhouseCenterY(x) {
-  if (x > 0.05) {
-    // Ön cam: x = 0.98 (y = 0.92) → x = 0.05 (y = 1.425)
-    const t = clamp((0.98 - x) / (0.98 - 0.05), 0, 1);
-    return 0.92 + 0.505 * Math.pow(t, 0.88);
-  }
-  if (x >= -0.85) {
-    // Tavan yayı: x = 0.05 (1.425) → tepe x = -0.35 (1.46) → x = -0.85 (1.415)
-    const u = (x - -0.35) / 0.45;
-    return 1.46 - 0.036 * u * u - 0.004 * u;
-  }
-  // Arka cam: x = -0.85 (1.415) → x = -1.55 (1.02)
-  const t = clamp((-0.85 - x) / (-0.85 - -1.55), 0, 1);
-  return 1.415 - 0.395 * Math.pow(t, 1.15);
-}
-
-/** Tavan kenar (ray) yüksekliği — orta çizgiden enine bombeli ~32 mm daha alçak. */
-function roofRailY(x) {
-  return greenhouseCenterY(x) - 0.032;
-}
-
-/** Sera üst yarı genişliği (tumblehome: bel çizgisinden tavana içe eğim). */
-function roofHalfW(x) {
-  const base = 0.612;
-  if (x > 0.05) {
-    const t = clamp((x - 0.05) / (0.98 - 0.05), 0, 1);
-    return lerp(0.595, 0.72, Math.pow(t, 1.15));
-  }
-  if (x < -0.85) {
-    const t = clamp((-0.85 - x) / (-0.85 - -1.55), 0, 1);
-    return lerp(0.585, 0.70, Math.pow(t, 1.1));
-  }
-  const u = (x + 0.32) / 0.52;
-  return base - 0.022 * u * u;
-}
-
-/** Kaput yarı genişliği (çamurluk iç kenarıyla ~4 mm boşlukla buluşur). */
-function hoodHalfW(x) {
-  return halfWidthBelt(x) * 0.79;
-}
-
-/** Kaput üst yüzeyi (x ∈ [0.98, 2.20], v ∈ [-1, 1]). */
-function hoodPoint(x, v, out) {
-  const hw = hoodHalfW(x);
-  const z = v * hw;
-  const t = clamp((x - 0.98) / (2.2 - 0.98), 0, 1);
-  const baseY = 0.92 - 0.195 * Math.pow(t, 1.65);
-  // Merkezde hafif bombe + iki yanda ince güç çizgisi
-  const crown = 0.026 * (1 - v * v) * (1 - 0.35 * t);
-  const dome = 0.006 * Math.exp(-Math.pow((Math.abs(v) - 0.55) / 0.14, 2)) * (1 - 0.4 * t);
-  // Ön burun ucunda hafif plan kavisi (merkez kenardan 45 mm daha önde)
-  const noseCurve = t * t * 0.042 * (1 - v * v);
-  out.set(x + noseCurve, baseY + crown + dome, z);
-}
-
-/** Tavan yüzeyi (x ∈ [-0.85, 0.05], v ∈ [-1, 1]). */
-function roofPoint(x, v, out) {
-  const hw = roofHalfW(x);
-  const cy = greenhouseCenterY(x);
-  const crown = 0.032 * (1 - v * v);
-  out.set(x, cy - 0.032 + crown, v * hw);
-}
-
-/** Ön cam yüzeyi (x ∈ [0.05, 0.98], v ∈ [-1, 1]). */
-function windshieldPoint(x, v, out) {
-  const t = clamp((0.98 - x) / (0.98 - 0.05), 0, 1);
-  const hw = lerp(0.755, 0.59, Math.pow(t, 0.92));
-  const cy = greenhouseCenterY(x);
-  // Ön cam enine yaylı: kenarlar hafif arkada ve aşağıda
-  const xBow = -0.055 * v * v * (1 - 0.35 * t);
-  const yDrop = -0.028 * v * v;
-  out.set(x + xBow, cy + yDrop, v * hw);
-}
-
-/** Arka cam yüzeyi (x ∈ [-1.55, -0.85], v ∈ [-1, 1]). */
-function rearGlassPoint(x, v, out) {
-  const t = clamp((-0.85 - x) / (-0.85 - -1.55), 0, 1);
-  const hw = lerp(0.585, 0.715, Math.pow(t, 0.95));
-  const cy = greenhouseCenterY(x);
-  const xBow = 0.048 * v * v * (1 - 0.3 * t);
-  const yDrop = -0.028 * v * v;
-  out.set(x + xBow, cy + yDrop, v * hw);
-}
-
-/** Yan cam / sera yan yüzeyi: bel çizgisinden tavan rayına içe eğimli (tumblehome). */
-function sideGreenhousePoint(x, s, side, out) {
-  const yBot = beltY(x);
-  const yTop = roofRailY(x);
-  const zBot = flankHalfZ(x, yBot);
-  const zTop = roofHalfW(x);
-  // Cam yüzeyi dışa hafif dışbükey
-  const y = lerp(yBot, yTop, s);
-  const bulge = Math.sin(s * Math.PI) * 0.022;
-  const z = lerp(zBot, zTop, Math.pow(s, 0.94)) + bulge;
-  out.set(x, y, side * z);
-}
-
-/** Kalınlaştırılmış (iki yüz + kenar duvarları) parametrik sac panel oluşturur (tek mesh). */
-function thickPatch(fn, uVals, vVals, thickness, { flip = false } = {}) {
-  const nu = uVals.length - 1;
-  const nv = vVals.length - 1;
-  const cols = nu + 1;
-  const rows = nv + 1;
-  const Vcount = cols * rows;
-
-  const P = new Array(Vcount);
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      const p = new Vector3();
-      fn(uVals[i], vVals[j], p);
-      P[j * cols + i] = p;
-    }
-  }
-
-  // Sonlu farklarla pürüzsüz dış normal
-  const N = new Array(Vcount);
-  const du = new Vector3();
-  const dv = new Vector3();
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      const i0 = Math.max(0, i - 1);
-      const i1 = Math.min(nu, i + 1);
-      const j0 = Math.max(0, j - 1);
-      const j1 = Math.min(nv, j + 1);
-      du.subVectors(P[j * cols + i1], P[j * cols + i0]);
-      dv.subVectors(P[j1 * cols + i], P[j0 * cols + i]);
-      const n = new Vector3().crossVectors(du, dv);
-      if (flip) n.negate();
-      if (n.lengthSq() < 1e-12) n.set(0, 1, 0);
-      else n.normalize();
-      N[j * cols + i] = n;
-    }
-  }
-
-  const pos = [];
-  const uv = [];
-  // Dış yüz köşeleri [0 .. Vcount-1]
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      const p = P[j * cols + i];
-      pos.push(p.x, p.y, p.z);
-      uv.push(i / nu, j / nv);
-    }
-  }
-  // İç yüz köşeleri [Vcount .. 2*Vcount-1]
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      const k = j * cols + i;
-      const p = P[k];
-      const n = N[k];
-      pos.push(p.x - n.x * thickness, p.y - n.y * thickness, p.z - n.z * thickness);
-      uv.push(i / nu, j / nv);
-    }
-  }
-
-  const idx = [];
-  for (let j = 0; j < nv; j++) {
-    for (let i = 0; i < nu; i++) {
-      const a = j * cols + i;
-      const c = a + 1;
-      const b = a + cols;
-      const d = b + 1;
-      if (!flip) {
-        idx.push(a, c, b, c, d, b);
-        idx.push(a + Vcount, b + Vcount, c + Vcount, c + Vcount, b + Vcount, d + Vcount);
-      } else {
-        idx.push(a, b, c, c, b, d);
-        idx.push(a + Vcount, c + Vcount, b + Vcount, c + Vcount, d + Vcount, b + Vcount);
-      }
-    }
-  }
-
-  const addRim = (p0, p1, rev) => {
-    const q0 = p0 + Vcount;
-    const q1 = p1 + Vcount;
-    if (!rev) idx.push(p0, q0, p1, q0, q1, p1);
-    else idx.push(p0, p1, q0, q0, p1, q1);
-  };
-  // Alt kenar (j = 0)
-  for (let i = 0; i < nu; i++) addRim(i, i + 1, flip);
-  // Üst kenar (j = nv)
-  for (let i = 0; i < nu; i++) addRim(nv * cols + i, nv * cols + i + 1, !flip);
-  // Sol kenar (i = 0)
-  for (let j = 0; j < nv; j++) addRim(j * cols, (j + 1) * cols, !flip);
-  // Sağ kenar (i = nu)
-  for (let j = 0; j < nv; j++) addRim(j * cols + nu, (j + 1) * cols + nu, flip);
-
-  const g = new BufferGeometry();
-  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  return g;
-}
-
-/** Tek katmanlı parametrik yüzey (çift taraflı cam malzemesi için). */
-function singlePatch(fn, uVals, vVals, { flip = false } = {}) {
-  const nu = uVals.length - 1;
-  const nv = vVals.length - 1;
-  const cols = nu + 1;
-  const pos = [];
-  const uv = [];
-  const p = new Vector3();
-  for (let j = 0; j <= nv; j++) {
-    for (let i = 0; i <= nu; i++) {
-      fn(uVals[i], vVals[j], p);
-      pos.push(p.x, p.y, p.z);
-      uv.push(i / nu, j / nv);
-    }
-  }
-  const idx = [];
-  for (let j = 0; j < nv; j++) {
-    for (let i = 0; i < nu; i++) {
-      const a = j * cols + i;
-      const c = a + 1;
-      const b = a + cols;
-      const d = b + 1;
-      if (!flip) idx.push(a, c, b, c, d, b);
-      else idx.push(a, b, c, c, b, d);
-    }
-  }
-  const g = new BufferGeometry();
-  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  return g;
-}
-
-function linspace(a, b, n) {
-  const out = [];
-  for (let i = 0; i <= n; i++) out.push(a + ((b - a) * i) / n);
-  return out;
-}
-
-/** Sıralı, benzersiz düğüm listesi (kemer kenarlarında yoğun örnekleme için). */
-function sortedUnique(arr, eps = 1e-4) {
-  const s = [...arr].sort((a, b) => a - b);
-  const out = [s[0]];
-  for (let i = 1; i < s.length; i++) {
-    if (s[i] - out[out.length - 1] > eps) out.push(s[i]);
-  }
-  return out;
-}
-
-/** Kemer etrafında açısal olarak yoğun X düğümleri üretir. */
-function archXSamples(xMin, xMax, axleX, r = ARCH_R) {
-  const pts = [...linspace(xMin, xMax, 14)];
-  const a0 = axleX - r;
-  const a1 = axleX + r;
-  if (a0 >= xMin && a0 <= xMax) pts.push(a0);
-  if (a1 >= xMin && a1 <= xMax) pts.push(a1);
-  const nArc = 20;
-  for (let i = 0; i <= nArc; i++) {
-    const ang = (i / nArc) * Math.PI;
-    const x = axleX - Math.cos(ang) * r;
-    if (x >= xMin && x <= xMax) pts.push(x);
-  }
-  return sortedUnique(pts);
-}
+// Panel sınırları (araç x'i)
+const FRONT_DOOR = [-0.146, 0.898];
+const REAR_DOOR = [-1.1, -0.15];
+const FENDER_X1 = 1.797;
+const HEAD_L0 = 0.504; // farın ızgara tarafındaki ucu (plan eğrisi, ortadan uzaklık)
+const HEAD_L1 = lAtX(1.804);
+const TAIL_L0 = lAtX(-1.93);
+const TAIL_L1 = LEN - 0.564;
+const REAR_BUMPER_X = -1.744;
+const BUMPER_TOP = 0.655;
 
 /** Dünya koordinatlarında kurulan geometriyi parça merkezine (`at`) taşır. */
 function toLocal(geo, at) {
@@ -431,7 +113,7 @@ function buildSkeleton(S, D) {
     light.push(beamBetween(S, [0.96, 0.44, side * 0.46], [0.68, 0.29, side * 0.56], 0.055, 0.055));
 
     // McPherson amortisör kuleleri (D.onGozlerUst = [1.32, 0.86], z = ±0.58)
-    light.push(S.xf(S.cyl(0.088, 0.105, 0.24, 24), { p: [D.onGozlerUst[0], D.onGozlerUst[1] - 0.12, side * 0.58] }));
+    light.push(S.xf(S.cyl(0.088, 0.105, 0.14, 24), { p: [D.onGozlerUst[0], D.onGozlerUst[1] - 0.07, side * 0.58] }));
     light.push(
       S.xf(S.disc({ outer: 0.095, inner: 0.036, thickness: 0.016, segments: 24 }), {
         r: [Math.PI / 2, 0, 0],
@@ -452,57 +134,27 @@ function buildSkeleton(S, D) {
       ),
     );
     // Amortisör kulesi — şasi kolu ön ve arka destek dikmeleri
-    light.push(beamBetween(S, [1.24, 0.82, side * 0.56], [1.16, 0.46, side * 0.47], 0.04, 0.04));
-    light.push(beamBetween(S, [1.40, 0.82, side * 0.56], [1.50, 0.46, side * 0.47], 0.04, 0.04));
+    light.push(beamBetween(S, [1.24, 0.82, side * 0.47], [1.16, 0.46, side * 0.455], 0.04, 0.04));
+    light.push(beamBetween(S, [1.40, 0.82, side * 0.47], [1.50, 0.46, side * 0.455], 0.04, 0.04));
 
     // A direği alt menteşe dikmesi
     light.push(beamBetween(S, [0.92, 0.28, side * 0.78], [0.94, 0.89, side * 0.76], 0.055, 0.055));
-    // A direği üst (ön cam yanından tavana)
-    light.push(
-      S.tube(
-        [
-          [0.94, 0.89, side * 0.75],
-          [0.52, 1.18, side * 0.67],
-          [0.05, 1.39, side * 0.575],
-        ],
-        0.028,
-        { segments: 14, radial: 8 },
-      ),
-    );
+    // A direği üst, tavan yan rayı ve C direği: boyalı yan sacın 5 cm içinde, aynı ray eğrisini izler
+    const inner = (u, d = 0.05) => [u - (u > 0 ? 0.02 : -0.02), railY(u) - drop(u, d), side * (sideZ(u, railY(u)) - 0.05)];
+    light.push(S.tube([0.86, 0.66, 0.44, 0.22, 0.05].map((u) => inner(u)), 0.024, { segments: 18, radial: 8 }));
+    light.push(S.tube([0.05, -0.12, -0.35, -0.6, -0.85].map((u) => inner(u)), 0.024, { segments: 16, radial: 8 }));
+    light.push(S.tube([-0.85, -1.05, -1.25, -1.45].map((u) => inner(u, 0.06)), 0.028, { segments: 16, radial: 8 }));
     // B direği (tabandan tavana kesintisiz yanal güvenlik sütunu)
     light.push(
       S.tube(
         [
-          [-0.15, 0.28, side * 0.785],
-          [-0.15, 0.94, side * 0.77],
-          [-0.16, 1.40, side * 0.59],
+          [-0.15, 0.28, side * 0.765],
+          [-0.15, 0.94, side * 0.765],
+          [-0.15, 1.18, side * (sideZ(-0.15, 1.18) - 0.052)],
+          [-0.15, 1.37, side * (sideZ(-0.15, 1.37) - 0.052)],
         ],
-        0.036,
-        { segments: 12, radial: 8 },
-      ),
-    );
-    // C direği (arka omuzdan arka tavan kirişine)
-    light.push(
-      S.tube(
-        [
-          [-1.50, 0.97, side * 0.74],
-          [-1.18, 1.21, side * 0.66],
-          [-0.85, 1.38, side * 0.565],
-        ],
-        0.032,
-        { segments: 14, radial: 8 },
-      ),
-    );
-    // Tavan yan rayı (cant rail)
-    light.push(
-      S.tube(
-        [
-          [0.05, 1.39, side * 0.575],
-          [-0.35, 1.425, side * 0.595],
-          [-0.85, 1.38, side * 0.565],
-        ],
-        0.026,
-        { segments: 14, radial: 8 },
+        0.034,
+        { segments: 16, radial: 8 },
       ),
     );
 
@@ -525,23 +177,13 @@ function buildSkeleton(S, D) {
     light.push(beamBetween(S, [1.93, 0.44, side * 0.46], [1.97, 0.74, side * 0.48], 0.042, 0.042));
   }
 
-  // Tavan enine traversleri (ön cam üstü, B direği, arka cam üstü)
-  for (const [bx, by, bw] of [
-    [0.05, 1.40, 0.575],
-    [-0.18, 1.43, 0.59],
-    [-0.85, 1.39, 0.565],
-  ]) {
-    light.push(
-      S.tube(
-        [
-          [bx, by - 0.012, -bw],
-          [bx, by + 0.018, 0],
-          [bx, by - 0.012, bw],
-        ],
-        0.022,
-        { segments: 12, radial: 8 },
-      ),
-    );
+  // Tavan enine traversleri (ön cam üstü, B direği, arka cam üstü): tavan sacının 3,5 cm altında
+  for (const u of [0.02, -0.18, -0.83]) {
+    const pts = [-0.9, -0.5, 0, 0.5, 0.9].map((w) => {
+      const q = roof(u, w, new Vector3());
+      return [q.x, q.y - 0.036, q.z];
+    });
+    light.push(S.tube(pts, 0.018, { segments: 16, radial: 8 }));
   }
 
   // Arka pandizot (arka koltuk üstü şapkalık) enine yapısal kirişi
@@ -550,122 +192,6 @@ function buildSkeleton(S, D) {
   light.push(S.xf(S.cyl(0.022, 0.022, 1.48, 12), { r: [Math.PI / 2, 0, 0], p: [0.82, 0.84, 0] }));
 
   return { darkGeo: S.merge(dark), lightGeo: S.merge(light) };
-}
-
-/** Ön tampon: boyalı dış kabuk + alt siyah hava girişi/splitter. */
-function buildFrontBumper(S) {
-  // u: açısal sarım (-1 sağ köşe → 0 burun orta → +1 sol köşe), v: 0 alt → 1 üst
-  const bumperFn = (u, v, out) => {
-    const a = u * Math.PI * 0.5;
-    const sinA = Math.sin(a);
-    const cosA = Math.cos(a);
-    // Köşeler x = 1.71'e kadar geri sarar (ön çamurluk kemeri önünde biter)
-    const xBase = 1.72 + 0.515 * Math.pow(cosA, 0.62);
-    // Alt kenar hafif öne uzanan splitter çizgisi, üst kenar ızgara altına yaslanır
-    const yBot = lerp(0.22, 0.235, cosA);
-    const yTop = lerp(0.68, 0.51, Math.pow(cosA, 2.4));
-    const y = lerp(yBot, yTop, v);
-    const profileBulge = Math.sin(v * Math.PI) * 0.032 * cosA;
-    const x = xBase + profileBulge;
-    const wMax = halfWidthBelt(Math.min(x, 2.05)) - 0.018 * (1 - v);
-    const z = sinA * wMax * (1 - 0.03 * (1 - v));
-    out.set(x, y, z);
-  };
-
-  // Tampon yan üst köprüleri (far altından çamurluk önüne)
-  const fasciaMain = thickPatch(bumperFn, linspace(-1, 1, 28), linspace(0, 1, 10), 0.012, { flip: true });
-  // Üst burun köprüsü (ızgaranın iki yanında far altına uzanan boyalı şeritler)
-  const noseUpper = (side) =>
-    thickPatch(
-      (u, v, out) => {
-        const z = side * lerp(0.42, 0.80, u);
-        const t = u;
-        const x = lerp(2.19, 1.94, Math.pow(t, 1.35)) + Math.sin(v * Math.PI) * 0.01;
-        const y = lerp(0.51, 0.66, v) + 0.03 * t * v;
-        out.set(x, y, z);
-      },
-      linspace(0, 1, 10),
-      linspace(0, 1, 5),
-      0.01,
-      { flip: side > 0 },
-    );
-
-  const paintGeo = S.merge([fasciaMain, noseUpper(1), noseUpper(-1)]);
-
-  // Alt siyah hava ızgarası + alt splitter dudağı + yan hava perdesi çerçeveleri
-  const trimParts = [];
-  // Alt splitter
-  trimParts.push(
-    thickPatch(
-      (u, v, out) => {
-        const a = u * Math.PI * 0.48;
-        const x = 1.78 + 0.45 * Math.pow(Math.cos(a), 0.64) + v * 0.025;
-        const y = 0.215 + v * 0.025;
-        const z = Math.sin(a) * 0.82;
-        out.set(x, y, z);
-      },
-      linspace(-1, 1, 20),
-      linspace(0, 1, 3),
-      0.014,
-      { flip: true },
-    ),
-  );
-  // Alt trapez hava girişi yatay çıtaları
-  for (let i = 0; i < 3; i++) {
-    const y = 0.275 + i * 0.048;
-    const w = 0.86 + i * 0.06;
-    trimParts.push(S.xf(S.box(0.024, 0.012, w), { p: [2.215 - i * 0.004, y, 0] }));
-  }
-  // Yan hava perdesi girintileri (sağ/sol)
-  for (const side of [1, -1]) {
-    trimParts.push(
-      S.xf(S.roundedBox(0.05, 0.14, 0.16, 0.01, 2), {
-        r: [0, side * -0.45, 0],
-        p: [2.09, 0.37, side * 0.61],
-      }),
-    );
-  }
-  return { paintGeo, trimGeo: S.merge(trimParts) };
-}
-
-/** Arka tampon: boyalı dış kabuk + alt siyah difüzör. */
-function buildRearBumper(S) {
-  const bumperFn = (u, v, out) => {
-    const a = u * Math.PI * 0.5;
-    const sinA = Math.sin(a);
-    const cosA = Math.cos(a);
-    const xBase = -1.72 - 0.58 * Math.pow(cosA, 0.58);
-    const yBot = lerp(0.24, 0.30, cosA);
-    const yTop = lerp(0.75, 0.64, Math.pow(cosA, 1.5));
-    const y = lerp(yBot, yTop, v);
-    const bulge = Math.sin(v * Math.PI) * 0.028 * cosA;
-    const x = xBase - bulge;
-    const wMax = halfWidthBelt(Math.max(x, -2.12)) - 0.015 * (1 - v);
-    const z = sinA * wMax * (1 - 0.025 * (1 - v));
-    out.set(x, y, z);
-  };
-  const paintGeo = thickPatch(bumperFn, linspace(-1, 1, 28), linspace(0, 1, 10), 0.012, { flip: false });
-
-  // Alt difüzör + dikey kanatçıklar (egzoz ucu [-2.28, 0.27, -0.52] açık kalır)
-  const diffParts = [
-    thickPatch(
-      (u, v, out) => {
-        const a = u * Math.PI * 0.36;
-        const x = -2.285 + (1 - Math.cos(a)) * 0.22 + (1 - v) * 0.035;
-        const y = lerp(0.245, 0.34, v);
-        const z = Math.sin(a) * 0.74;
-        out.set(x, y, z);
-      },
-      linspace(-1, 1, 18),
-      linspace(0, 1, 4),
-      0.014,
-      { flip: false },
-    ),
-  ];
-  for (const fz of [-0.26, -0.08, 0.1, 0.28]) {
-    diffParts.push(S.xf(S.box(0.055, 0.085, 0.012), { p: [-2.265, 0.29, fz] }));
-  }
-  return { paintGeo, trimGeo: S.merge(diffParts) };
 }
 
 /** Alüminyum darbe kirişi + ezilme kutuları (ön/arka). */
@@ -704,640 +230,805 @@ function buildCrashBeam(S, { front }) {
   return S.merge(parts);
 }
 
-/** Radyatör ızgarası (yatay kanatçıklar + ince krom çerçeve, markasız). */
+/** Yüzeyin sağ/sol eşleniği. */
+const mirror = (surf, side) => (side > 0 ? surf : (a, b, out) => {
+  surf(a, b, out);
+  out.z = -out.z;
+  return out;
+});
+const offShell = (off) => (l, y, out) => shell(l, y, out, off);
+/** Yan cam yüzeyinin d kadar içi/dışı. */
+const offSide = (d) => (x, y, out) => {
+  sideSurf(x, y, out);
+  out.z += d;
+  return out;
+};
+
+// ── Far ve stop sınırları ──
+const headTop = (l) => {
+  shell(l, 0.7, tmpV);
+  return beltY(tmpV.x) - 0.005;
+};
+const headK = (l) => clamp((l - HEAD_L0) / (HEAD_L1 - HEAD_L0), 0, 1);
+const headBottom = (l) => headTop(l) - lerp(0.098, 0.03, headK(l) ** 1.15);
+const tailTop = (l) => {
+  shell(l, 0.7, tmpV);
+  return beltY(tmpV.x) - 0.03;
+};
+const tailK = (l) => clamp((l - TAIL_L0) / (TAIL_L1 - TAIL_L0), 0, 1);
+const tailBottom = (l) => tailTop(l) - lerp(0.075, 0.135, smooth(tailK(l) * 1.6));
+const tmpV = new Vector3();
+
+/** Lamba yuvası: dış yüzeyden içeri çukur (arka yüz + dört duvar). map(k, v) → [l, y]. */
+function bucket(S, map, depth, { sgn = 1, off = 0 } = {}) {
+  const ks = linspace(0, 1, 14);
+  const wall = (fn, us) =>
+    S.panel({ surf: mirror(fn, sgn), us, vs: [0, 0.5, 1], thickness: 0.003, hem: 0.0005, outward });
+  const at = (k, v, d, out) => {
+    const [l, y] = map(k, v);
+    return shell(l, y, out, off - d * depth(k));
+  };
+  return S.merge([
+    S.panel({ surf: mirror((k, v, o) => at(k, v, 1, o), sgn), us: ks, vs: [0, 0.5, 1], thickness: 0.003, hem: 0.0005, outward }),
+    wall((k, d, o) => at(k, 0, d, o), ks),
+    wall((k, d, o) => at(k, 1, d, o), ks),
+    wall((v, d, o) => at(0, v, d, o), [0, 0.5, 1]),
+    wall((v, d, o) => at(1, v, d, o), [0, 0.5, 1]),
+  ]);
+}
+
+/** Yüzeyi izleyen çubuk/şerit: l0→l1 boyunca y(l) çizgisinde h yüksekliğinde. */
+const strip = (S, l0, l1, y, h, off, thickness, sgn = 1, n = 16) =>
+  S.panel({
+    surf: mirror(offShell(off), sgn),
+    map: (l, v) => [l, y(l) + v * h],
+    us: linspace(l0, l1, n),
+    vs: [-0.5, 0.5],
+    thickness,
+    hem: Math.min(0.0015, h / 4),
+    outward,
+  });
+
+// Ön yüz satırları: alt kenar, alt hava girişi (alt/üst), ızgara (alt/üst), üst kenar
+const INTAKE = [0.262, 0.379]; // üstünde darbe kirişinin önünü kapatan dolu bant kalır
+const GRILLE = [0.51, 0.684];
+const GRILLE_L = 0.42;
+/** Izgara yanları yukarı doğru açılır. */
+const grilleShift = (u, y) => {
+  const a = Math.abs(u);
+  const hat = clamp(1 - Math.abs(a - GRILLE_L) / 0.075, 0, 1);
+  return Math.sign(u) * hat * lerp(-0.055, 0, clamp((y - GRILLE[0]) / (GRILLE[1] - GRILLE[0]), 0, 1)) * smooth((y - INTAKE[1]) / 0.08);
+};
+
+/** Ön tampon: boyalı kabuk (ızgara, alt giriş ve yan hava perdesi delikli) + siyah alt parçalar. */
+function buildFrontBumper(S) {
+  const L = lAtX(FENDER_X1 + GAP);
+  const half = [0, 0.12, 0.24, 0.345, GRILLE_L, 0.5, 0.5 + J, 0.6, 0.62, 0.7, 0.78, 0.86, 0.94, L];
+  const us = [...half.slice(1).reverse().map((v) => -v), ...half];
+  const rowY = (l, k) => {
+    const a = Math.abs(l);
+    shell(a, 0.5, tmpV);
+    const y0 = rockerY(tmpV.x);
+    const ys = a <= 0.5 ? [y0, ...INTAKE, ...GRILLE, beltY(tmpV.x)] : [y0, ...INTAKE];
+    if (a > 0.5) {
+      const top = headBottom(Math.max(a, HEAD_L0)) - GAP;
+      ys.push(lerp(INTAKE[1], top, 0.45), lerp(INTAKE[1], top, 0.88), top);
+    }
+    const i = Math.min(Math.floor(k), 4);
+    return lerp(ys[i], ys[i + 1], k - i);
+  };
+  const paintGeo = S.panel({
+    surf: shell,
+    map: (u, k) => {
+      const y = rowY(u, k);
+      return [u + grilleShift(u, y), y];
+    },
+    us,
+    vs: steps([0, 1, 2, 3, 4, 5], [2, 3, 3, 3, 2]),
+    mask: (u, k) => {
+      const a = Math.abs(u);
+      if (k > 1 && k < 2) return !(a < 0.5 || (a > 0.62 && a < 0.78));
+      if (k > 3 && k < 4) return a > GRILLE_L;
+      return true;
+    },
+    thickness: 0.012,
+    hem: 0.003,
+    outward,
+  });
+
+  const trim = [];
+  // Alt hava girişi: petek yerine yatay kanatlar + iki dikme + yüzeyi izleyen çerçeve
+  for (const y of [0.284, 0.32, 0.356]) trim.push(strip(S, -0.505, 0.505, () => y, 0.011, -0.016, 0.03, 1, 20));
+  for (const l of [-0.25, 0.25]) trim.push(strip(S, l - 0.006, l + 0.006, () => 0.32, 0.12, -0.02, 0.026, 1, 1));
+  // Girişin arkası: koyu hava kanalı
+  trim.push(strip(S, -0.52, 0.52, () => 0.318, 0.14, -0.065, 0.003, 1, 20));
+  // Yan hava perdeleri: içeri çukur, tek dikey kanat
+  for (const sgn of [1, -1]) {
+    const map = (k, v) => [lerp(0.616, 0.784, k), lerp(INTAKE[0] - 0.004, INTAKE[1] + 0.004, v)];
+    trim.push(bucket(S, map, () => 0.045, { sgn, off: -0.004 }));
+    trim.push(strip(S, 0.66, 0.672, () => 0.32, 0.12, -0.008, 0.03, sgn, 1));
+  }
+  // Alt dudak (splitter): tampon altından 18 mm öne taşar
+  trim.push(
+    S.panel({
+      surf: (l, t, out) => {
+        shell(l, 0.24, out, lerp(-0.05, 0.016, t));
+        out.y = 0.213 + 0.012 * smooth((Math.abs(l) - 0.55) / 0.4);
+        return out;
+      },
+      us: linspace(-0.96, 0.96, 28),
+      vs: [0, 0.5, 1],
+      thickness: 0.012,
+      hem: 0.003,
+      outward: () => UP,
+    }),
+  );
+  // Radyatör üst kapağı: kaput dudağının altındaki boşluğu kapatır
+  trim.push(
+    S.panel({
+      surf: (l, t, out) => {
+        shell(l, 0.7, tmpV);
+        const y = beltY(tmpV.x) - 0.014;
+        inset(l, lerp(0.002, 0.085, t), out);
+        out.y = y;
+        return out;
+      },
+      us: linspace(-0.98, 0.98, 30),
+      vs: [0, 0.5, 1],
+      thickness: 0.003,
+      hem: 0.001,
+      outward: () => UP,
+    }),
+  );
+  for (const sgn of [1, -1]) trim.push(seal(S, lAtX(FENDER_X1 + GAP / 2), 0.235, 0.77, -0.018, sgn));
+  return { paintGeo, trimGeo: S.merge(trim) };
+}
+const UP = new Vector3(0, 1, 0);
+
+/** Arka tampon: boyalı kabuk + alt siyah difüzör ve kanatçıkları + reflektör yuvaları. */
+function buildRearBumper(S) {
+  const L = LEN - lAtX(REAR_BUMPER_X - GAP);
+  const D0 = 0.64;
+  const half = [0, 0.15, 0.3, 0.45, 0.55, D0, 0.72, 0.8, 0.9, 1.0, 1.1, L];
+  const us = [...half.slice(1).reverse().map((v) => -v), ...half].map((v) => LEN + v);
+  const yAt = (l, k) => {
+    shell(l, 0.5, tmpV);
+    const ys = [rockerY(tmpV.x), 0.375, BUMPER_TOP];
+    const i = Math.min(Math.floor(k), 1);
+    return lerp(ys[i], ys[i + 1], k - i);
+  };
+  const paintGeo = S.panel({
+    surf: shell,
+    map: (l, k) => [l, yAt(l, k)],
+    us,
+    vs: steps([0, 1, 2], [4, 9]),
+    mask: (l, k) => k > 1 || Math.abs(l - LEN) > D0,
+    thickness: 0.012,
+    hem: 0.003,
+    outward,
+  });
+  const diff = [
+    S.panel({
+      surf: offShell(-0.012),
+      map: (l, k) => [l, lerp(0.262, 0.385, k)],
+      us: linspace(LEN - D0 - 0.01, LEN + D0 + 0.01, 20),
+      vs: linspace(0, 1, 5),
+      thickness: 0.008,
+      hem: 0.003,
+      outward,
+    }),
+  ];
+  for (const z of [-0.3, -0.1, 0.1, 0.3]) diff.push(strip(S, LEN - z - 0.004, LEN - z + 0.004, () => 0.312, 0.09, 0.014, 0.03, 1, 1));
+  // Tampon üst derzi
+  diff.push(strip(S, LEN - L + 0.01, LEN + L - 0.01, () => BUMPER_TOP + GAP / 2, 0.03, -0.018, 0.002, 1, 40));
+  return { paintGeo, trimGeo: S.merge(diff) };
+}
+
+/** Radyatör ızgarası: yüzeyi izleyen yatay kanatlar + krom çerçeve (markasız). */
 function buildGrille(S) {
   const slats = [];
-  // 5 yatay kanatçık + arka dikey destekler
-  for (let i = 0; i < 5; i++) {
-    const t = i / 4;
-    const y = lerp(0.525, 0.695, t);
-    const halfW = lerp(0.36, 0.43, t);
-    const pts = [];
-    for (let k = 0; k <= 8; k++) {
-      const u = -1 + (2 * k) / 8;
-      pts.push([2.225 - 0.032 * u * u - t * 0.012, y, u * halfW]);
-    }
-    for (let k = 0; k < 8; k++) {
-      slats.push(beamBetween(S, pts[k], pts[k + 1], 0.022, 0.011));
-    }
+  const n = 7;
+  const edge = (y) => GRILLE_L + grilleShift(GRILLE_L, y);
+  for (let i = 0; i < n; i++) {
+    const y = lerp(GRILLE[0] + 0.014, GRILLE[1] - 0.014, i / (n - 1));
+    slats.push(strip(S, -edge(y), edge(y), () => y, 0.0075, -0.012, 0.028, 1, 18));
   }
-  for (const dz of [-0.26, -0.09, 0.09, 0.26]) {
-    slats.push(S.xf(S.box(0.024, 0.175, 0.012), { p: [2.205, 0.61, dz] }));
-  }
-
-  // Altıgen / trapez dış çerçeve (krom)
-  const framePts = [
-    [2.212, 0.708, -0.435],
-    [2.222, 0.712, 0],
-    [2.212, 0.708, 0.435],
-    [2.208, 0.59, 0.425],
-    [2.218, 0.515, 0.355],
-    [2.23, 0.512, 0],
-    [2.218, 0.515, -0.355],
-    [2.208, 0.59, -0.425],
-  ];
-  const frame = S.tube(framePts, 0.012, { segments: 32, radial: 8, closed: true, tension: 0.15 });
-  return { slatsGeo: S.merge(slats), frameGeo: frame };
+  for (const l of [-0.21, 0, 0.21]) slats.push(strip(S, l - 0.004, l + 0.004, () => (GRILLE[0] + GRILLE[1]) / 2, GRILLE[1] - GRILLE[0], -0.022, 0.018, 1, 1));
+  const ring = [];
+  const push = (l, y) => ring.push(shell(l, y, new Vector3(), 0.001));
+  const yb = GRILLE[0] + 0.002;
+  const yt = GRILLE[1] - 0.002;
+  for (const l of linspace(-edge(yb) + 0.01, edge(yb) - 0.01, 10)) push(l, yb);
+  for (const y of linspace(yb + 0.012, yt - 0.012, 4)) push(edge(y) - 0.002, y);
+  for (const l of linspace(edge(yt) - 0.01, -edge(yt) + 0.01, 10)) push(l, yt);
+  for (const y of linspace(yt - 0.012, yb + 0.012, 4)) push(-edge(y) + 0.002, y);
+  return { slatsGeo: S.merge(slats), frameGeo: S.tube(ring, 0.0065, { segments: 120, radial: 8, closed: true, tension: 0.4 }) };
 }
 
-/** Ön çamurluk (tekerlek kemeri kesitli + üst omuz dönüşlü + kemer dudağı). */
-function buildFrontFender(S, D, side) {
-  const x0 = FRONT_DOOR_X1 + PANEL_GAP; // 0.902
-  const x1 = 1.98;
-  const xs = archXSamples(x0, x1, D.onAksX, ARCH_R);
-
-  // Dış yan gövde yaması (kemer boşluğu kesilmiş)
-  const sideFn = (x, v, out) => {
-    const yArch = archCutY(x, D.onAksX, ARCH_R, D.tekerYaricap);
-    const yLo = Math.max(rockerY(x), yArch);
-    // Far yuvası için x > 1.88 üst kesiti hafif alçalır
-    let yHi = beltY(x);
-    if (x > 1.86) {
-      const ft = smooth((x - 1.86) / (x1 - 1.86));
-      yHi -= 0.095 * ft;
-    }
-    const y = lerp(yLo, yHi, v);
-    let z = flankHalfZ(x, y);
-    // Tekerlek kemeri etrafında hafif dışa kabaran çamurluk dudağı
-    if (yArch > 0) {
-      const dist = y - yArch;
-      z += 0.014 * Math.exp(-Math.pow(dist / 0.045, 2));
-    }
-    out.set(x, y, side * z);
-  };
-  const sidePatch = thickPatch(sideFn, xs, linspace(0, 1, 10), 0.008, { flip: side < 0 });
-
-  // Üst omuz şeridi (çamurluk sırtından kaput kenar boşluğuna kadar içe dönüş)
-  const topXs = linspace(x0, 1.90, 16);
-  const topFn = (x, v, out) => {
-    const yOuter = beltY(x);
-    const zOuter = flankHalfZ(x, yOuter);
-    const hp = new Vector3();
-    hoodPoint(x, side, hp);
-    const zInner = Math.abs(hp.z) + PANEL_GAP;
-    const yInner = hp.y;
-    const z = lerp(zOuter, zInner, v);
-    const y = lerp(yOuter, yInner, v) + Math.sin(v * Math.PI) * 0.012;
-    out.set(x, y, side * z);
-  };
-  const topPatch = thickPatch(topFn, topXs, linspace(0, 1, 5), 0.008, { flip: side < 0 });
-
-  // Kemer iç dönüş dudağı (davlumbaz ağzı kalınlığı)
-  const lipPts = [];
-  for (let i = 0; i <= 18; i++) {
-    const ang = (i / 18) * Math.PI;
-    const x = D.onAksX - Math.cos(ang) * ARCH_R;
-    const y = D.tekerYaricap + Math.sin(ang) * ARCH_R;
-    if (y >= rockerY(x) - 0.005) {
-      lipPts.push([x, y, side * (flankHalfZ(x, y) - 0.006)]);
-    }
-  }
-  const archLip = S.tube(lipPts, 0.012, { segments: 20, radial: 6 });
-
-  return S.merge([sidePatch, topPatch, archLip]);
-}
-
-/** Arka çamurluk / yan panel (tekerlek kemeri + C direği yelkeni + bagaj üst yan rayı). */
-function buildRearQuarter(S, D, side) {
-  const x0 = -2.26;
-  const x1 = REAR_DOOR_X0 - PANEL_GAP; // -1.104
-  const xs = archXSamples(x0, x1, D.arkaAksX, ARCH_R);
-
-  // Alt/orta yan gövde (arka teker kemeri kesilmiş + arka stop yuvası girintisi)
-  const sideFn = (x, v, out) => {
-    const yArch = archCutY(x, D.arkaAksX, ARCH_R, D.tekerYaricap);
-    const yLo = Math.max(rockerY(x), yArch);
-    const yHi = beltY(x);
-    const y = lerp(yLo, yHi, v);
-    let z = flankHalfZ(x, y);
-    if (yArch > 0) {
-      const dist = y - yArch;
-      z += 0.015 * Math.exp(-Math.pow(dist / 0.048, 2));
-    }
-    out.set(x, y, side * z);
-  };
-  const sidePatch = thickPatch(sideFn, xs, linspace(0, 1, 10), 0.008, { flip: side < 0 });
-
-  // C direği dış yelken paneli (arka cam ile arka yan cam arasındaki boyalı sütun)
-  const cPillarFn = (u, v, out) => {
-    // v: 0 bel çizgisi → 1 tavan kenarı; u: 0 arka cam kenarı → 1 arka kapı camı arkası
-    const xRear = lerp(-1.55, -0.85, v);
-    const xFront = lerp(-1.26, -0.85, v) - 0.12 * (1 - v);
-    const x = lerp(xRear, xFront, u);
-    const s = v;
-    sideGreenhousePoint(x, s, side, out);
-  };
-  const cPillar = thickPatch(cPillarFn, linspace(0, 1, 6), linspace(0, 1, 10), 0.01, { flip: side < 0 });
-
-  // Bagaj kapağı yan üst omuz şeridi (x ∈ [-2.25, -1.55])
-  const deckXs = linspace(-2.25, -1.55, 12);
-  const deckSideFn = (x, v, out) => {
-    const yOuter = beltY(x);
-    const zOuter = flankHalfZ(x, yOuter);
-    const t = clamp((-1.55 - x) / (2.25 - 1.55), 0, 1);
-    const zInner = lerp(0.68, 0.59, t) + PANEL_GAP;
-    const yInner = lerp(1.02, 0.99, t);
-    const z = lerp(zOuter, zInner, v);
-    const y = lerp(yOuter, yInner, v) + Math.sin(v * Math.PI) * 0.008;
-    out.set(x, y, side * z);
-  };
-  const deckSide = thickPatch(deckSideFn, deckXs, linspace(0, 1, 4), 0.008, { flip: side < 0 });
-
-  // Arka kemer iç dudağı
-  const lipPts = [];
-  for (let i = 0; i <= 18; i++) {
-    const ang = (i / 18) * Math.PI;
-    const x = D.arkaAksX - Math.cos(ang) * ARCH_R;
-    const y = D.tekerYaricap + Math.sin(ang) * ARCH_R;
-    if (x <= x1 + 0.01 && y >= rockerY(x) - 0.005) {
-      lipPts.push([x, y, side * (flankHalfZ(x, y) - 0.006)]);
-    }
-  }
-  const archLip = S.tube(lipPts, 0.012, { segments: 18, radial: 6 });
-
-  return S.merge([sidePatch, cPillar, deckSide, archLip]);
-}
-
-/** Kapı (ön veya arka): boyalı alt kapı sacı + kapı kolu (M.boya), pencere çerçevesi + fitil (M.plastik). */
-function buildDoor(S, D, { front, side }) {
-  const x0 = front ? FRONT_DOOR_X0 : REAR_DOOR_X0;
-  const x1 = front ? FRONT_DOOR_X1 : REAR_DOOR_X1;
-  const xs = front ? linspace(x0, x1, 14) : archXSamples(x0, x1, D.arkaAksX, ARCH_R);
-
-  const skinFn = (x, v, out) => {
-    const yArch = front ? -1 : archCutY(x, D.arkaAksX, ARCH_R, D.tekerYaricap);
-    const yLo = Math.max(rockerY(x) + 0.055, yArch);
-    const yHi = beltY(x);
-    const y = lerp(yLo, yHi, v);
-    const z = flankHalfZ(x, y);
-    out.set(x, y, side * z);
-  };
-  const panel = thickPatch(skinFn, xs, linspace(0, 1, 10), 0.018, { flip: side < 0 });
-
-  // Kapı kolu (gövde rengi dış tutamak)
-  const hx = front ? 0.03 : -0.92;
-  const hy = beltY(hx) - 0.105;
-  const hz = side * (flankHalfZ(hx, hy) + 0.014);
-  const handle = S.xf(S.roundedBox(0.145, 0.032, 0.024, 0.008, 2), { p: [hx, hy, hz] });
-
-  // Cam çerçevesi ve bel çizgisi fitili (M.plastik)
-  const trim = [];
-  const p = new Vector3();
-  // Bel çizgisi yatay çıtası
-  const beltPts = [];
-  for (let i = 0; i <= 8; i++) {
-    const x = lerp(x0 + 0.008, x1 - 0.008, i / 8);
-    sideGreenhousePoint(x, 0.01, side, p);
-    beltPts.push([p.x, p.y, p.z + side * 0.004]);
-  }
-  trim.push(S.tube(beltPts, 0.01, { segments: 12, radial: 6 }));
-
-  // Üst cam çerçevesi (kapı üst yayı + direk çıtası)
-  const topPts = [];
-  const xTop0 = front ? -0.15 : -1.04;
-  const xTop1 = front ? 0.87 : -0.16;
-  for (let i = 0; i <= 10; i++) {
-    const t = i / 10;
-    const x = lerp(xTop0, xTop1, t);
-    const s = front ? (x > 0.05 ? clamp(1 - (x - 0.05) / 0.9, 0.02, 0.99) : 0.99) : x < -0.84 ? clamp(1 - (-0.84 - x) / 0.42, 0.15, 0.99) : 0.99;
-    sideGreenhousePoint(x, s, side, p);
-    topPts.push([p.x, p.y, p.z + side * 0.004]);
-  }
-  trim.push(S.tube(topPts, 0.013, { segments: 16, radial: 6 }));
-
-  // B direği tarafı dikey cam çerçevesi
-  const bX = front ? x0 + 0.01 : x1 - 0.01;
-  const bPts = [];
-  for (let i = 0; i <= 6; i++) {
-    sideGreenhousePoint(bX, i / 6, side, p);
-    bPts.push([p.x, p.y, p.z + side * 0.004]);
-  }
-  trim.push(S.tube(bPts, 0.013, { segments: 8, radial: 6 }));
-
-  return { paintGeo: S.merge([panel, handle]), trimGeo: S.merge(trim) };
-}
-
-/** Bagaj kapağı: üst yatay güverte + hafif spoyler dudağı + arka dikey panel. */
-function buildTrunkLid(S) {
-  // Tek sürekli u∈[0,1] (arka cam altından arka tampon üstüne), v∈[-1,1]
-  const trunkFn = (u, v, out) => {
-    if (u <= 0.58) {
-      // Üst güverte: x = -1.554 → -2.265
-      const t = u / 0.58;
-      const x = lerp(-1.554, -2.265, t) + 0.025 * v * v * (1 - 0.2 * t);
-      const hw = lerp(0.675, 0.585, t);
-      // Hafif kavisli arka spoyler dudağı u ≈ 0.58
-      const lip = 0.016 * Math.exp(-Math.pow((t - 0.96) / 0.1, 2));
-      const y = lerp(1.02, 0.985, t) + 0.018 * (1 - v * v) + lip;
-      out.set(x, y, v * hw);
-    } else {
-      // Arka dikey yüz: y = 0.985 → 0.655
-      const t = (u - 0.58) / 0.42;
-      const hw = lerp(0.585, 0.55, t);
-      const y = lerp(0.985, 0.655, t);
-      // Plaka yuvası için ortada hafif içe girinti
-      const pocket = t > 0.28 && t < 0.78 && Math.abs(v) < 0.42 ? 0.014 : 0;
-      const x = lerp(-2.265, -2.295, t) + 0.025 * v * v + pocket;
-      out.set(x, y, v * hw);
-    }
-  };
-  const uVals = sortedUnique([...linspace(0, 0.58, 12), ...linspace(0.58, 1, 10)]);
-  return thickPatch(trunkFn, uVals, linspace(-1, 1, 16), 0.012, { flip: false });
-}
-
-/** Yan cam yaması (ön veya arka kapı camı, M.cam). */
-function buildSideGlass(front, side) {
-  const fn = (u, v, out) => {
-    if (front) {
-      // Alt kenar: x ∈ [-0.14, 0.86]; üst kenar A direği boyunca daralır
-      const xBot = lerp(-0.14, 0.86, u);
-      const xTop = lerp(-0.14, 0.06, u);
-      const x = lerp(xBot, xTop, v);
-      sideGreenhousePoint(x, lerp(0.02, 0.97, v), side, out);
-    } else {
-      // Arka yan cam: alt kenar [-1.32, -0.16], üst kenar C direği boyunca [-0.86, -0.16]
-      const xBot = lerp(-1.32, -0.16, u);
-      const xTop = lerp(-0.86, -0.16, u);
-      const x = lerp(xBot, xTop, v);
-      sideGreenhousePoint(x, lerp(0.02, 0.97, v), side, out);
-    }
-  };
-  return singlePatch(fn, linspace(0, 1, 12), linspace(0, 1, 8), { flip: side < 0 });
-}
-
-/** Far (iç projektör/reflektör gövdesi M.krom + şeffaf dış cam M.far). */
-function buildHeadlight(S, side) {
-  // Köşeyi saran kama biçimli modern far
-  const lensFn = (u, v, out) => {
-    const zAbs = lerp(0.445, 0.805, u);
-    const x = lerp(2.195, 1.88, Math.pow(u, 1.2)) + Math.sin(v * Math.PI) * 0.012;
-    const yBot = lerp(0.635, 0.695, u);
-    const yTop = lerp(0.715, 0.79, u);
-    const y = lerp(yBot, yTop, v);
-    out.set(x, y, side * zAbs);
-  };
-  const lensGeo = singlePatch(lensFn, linspace(0, 1, 12), linspace(0, 1, 6), { flip: side > 0 });
-
-  // İç reflektör yuvası + çift projektör merceği
-  const housing = [
-    S.xf(S.roundedBox(0.14, 0.075, 0.31, 0.015, 2), {
-      r: [0, side * -0.58, 0.14],
-      p: [2.00, 0.705, side * 0.61],
-    }),
-    S.xf(S.cyl(0.028, 0.032, 0.045, 16), { r: [0, 0, Math.PI / 2], p: [2.11, 0.69, side * 0.54] }),
-    S.xf(S.cyl(0.025, 0.028, 0.045, 16), { r: [0, 0, Math.PI / 2], p: [2.04, 0.71, side * 0.66] }),
-  ];
-  return { housingGeo: S.merge(housing), lensGeo };
-}
-
-/** Arka stop lambası (köşeyi saran yatay LED şeritli blok, M.stop). */
-function buildTaillight(side) {
-  const stopFn = (u, v, out) => {
-    const zAbs = lerp(0.46, 0.815, u);
-    const x = lerp(-2.275, -1.98, Math.pow(u, 1.55)) - Math.sin(v * Math.PI) * 0.01;
-    const yBot = lerp(0.785, 0.805, u);
-    const yTop = lerp(0.905, 0.925, u);
-    const y = lerp(yBot, yTop, v);
-    out.set(x, y, side * zAbs);
-  };
-  return thickPatch(stopFn, linspace(0, 1, 12), linspace(0, 1, 6), 0.04, { flip: side < 0 });
-}
-
-/** Yan ayna: boyalı dış kapak (M.boya) + üçgen ayak ve çerçeve (M.plastik). */
-function buildMirror(S, side) {
-  // Z genişliği |z| ≤ 0.975 (araç zarfı ±1.0 içinde)
-  const cap = S.xf(S.roundedBox(0.095, 0.095, 0.145, 0.032, 3), {
-    r: [0, side * -0.18, 0],
-    p: [0.695, 1.035, side * 0.90],
+/** Çamurluk kemerinin içe dönen dudağı. */
+function archReturn(S, axleX, side, a0, a1) {
+  const c = new Vector3(axleX, 0.316, 0);
+  const inw = new Vector3();
+  return S.panel({
+    surf: mirror((a, d, out) => {
+      const x = axleX + Math.cos(a) * (ARCH_R - 0.001);
+      const y = 0.316 + Math.sin(a) * (ARCH_R - 0.001);
+      shell(lAtX(x), y, out);
+      out.z -= d;
+      return out;
+    }, side),
+    us: linspace(a0, a1, 28),
+    vs: [0.001, 0.035],
+    thickness: 0.002,
+    hem: 0.0005,
+    outward: (p) => inw.set(c.x - p.x, c.y - p.y, 0),
   });
-  const stalk = S.merge([
-    S.xf(S.roundedBox(0.11, 0.07, 0.032, 0.008, 2), { p: [0.75, 0.995, side * 0.825] }),
-    beamBetween(S, [0.74, 0.995, side * 0.825], [0.70, 1.02, side * 0.875], 0.028, 0.024),
-    S.xf(S.box(0.012, 0.075, 0.125), {
-      r: [0, side * -0.18, 0],
-      p: [0.652, 1.035, side * 0.90],
+}
+
+/** Kemer kesitli panelde x düğümleri: kemer çevresinde yoğun, ağızlarda çift düğüm. */
+function archXs(x0, x1, axleX) {
+  const xs = linspace(x0, x1, 14);
+  for (const e of [axleX - ARCH_R, axleX + ARCH_R]) xs.push(e - J, e + J);
+  for (let i = 1; i < 26; i++) xs.push(axleX - Math.cos((i / 26) * Math.PI) * (ARCH_R - J));
+  const s = xs.filter((x) => x >= x0 - 1e-9 && x <= x1 + 1e-9).sort((a, b) => a - b);
+  const keep = [s[0]];
+  for (const x of s) if (x - keep[keep.length - 1] > J * 1.5 || Math.abs(Math.abs(x - axleX) - ARCH_R) < J * 1.5) if (x > keep[keep.length - 1]) keep.push(x);
+  return keep;
+}
+/** Yan panel satırları: 0 alt kenar, 1 karakter çizgisi, 2 bel çizgisi; çizgi çevresinde sık. */
+const SIDE_ROWS = [0, 0.05, 0.14, 0.26, 0.4, 0.54, 0.67, 0.78, 0.86, 0.92, 0.96, 1, 1.07, 1.16, 1.28, 1.45, 1.65, 1.84, 2];
+const sideRow = (x, lo, hi, v) => (v <= 1 ? lerp(lo, creaseY(x), v) : lerp(creaseY(x), hi, v - 1));
+/** Derz fitili: iki panel arasındaki boşluğun arkasını kapatan siyah dikey bant. */
+const seal = (S, l, y0, y1, off, sgn) =>
+  S.panel({
+    surf: mirror(offShell(off), sgn),
+    map: (u, v) => [u, lerp(y0, y1, v)],
+    us: [l - 0.016, l + 0.016],
+    vs: linspace(0, 1, 14),
+    thickness: 0.002,
+    hem: 0.0005,
+    outward,
+  });
+const lowerY = (x) => archY(x) ?? rockerY(x);
+
+/** Omuz çizgisi ile kaput/bagaj kapağı arasındaki yatay şerit. */
+function shoulderStrip(S, l0, l1, insetFn, topY, side) {
+  const inner = new Vector3();
+  return S.panel({
+    surf: mirror((l, t, out) => {
+      shell(l, 0.6, tmpV);
+      const x = tmpV.x;
+      inset(l, insetFn(x) - GAP, inner);
+      inner.y = topY(inner.x, inner.z);
+      shell(l, beltY(x), out);
+      out.lerp(inner, t);
+      out.y += Math.sin(clamp(t, 0, 1) * Math.PI) * 0.05 * insetFn(x);
+      return out;
+    }, side),
+    us: linspace(l0, l1, 22),
+    vs: linspace(0, 1, 5),
+    thickness: 0.008,
+    outward: () => UP,
+  });
+}
+
+/** Ön çamurluk: kemer kesitli yan yüz + üst omuz + kemer dudağı. */
+function buildFrontFender(S, D, side) {
+  const x0 = FRONT_DOOR[1] + GAP;
+  const skin = S.panel({
+    surf: mirror((l, y, o) => shell(l, y, o), side),
+    map: (x, v) => [lAtX(x), sideRow(x, lowerY(x), beltY(x), v)],
+    us: archXs(x0, FENDER_X1, D.onAksX),
+    vs: SIDE_ROWS,
+    thickness: 0.008,
+    outward,
+  });
+  const top = shoulderStrip(S, lAtX(FENDER_X1), lAtX(x0), hoodInset, hoodY, side);
+  return S.merge([skin, top, archReturn(S, D.onAksX, side, 0.02, Math.PI - 0.02)]);
+}
+
+/** C direğinin tavan tarafındaki genişliği; arka cam bunun içinden başlar. */
+const cWidth = (u) => 0.03 + 0.135 * smooth((-0.88 - u) / 0.66);
+
+/** Arka yan panel: kemer kesitli yan yüz, stop yuvası, C direği ve bagaj omzu. */
+function buildRearQuarter(S, D, side) {
+  const x1 = REAR_DOOR[0] - GAP;
+  const xs = archXs(REAR_BUMPER_X + J, x1, D.arkaAksX);
+  const ls = [...xs.reverse().map(lAtX)];
+  const lb = lAtX(REAR_BUMPER_X);
+  ls.push(lb + J, ...steps([lb + 0.05, TAIL_L0 - GAP], 3), ...steps([TAIL_L0 - GAP, TAIL_L1], 16).slice(1));
+  const skin = S.panel({
+    surf: mirror((l, y, o) => shell(l, y, o), side),
+    map: (l, k) => {
+      shell(l, 0.6, tmpV);
+      const x = tmpV.x;
+      const yLo = l <= lb ? lowerY(x) : BUMPER_TOP + GAP;
+      const ys = [yLo, tailBottom(l) - GAP, tailTop(l) + GAP, beltY(x)];
+      const i = Math.min(Math.floor(k), 2);
+      return [l, lerp(ys[i], ys[i + 1], k - i)];
+    },
+    us: ls,
+    vs: [...SIDE_ROWS.filter((v) => v <= 1), 1.04, 1.12, 1.25, 1.45, 1.7, 2, 2.5, 3],
+    mask: (l, k) => !(l > TAIL_L0 - GAP && k > 1 && k < 2),
+    thickness: 0.008,
+    outward,
+  });
+  const cPillar = S.panel({
+    surf: mirror((u, b, o) => rail(u, b, o), side),
+    map: (u, v) => {
+      const a = -cWidth(u);
+      const b = Math.max(railY(u) - beltY(u), 0.004) + 0.006;
+      return [u, v < 0 ? -v * a : v * b];
+    },
+    us: linspace(-1.565, x1, 14),
+    vs: [-1, -0.75, -0.5, -0.25, -0.1, 0, 0.05, 0.12, 0.25, 0.45, 0.7, 1],
+    thickness: 0.01,
+    outward,
+  });
+  const deck = shoulderStrip(S, lAtX(-1.5), TAIL_L1, deckInset, deckY, side);
+  return S.merge([skin, cPillar, deck, archReturn(S, D.arkaAksX, side, 0.95, Math.PI - 0.02)]);
+}
+
+/** Yan rayın d içinden geçen çizgi bel çizgisine kadar hangi x'e uzanıyor (ön uç)? */
+function frontLimit(d, margin = 0.004) {
+  let a = 0.3;
+  let b = 0.92;
+  for (let i = 0; i < 40; i++) {
+    const m = (a + b) / 2;
+    if (railY(m) - drop(m, d) > beltY(m) + margin) a = m;
+    else b = m;
+  }
+  return a;
+}
+const FRAME_IN = 0.046; // boyalı ray ile kapı çerçevesi arasındaki derz
+const FRAME_OUT = 0.076; // çerçevenin cam tarafı
+const glassTop = (x) => railY(x) - drop(x, FRAME_OUT - 0.006);
+const SAIL_X = 0.655; // ayna üçgeni burada başlar
+
+/** Kapı: sac + kol; pencere çerçevesi, bel fitili, ayna üçgeni ve iç döşeme ayrı malzeme. */
+function buildDoor(S, D, { front, side }) {
+  const [x0, x1] = front ? FRONT_DOOR : REAR_DOOR;
+  const m = (f) => mirror(f, side);
+  const lo = (x) => (front ? rockerY(x) + 0.058 : Math.max(rockerY(x) + 0.058, archY(x) ?? 0));
+  const skin = S.panel({
+    surf: m((l, y, o) => shell(l, y, o)),
+    map: (x, v) => [lAtX(x), sideRow(x, lo(x), beltY(x) - 0.002, v)],
+    us: front ? linspace(x0, x1, 14) : linspace(x0, x1, 30),
+    vs: SIDE_ROWS,
+    thickness: 0.018,
+    outward,
+  });
+  // Kapı kolu: gövde renginde tutamak, arkasında çukur
+  const hx = front ? 0.0 : -0.95;
+  const hy = beltY(hx) - 0.1;
+  const l0 = lAtX(hx + 0.085);
+  const l1 = lAtX(hx - 0.085);
+  const handle = S.panel({
+    surf: m((l, y, o) => {
+      const t = clamp((l - l0) / (l1 - l0), 0, 1);
+      return shell(l, y, o, 0.004 + 0.02 * Math.sin(Math.PI * clamp(t * 1.15, 0, 1)) ** 0.5);
     }),
+    map: (l, v) => [l, hy + v * 0.0125],
+    us: linspace(l0, l1, 12),
+    vs: [-1, -0.5, 0, 0.5, 1],
+    thickness: 0.009,
+    hem: 0.004,
+    outward,
+  });
+
+  const trim = [];
+  trim.push(strip(S, l0 + 0.012, l1 - 0.012, () => hy, 0.044, 0.0012, 0.002, side, 6));
+  const uF = front ? frontLimit(FRAME_OUT) : x1;
+  const uR = front ? x0 : x0 + 0.002;
+  // Kapı fitilleri: ön kapı A ve B direği derzini, arka kapı arka kenarı kapatır
+  for (const x of front ? [x1 + GAP / 2, x0 - GAP / 2] : [x0 - GAP / 2]) {
+    trim.push(seal(S, lAtX(x), Math.max(rockerY(x) + 0.058, (archY(x - 0.016) ?? 0) + 0.03), beltY(x) - 0.012, -0.024, side));
+  }
+  // Üst çerçeve
+  trim.push(
+    S.panel({
+      surf: m((u, b, o) => rail(u, b, o)),
+      map: (u, v) => [u, drop(u, lerp(FRAME_IN, FRAME_OUT, v))],
+      us: linspace(uR, uF, 18),
+      vs: [0, 0.5, 1],
+      thickness: 0.02,
+      outward,
+    }),
+  );
+  // Dikey çerçeveler (B direği tarafı; arka kapıda C direği tarafı da)
+  const post = (a, b) =>
+    trim.push(
+      S.panel({
+        surf: m(offSide(-0.001)),
+        map: (x, v) => [x, lerp(beltY(x) - 0.004, glassTop(x), v)],
+        us: [a, (a + b) / 2, b],
+        vs: linspace(0, 1, 6),
+        thickness: 0.02,
+        outward,
+      }),
+    );
+  if (front) post(x0, x0 + 0.044);
+  else {
+    post(x1 - 0.044, x1);
+    post(x0 + 0.004, x0 + 0.04);
+  }
+  // Ayna üçgeni
+  if (front) {
+    trim.push(
+      S.panel({
+        surf: m(offSide(0.001)),
+        map: (x, v) => [x, lerp(beltY(x) - 0.004, Math.max(glassTop(x), beltY(x)), v)],
+        us: linspace(SAIL_X, frontLimit(FRAME_OUT - 0.006, 0.001), 8),
+        vs: [0, 0.5, 1],
+        thickness: 0.012,
+        outward,
+      }),
+    );
+  }
+  // Bel fitili
+  trim.push(
+    S.panel({
+      surf: m(offSide(0.0035)),
+      map: (x, v) => [x, beltY(x) + lerp(-0.006, 0.013, v)],
+      us: linspace(x0 + 0.004, front ? frontLimit(FRAME_OUT - 0.006) : x1 - 0.004, 14),
+      vs: [0, 1],
+      thickness: 0.012,
+      outward,
+    }),
+  );
+  // İç döşeme ve kolçak
+  const card = (l, y, o) => shell(l, y, o, -0.05);
+  trim.push(
+    S.panel({
+      surf: m(card),
+      map: (x, v) => [lAtX(x), lerp(lo(x) + 0.04, beltY(x) - 0.012, v)],
+      us: front ? linspace(x0 + 0.03, x1 - 0.05, 8) : linspace(x0 + 0.05, x1 - 0.03, 14),
+      vs: linspace(0, 1, 5),
+      thickness: 0.006,
+      outward,
+    }),
+  );
+  const ax = front ? 0.3 : -0.55;
+  shell(lAtX(ax), 0.68, tmpV);
+  trim.push(S.xf(S.roundedBox(front ? 0.42 : 0.34, 0.05, 0.05, 0.014, 2), { p: [ax, 0.68, side * (tmpV.z - 0.078)] }));
+  return { paintGeo: S.merge([skin, handle]), trimGeo: S.merge(trim) };
+}
+
+/** Kaput. */
+function buildHood(S) {
+  const xr = (w) => 0.946 + 0.028 * (1 - w * w);
+  return S.panel({
+    surf: (u, w, out) => {
+      const xs = lerp(xr(1), HOOD_C.x, u);
+      const z = w * lerp(hoodZ(xs), HOOD_C.z, smooth((u - 0.985) / 0.015));
+      const x = lerp(xr(w), hoodX(Math.abs(w) * HOOD_C.z), u);
+      return out.set(x, lerp(hoodY(x, z), beltY(x + 0.056 * (1 - 0.4 * (z / 0.556) ** 2)) + 0.001, smooth((u - 0.86) / 0.14)), z);
+    },
+    us: [...linspace(0, 0.86, 18), 0.89, 0.92, 0.945, 0.965, 0.985, 1],
+    vs: linspace(-1, 1, 44),
+    thickness: 0.014,
+    hem: 0.003,
+    outward: () => UP,
+  });
+}
+
+/** Bagaj kapağı: üst güverte, spoyler dudağı ve arka yüz tek yüzey; plaka yuvası + krom çıta ayrı. */
+function buildTrunkLid(S) {
+  const W = 0.556;
+  const back = new Vector3(-1, 0.6, 0);
+  const paintGeo = S.panel({
+    surf: (t, w, out) => {
+      if (t <= 1) {
+        const xf = -1.556 - 0.07 * (1 - w * w);
+        const xs = lerp(-1.556, DECK_C.x, t);
+        const z = w * deckZ(xs);
+        const x = lerp(xf, deckX(Math.abs(w) * DECK_C.z), t);
+        return out.set(x, deckY(x, z), z);
+      }
+      const q = t - 1;
+      const zE = w * DECK_C.z;
+      const xE = deckX(Math.abs(zE));
+      const yE = deckY(xE, zE);
+      shell(LEN - w * W, lerp(yE, BUMPER_TOP + GAP, q), out);
+      const k = smooth(q / 0.09); // güverte kenarından arka yüze yumuşak dönüş
+      out.x = lerp(xE, out.x, k);
+      out.z = lerp(zE, out.z, k);
+      return out;
+    },
+    us: [...linspace(0, 0.88, 12), 0.93, 0.965, 0.985, 1.0, 1.015, 1.03, 1.05, 1.07, 1.09, 1.12, 1.2, 1.32, 1.45, 1.6, 1.8, 2],
+    vs: linspace(-1, 1, 22),
+    thickness: 0.012,
+    hem: 0.003,
+    outward: () => back,
+  });
+  const trimGeo = S.merge([
+    strip(S, LEN - 0.3, LEN + 0.3, () => 0.795, 0.15, 0.001, 0.006, 1, 14),
+    strip(S, LEN - 0.32, LEN + 0.32, () => 0.882, 0.018, 0.012, 0.014, 1, 14),
+    ...[1, -1].map((sgn) => seal(S, TAIL_L1 + 0.003, BUMPER_TOP, 0.97, -0.018, sgn)),
   ]);
-  return { capGeo: cap, stalkGeo: stalk };
+  return { paintGeo, trimGeo };
+}
+
+/** Boş plaka: yüzeyi izleyen düz levha (uv 0–1). */
+function buildPlate(S, front) {
+  const c = front ? 0 : LEN;
+  const [x, y] = [shell(c, front ? 0.45 : 0.795, tmpV, front ? 0.012 : 0.01).x, front ? 0.45 : 0.795];
+  const g = S.box(0.52, 0.112, 0.006);
+  return S.xf(g, { r: [0, front ? Math.PI / 2 : -Math.PI / 2, 0], p: [x, y, 0] });
+}
+
+/** Yan cam (kapı camı). */
+function buildSideGlass(S, front, side) {
+  const [a, b] = front ? [FRONT_DOOR[0] + 0.036, SAIL_X + 0.008] : [REAR_DOOR[0] + 0.034, REAR_DOOR[1] - 0.036];
+  return S.panel({
+    surf: mirror(offSide(-0.008), side),
+    map: (x, v) => [x, lerp(beltY(x) - 0.01, glassTop(x) + 0.004, v)],
+    us: linspace(a, b, 14),
+    vs: linspace(0, 1, 8),
+    thickness: 0,
+    outward,
+  });
+}
+
+/** Ön/arka cam: tavan yüzeyinin devamı; kenarları siyah seramik bantla (doku) biter. */
+function buildScreen(S, front) {
+  const edge = front ? () => 0.041 : (u) => cWidth(u) + 0.001;
+  return S.panel({
+    surf: roof,
+    map: (u, w) => [u, w * (1 - edge(u) / railZ(u))],
+    us: front ? linspace(0.058, 0.892, 16) : linspace(-1.545, -0.862, 16),
+    vs: linspace(-1, 1, 20),
+    thickness: 0,
+    outward: () => UP,
+  });
+}
+
+/** Far: siyah yuva, krom çerçeveli iki mercek, gündüz farı şeridi, saydam dış cam. */
+function buildHeadlight(S, side) {
+  const map = (k, v) => {
+    const l = lerp(HEAD_L0, HEAD_L1, k);
+    return [l, lerp(headBottom(l), headTop(l), v)];
+  };
+  const housing = bucket(S, map, (k) => lerp(0.07, 0.022, k), { sgn: side, off: -0.002 });
+  const chrome = [];
+  for (const [k, r] of [[0.16, 0.034], [0.42, 0.029]]) {
+    const [l, y] = map(k, 0.55);
+    const p = shell(l, y, new Vector3(), -0.04);
+    const yaw = -lerp(0.12, 0.45, k);
+    const at = { r: [0, side * yaw, 0], p: [p.x, p.y, side * p.z] };
+    chrome.push(S.xf(S.xf(S.lathe([[r * 0.8, -0.02], [r * 0.82, 0.012], [r, 0.02], [r * 1.06, 0.014], [r * 1.06, -0.02]], 28), { r: [0, 0, -Math.PI / 2] }), at));
+    chrome.push(S.xf(S.xf(S.sphere(r * 0.78, 20, 14), { s: [0.5, 1, 1] }), at));
+  }
+  const led = [
+    S.panel({
+      surf: mirror(offShell(-0.012), side),
+      map: (k, v) => {
+        const l = lerp(HEAD_L0 + 0.012, HEAD_L1 - 0.03, k);
+        return [l, headBottom(l) + 0.008 + v * 0.008];
+      },
+      us: linspace(0, 1, 18),
+      vs: [0, 1],
+      thickness: 0.004,
+      hem: 0.001,
+      outward,
+    }),
+  ];
+  const lens = S.panel({ surf: mirror((l, y, o) => shell(l, y, o), side), map, us: linspace(0, 1, 18), vs: linspace(0, 1, 6), thickness: 0, outward });
+  return { housingGeo: housing, chromeGeo: S.merge(chrome), ledGeo: S.merge(led), lensGeo: lens };
+}
+
+/** Stop lambası: koyu yuva, iki ışık çizgisi, kırmızı dış cam. */
+function buildTaillight(S, side) {
+  const map = (k, v) => {
+    const l = lerp(TAIL_L0, TAIL_L1 - 0.003, k);
+    return [l, lerp(tailBottom(l), tailTop(l), v)];
+  };
+  const housing = bucket(S, map, (k) => lerp(0.02, 0.045, k), { sgn: side, off: -0.002 });
+  const line = (v0) =>
+    S.panel({
+      surf: mirror(offShell(-0.01), side),
+      map: (k, v) => {
+        const [l, y] = map(lerp(0.05, 0.96, k), v0);
+        return [l, y + v * 0.011];
+      },
+      us: linspace(0, 1, 16),
+      vs: [0, 1],
+      thickness: 0.006,
+      hem: 0.001,
+      outward,
+    });
+  const lens = S.panel({ surf: mirror((l, y, o) => shell(l, y, o), side), map, us: linspace(0, 1, 18), vs: linspace(0, 1, 6), thickness: 0, outward });
+  return { housingGeo: housing, ledGeo: S.merge([line(0.2), line(0.72)]), lensGeo: lens };
+}
+
+/** Yan ayna: yumuşak köşeli kapak, ayak ve ayna camı. */
+function buildMirror(S, side) {
+  const c = [0.7, 1.045, side * 0.9];
+  const cap = S.sphere(1, 28, 20);
+  const pos = cap.getAttribute('position');
+  for (let i = 0; i < pos.count; i++) {
+    const q = [pos.getX(i), pos.getY(i), pos.getZ(i)].map((v) => Math.sign(v) * Math.abs(v) ** 0.72);
+    pos.setXYZ(i, Math.max(q[0] * 0.062, -0.022), q[1] * 0.058 * (1 - 0.1 * q[2] * side), q[2] * 0.086);
+  }
+  cap.computeVertexNormals();
+  S.xf(cap, { r: [0, side * -0.16, 0], p: c });
+  const stalk = beamBetween(S, [0.735, 0.985, side * (sideZ(0.735, 0.985) - 0.01)], [0.705, 1.0, side * 0.87], 0.05, 0.022);
+  const glass = S.xf(S.roundedBox(0.004, 0.088, 0.142, 0.0019, 1), { r: [0, side * -0.16, 0], p: [c[0] - 0.0235, c[1], c[2] - side * 0.004] });
+  return { capGeo: cap, stalkGeo: stalk, glassGeo: glass };
+}
+
+/** Kapılar sökülünce de yerinde kalan boyalı yan sac: A direği, tavan yan rayı ve marşpiyel. */
+function buildBodySide(S, side) {
+  const railBand = S.panel({
+    surf: mirror((u, b, o) => rail(u, b, o), side),
+    map: (u, v) => {
+      const a = u < -0.86 ? cWidth(u) : lerp(0.03, 0.037, smooth(u / 0.2));
+      const b = Math.min(drop(u, FRAME_IN - GAP), railY(u) - beltY(u) + 0.012);
+      return [u, v < 0 ? v * a : v * b];
+    },
+    us: linspace(REAR_DOOR[0], 0.925, 34),
+    vs: [-1, -0.6, -0.25, 0, 0.2, 0.45, 0.72, 1],
+    thickness: 0.012,
+    outward,
+  });
+  const x = 1.32 - ARCH_R - 0.001;
+  const sill = S.panel({
+    surf: mirror((l, y, o) => shell(l, y, o), side),
+    map: (px, v) => [lAtX(px), rockerY(px) + v * 0.054],
+    us: linspace(-x, x, 24),
+    vs: [0, 0.35, 0.7, 1],
+    thickness: 0.012,
+    outward,
+  });
+  return S.merge([railBand, sill]);
+}
+
+/** Plastik davlumbazlar ve ön cam altı ızgarası. */
+function buildLiners(S, D) {
+  const parts = [];
+  for (const side of [1, -1]) {
+    for (const ax of [D.onAksX, D.arkaAksX]) {
+      const inw = new Vector3();
+      parts.push(
+        S.panel({
+          surf: (a, z, out) => out.set(ax + Math.cos(a) * 0.392, 0.316 + Math.sin(a) * 0.392, side * z),
+          us: linspace(-0.18, Math.PI + 0.18, 26),
+          vs: [0.5, 0.66, 0.83],
+          thickness: 0.003,
+          hem: 0.0005,
+          outward: (p) => inw.set(ax - p.x, 0.316 - p.y, 0),
+        }),
+        // iç duvar: tekerlek boşluğunu motor bölmesinden/bagajdan ayırır
+        S.panel({
+          surf: (a, r, out) => out.set(ax + Math.cos(a) * r, 0.316 + Math.sin(a) * r, side * 0.5),
+          us: linspace(0.02, Math.PI - 0.02, 26),
+          vs: [0.2, 0.3, 0.392],
+          thickness: 0.003,
+          hem: 0.0005,
+          outward: () => inw.set(0, 0, side),
+        }),
+      );
+    }
+  }
+  const a = new Vector3();
+  parts.push(
+    S.panel({
+      surf: (w, t, out) => {
+        roof(0.886, w, a);
+        const xh = 0.968 + 0.028 * (1 - w * w);
+        return out.set(lerp(a.x - 0.012, xh, t), lerp(a.y - 0.006, hoodY(xh, a.z) - 0.028, t), a.z * 0.985);
+      },
+      us: linspace(-0.93, 0.93, 22),
+      vs: [0, 0.35, 0.7, 1],
+      thickness: 0.006,
+      outward: () => UP,
+    }),
+  );
+  return S.merge(parts);
 }
 
 export function build(ctx) {
   const { S, M, D, V, mesh, part } = ctx;
+  /** Gövde parçası: meshes = [[geometri, malzeme], …] araç koordinatlarında verilir. */
+  const add = (id, info, at, meshes, detach, explode) =>
+    part({ id, info, system: 'govde', variants: V.ALL, at, meshes: meshes.map(([g, m]) => mesh(toLocal(g, at), m)), detach, explode });
+  const SIDES = [[1, 'sol'], [-1, 'sag']];
 
-  // 1. Monokok gövde iskeleti (2 mesh: M.celik + M.celikKoyu)
+  // 1. Monokok gövde: güvenlik kafesi, taban, boyalı yan sac (direkler + marşpiyel), davlumbazlar
   const { darkGeo, lightGeo } = buildSkeleton(S, D);
-  part({
-    id: 'govde-iskeleti',
-    info: 'govde-iskeleti',
-    system: 'govde',
-    variants: V.ALL,
-    at: [0, 0.65, 0],
-    meshes: [mesh(toLocal(lightGeo, [0, 0.65, 0]), M.celik), mesh(toLocal(darkGeo, [0, 0.65, 0]), M.celikKoyu)],
-    detach: [0, 0.95, 0],
-    explode: [0, 0.3, 0],
-  });
-
-  // 2. Tavan (+ köpekbalığı yüzgeci anten) — 1 mesh
-  const roofAt = [-0.4, 1.44, 0];
-  const roofShell = thickPatch(roofPoint, linspace(-0.85, 0.05, 16), linspace(-1, 1, 14), 0.014, { flip: true });
-  const sharkFin = S.xf(
-    S.extrudeProfile(
-      [
-        [-0.065, 0],
-        [0.065, 0],
-        [-0.038, 0.052],
-        [-0.062, 0.048],
-      ],
-      0.022,
-      { bevel: 0.004 },
-    ),
-    { p: [-0.66, 1.438, 0] },
+  add(
+    'govde-iskeleti', 'govde-iskeleti', [0, 0.65, 0],
+    [
+      [lightGeo, M.celik],
+      [darkGeo, M.celikKoyu],
+      [S.merge([buildBodySide(S, 1), buildBodySide(S, -1)]), M.boya],
+      [buildLiners(S, D), M.plastik],
+    ],
+    [0, 0.95, 0], [0, 0.3, 0],
   );
-  part({
-    id: 'tavan',
-    info: 'tavan',
-    system: 'govde',
-    variants: V.ALL,
-    at: roofAt,
-    meshes: [mesh(toLocal(S.merge([roofShell, sharkFin]), roofAt), M.boya)],
-    detach: [0, 0.78, 0],
-    explode: [0, 0.88, 0],
+
+  // 2. Tavan (+ köpekbalığı yüzgeci anten)
+  const roofShell = S.panel({
+    surf: roof,
+    map: (u, w) => [u, w * (1 - 0.034 / railZ(u))],
+    us: linspace(-0.856, 0.052, 18),
+    vs: linspace(-1, 1, 20),
+    thickness: 0.012,
+    outward: () => UP,
   });
+  const sharkFin = S.extrudeProfile([[-0.075, 0], [0.075, 0], [0.03, 0.022], [-0.035, 0.05], [-0.062, 0.05]], 0.03, { bevel: 0.01 });
+  S.xf(sharkFin, { r: [0, 0, 0.05], p: [-0.7, roof(-0.7, 0, new Vector3()).y - 0.004, 0] });
+  add('tavan', 'tavan', [-0.4, 1.44, 0], [[S.merge([roofShell, sharkFin]), M.boya]], [0, 0.78, 0], [0, 0.88, 0]);
 
-  // 3. Kaput — 1 mesh
-  const hoodAt = [1.58, 0.86, 0];
-  const hoodGeo = thickPatch(hoodPoint, linspace(0.984, 2.18, 18), linspace(-1, 1, 16), 0.014, { flip: true });
-  part({
-    id: 'kaput',
-    info: 'kaput',
-    system: 'govde',
-    variants: V.ALL,
-    at: hoodAt,
-    meshes: [mesh(toLocal(hoodGeo, hoodAt), M.boya)],
-    detach: [0.15, 0.75, 0],
-    explode: [0.38, 0.82, 0],
-  });
+  // 3–4. Kaput ve bagaj kapağı
+  add('kaput', 'kaput', [1.58, 0.86, 0], [[buildHood(S), M.boya]], [0.15, 0.75, 0], [0.38, 0.82, 0]);
+  const lid = buildTrunkLid(S);
+  add(
+    'bagaj-kapagi', 'bagaj-kapagi', [-1.96, 0.92, 0],
+    [[lid.paintGeo, M.boya], [lid.trimGeo, M.siyahParlak], [buildPlate(S, false), M.plaka]],
+    [-0.25, 0.65, 0], [-0.55, 0.72, 0],
+  );
 
-  // 4. Bagaj kapağı — 1 mesh
-  const trunkAt = [-1.96, 0.92, 0];
-  const trunkGeo = buildTrunkLid(S);
-  part({
-    id: 'bagaj-kapagi',
-    info: 'bagaj-kapagi',
-    system: 'govde',
-    variants: V.ALL,
-    at: trunkAt,
-    meshes: [mesh(toLocal(trunkGeo, trunkAt), M.boya)],
-    detach: [-0.25, 0.65, 0],
-    explode: [-0.55, 0.72, 0],
-  });
+  for (const [side, tag] of SIDES) {
+    // 5–8. Kapılar
+    const f = buildDoor(S, D, { front: true, side });
+    add(`on-kapi-${tag}`, 'on-kapi', [0.38, 0.65, side * 0.85], [[f.paintGeo, M.boya], [f.trimGeo, M.siyahParlak]], [0, 0, side * 0.72], [0.06, 0.1, side * 0.88]);
+    const r = buildDoor(S, D, { front: false, side });
+    add(`arka-kapi-${tag}`, 'arka-kapi', [-0.62, 0.68, side * 0.85], [[r.paintGeo, M.boya], [r.trimGeo, M.siyahParlak]], [0, 0, side * 0.72], [-0.18, 0.1, side * 0.88]);
 
-  // 5–8. Ön ve arka kapılar (sol/sağ, 2 mesh her biri)
-  for (const side of [1, -1]) {
-    const tag = side > 0 ? 'sol' : 'sag';
-    const fAt = [0.38, 0.65, side * 0.85];
-    const fDoor = buildDoor(S, D, { front: true, side });
-    part({
-      id: `on-kapi-${tag}`,
-      info: 'on-kapi',
-      system: 'govde',
-      variants: V.ALL,
-      at: fAt,
-      meshes: [mesh(toLocal(fDoor.paintGeo, fAt), M.boya), mesh(toLocal(fDoor.trimGeo, fAt), M.plastik)],
-      detach: [0, 0, side * 0.72],
-      explode: [0.06, 0.1, side * 0.88],
-    });
-
-    const rAt = [-0.62, 0.68, side * 0.85];
-    const rDoor = buildDoor(S, D, { front: false, side });
-    part({
-      id: `arka-kapi-${tag}`,
-      info: 'arka-kapi',
-      system: 'govde',
-      variants: V.ALL,
-      at: rAt,
-      meshes: [mesh(toLocal(rDoor.paintGeo, rAt), M.boya), mesh(toLocal(rDoor.trimGeo, rAt), M.plastik)],
-      detach: [0, 0, side * 0.72],
-      explode: [-0.18, 0.1, side * 0.88],
-    });
+    // 9–12. Çamurluklar
+    add(`on-camurluk-${tag}`, 'on-camurluk', [1.44, 0.68, side * 0.84], [[buildFrontFender(S, D, side), M.boya]], [0.12, 0.18, side * 0.68], [0.42, 0.25, side * 0.78]);
+    add(`arka-camurluk-${tag}`, 'arka-camurluk', [-1.62, 0.78, side * 0.83], [[buildRearQuarter(S, D, side), M.boya]], [-0.15, 0.18, side * 0.68], [-0.45, 0.25, side * 0.78]);
   }
 
-  // 9–12. Ön ve arka çamurluklar (sol/sağ, 1 mesh her biri)
-  for (const side of [1, -1]) {
-    const tag = side > 0 ? 'sol' : 'sag';
-    const ffAt = [1.44, 0.68, side * 0.84];
-    part({
-      id: `on-camurluk-${tag}`,
-      info: 'on-camurluk',
-      system: 'govde',
-      variants: V.ALL,
-      at: ffAt,
-      meshes: [mesh(toLocal(buildFrontFender(S, D, side), ffAt), M.boya)],
-      detach: [0.12, 0.18, side * 0.68],
-      explode: [0.42, 0.25, side * 0.78],
-    });
-
-    const rqAt = [-1.62, 0.78, side * 0.83];
-    part({
-      id: `arka-camurluk-${tag}`,
-      info: 'arka-camurluk',
-      system: 'govde',
-      variants: V.ALL,
-      at: rqAt,
-      meshes: [mesh(toLocal(buildRearQuarter(S, D, side), rqAt), M.boya)],
-      detach: [-0.15, 0.18, side * 0.68],
-      explode: [-0.45, 0.25, side * 0.78],
-    });
-  }
-
-  // 13–14. Ön ve arka tamponlar (2 mesh her biri)
-  const fbAt = [2.06, 0.44, 0];
+  // 13–14. Tamponlar
   const fb = buildFrontBumper(S);
-  part({
-    id: 'on-tampon',
-    info: 'on-tampon',
-    system: 'govde',
-    variants: V.ALL,
-    at: fbAt,
-    meshes: [mesh(toLocal(fb.paintGeo, fbAt), M.boya), mesh(toLocal(fb.trimGeo, fbAt), M.plastik)],
-    detach: [0.78, 0, 0],
-    explode: [0.92, 0, 0],
-  });
-
-  const rbAt = [-2.12, 0.48, 0];
+  add('on-tampon', 'on-tampon', [2.06, 0.44, 0], [[fb.paintGeo, M.boya], [fb.trimGeo, M.plastik], [buildPlate(S, true), M.plaka]], [0.78, 0, 0], [0.92, 0, 0]);
   const rb = buildRearBumper(S);
-  part({
-    id: 'arka-tampon',
-    info: 'arka-tampon',
-    system: 'govde',
-    variants: V.ALL,
-    at: rbAt,
-    meshes: [mesh(toLocal(rb.paintGeo, rbAt), M.boya), mesh(toLocal(rb.trimGeo, rbAt), M.plastik)],
-    detach: [-0.78, 0, 0],
-    explode: [-0.92, 0, 0],
-  });
+  add('arka-tampon', 'arka-tampon', [-2.12, 0.48, 0], [[rb.paintGeo, M.boya], [rb.trimGeo, M.plastik]], [-0.78, 0, 0], [-0.92, 0, 0]);
 
-  // 15–16. Ön ve arka darbe kirişleri (1 mesh her biri)
-  const fcbAt = [2.08, 0.44, 0];
-  part({
-    id: 'on-darbe-kirisi',
-    info: 'on-darbe-kirisi',
-    system: 'govde',
-    variants: V.ALL,
-    at: fcbAt,
-    meshes: [mesh(toLocal(buildCrashBeam(S, { front: true }), fcbAt), M.aluminyum)],
-    detach: [0.58, 0, 0],
-    explode: [0.68, 0, 0],
-  });
+  // 15–16. Darbe kirişleri
+  add('on-darbe-kirisi', 'on-darbe-kirisi', [2.08, 0.44, 0], [[buildCrashBeam(S, { front: true }), M.aluminyum]], [0.58, 0, 0], [0.68, 0, 0]);
+  add('arka-darbe-kirisi', 'arka-darbe-kirisi', [-2.12, 0.48, 0], [[buildCrashBeam(S, { front: false }), M.aluminyum]], [-0.58, 0, 0], [-0.68, 0, 0]);
 
-  const rcbAt = [-2.12, 0.48, 0];
-  part({
-    id: 'arka-darbe-kirisi',
-    info: 'arka-darbe-kirisi',
-    system: 'govde',
-    variants: V.ALL,
-    at: rcbAt,
-    meshes: [mesh(toLocal(buildCrashBeam(S, { front: false }), rcbAt), M.aluminyum)],
-    detach: [-0.58, 0, 0],
-    explode: [-0.68, 0, 0],
-  });
-
-  // 17. Radyatör ızgarası (2 mesh: M.plastik + M.krom)
-  const grAt = [2.21, 0.61, 0];
+  // 17. Radyatör ızgarası
   const gr = buildGrille(S);
-  part({
-    id: 'radyator-izgarasi',
-    info: 'radyator-izgarasi',
-    system: 'govde',
-    variants: V.ALL,
-    at: grAt,
-    meshes: [mesh(toLocal(gr.slatsGeo, grAt), M.plastik), mesh(toLocal(gr.frameGeo, grAt), M.krom)],
-    detach: [0.88, 0.06, 0],
-    explode: [1.06, 0.08, 0],
-  });
+  add('radyator-izgarasi', 'radyator-izgarasi', [2.21, 0.61, 0], [[gr.slatsGeo, M.siyahParlak], [gr.frameGeo, M.krom]], [0.88, 0.06, 0], [1.06, 0.08, 0]);
 
-  // 18–19. Ön ve arka camlar (1 mesh her biri, M.cam)
-  const wsAt = [0.51, 1.18, 0];
-  const wsGeo = singlePatch(windshieldPoint, linspace(0.055, 0.975, 14), linspace(-1, 1, 14), { flip: true });
-  part({
-    id: 'on-cam',
-    info: 'on-cam',
-    system: 'govde',
-    variants: V.ALL,
-    at: wsAt,
-    meshes: [mesh(toLocal(wsGeo, wsAt), M.cam)],
-    detach: [0.38, 0.55, 0],
-    explode: [0.48, 0.78, 0],
-  });
+  // 18–19. Ön ve arka cam
+  add('on-cam', 'on-cam', [0.51, 1.18, 0], [[buildScreen(S, true), M.camOn]], [0.38, 0.55, 0], [0.48, 0.78, 0]);
+  add('arka-cam', 'arka-cam', [-1.2, 1.22, 0], [[buildScreen(S, false), M.camArka]], [-0.38, 0.55, 0], [-0.48, 0.78, 0]);
 
-  const rgAt = [-1.20, 1.22, 0];
-  const rgGeo = singlePatch(rearGlassPoint, linspace(-1.545, -0.855, 14), linspace(-1, 1, 14), { flip: true });
-  part({
-    id: 'arka-cam',
-    info: 'arka-cam',
-    system: 'govde',
-    variants: V.ALL,
-    at: rgAt,
-    meshes: [mesh(toLocal(rgGeo, rgAt), M.cam)],
-    detach: [-0.38, 0.55, 0],
-    explode: [-0.48, 0.78, 0],
-  });
+  for (const [side, tag] of SIDES) {
+    // 20–23. Kapı camları
+    add(`yan-cam-on-${tag}`, 'yan-cam', [0.22, 1.18, side * 0.72], [[buildSideGlass(S, true, side), M.cam]], [0, 0.18, side * 0.85], [0.06, 0.28, side * 1.04]);
+    add(`yan-cam-arka-${tag}`, 'yan-cam', [-0.64, 1.2, side * 0.72], [[buildSideGlass(S, false, side), M.cam]], [0, 0.18, side * 0.85], [-0.18, 0.28, side * 1.04]);
 
-  // 20–23. Yan camlar (ön/arka × sol/sağ, 1 mesh her biri, M.cam)
-  for (const side of [1, -1]) {
-    const tag = side > 0 ? 'sol' : 'sag';
-    const fgAt = [0.22, 1.18, side * 0.72];
-    part({
-      id: `yan-cam-on-${tag}`,
-      info: 'yan-cam',
-      system: 'govde',
-      variants: V.ALL,
-      at: fgAt,
-      meshes: [mesh(toLocal(buildSideGlass(true, side), fgAt), M.cam)],
-      detach: [0, 0.18, side * 0.85],
-      explode: [0.06, 0.28, side * 1.04],
-    });
-
-    const bgAt = [-0.64, 1.20, side * 0.72];
-    part({
-      id: `yan-cam-arka-${tag}`,
-      info: 'yan-cam',
-      system: 'govde',
-      variants: V.ALL,
-      at: bgAt,
-      meshes: [mesh(toLocal(buildSideGlass(false, side), bgAt), M.cam)],
-      detach: [0, 0.18, side * 0.85],
-      explode: [-0.18, 0.28, side * 1.04],
-    });
-  }
-
-  // 24–25. Yan aynalar (sol/sağ, 2 mesh her biri)
-  for (const side of [1, -1]) {
-    const tag = side > 0 ? 'sol' : 'sag';
-    const mAt = [0.71, 1.02, side * 0.88];
+    // 24–25. Yan aynalar
     const mir = buildMirror(S, side);
-    part({
-      id: `yan-ayna-${tag}`,
-      info: 'yan-ayna',
-      system: 'govde',
-      variants: V.ALL,
-      at: mAt,
-      meshes: [mesh(toLocal(mir.capGeo, mAt), M.boya), mesh(toLocal(mir.stalkGeo, mAt), M.plastik)],
-      detach: [0.05, 0.12, side * 0.88],
-      explode: [0.16, 0.22, side * 1.1],
-    });
-  }
+    add(`yan-ayna-${tag}`, 'yan-ayna', [0.71, 1.02, side * 0.88], [[mir.capGeo, M.boya], [mir.stalkGeo, M.siyahParlak], [mir.glassGeo, M.ayna]], [0.05, 0.12, side * 0.88], [0.16, 0.22, side * 1.1]);
 
-  // 26–27. Farlar (sol/sağ, 2 mesh her biri: M.krom + M.far)
-  for (const side of [1, -1]) {
-    const tag = side > 0 ? 'sol' : 'sag';
-    const hlAt = [2.04, 0.71, side * 0.62];
+    // 26–29. Farlar ve stoplar
     const hl = buildHeadlight(S, side);
-    part({
-      id: `far-${tag}`,
-      info: 'far',
-      system: 'govde',
-      variants: V.ALL,
-      at: hlAt,
-      meshes: [mesh(toLocal(hl.housingGeo, hlAt), M.krom), mesh(toLocal(hl.lensGeo, hlAt), M.far)],
-      detach: [0.68, 0.12, side * 0.22],
-      explode: [0.85, 0.22, side * 0.36],
-    });
+    add(`far-${tag}`, 'far', [2.04, 0.71, side * 0.62], [[hl.housingGeo, M.plastik], [hl.chromeGeo, M.krom], [hl.ledGeo, M.led], [hl.lensGeo, M.far]], [0.68, 0.12, side * 0.22], [0.85, 0.22, side * 0.36]);
+    const tl = buildTaillight(S, side);
+    add(`stop-${tag}`, 'stop-lambasi', [-2.16, 0.85, side * 0.64], [[tl.housingGeo, M.plastik], [tl.ledGeo, M.ledKirmizi], [tl.lensGeo, M.stop]], [-0.68, 0.12, side * 0.22], [-0.85, 0.22, side * 0.36]);
   }
 
-  // 28–29. Stop lambaları (sol/sağ, 1 mesh her biri: M.stop)
-  for (const side of [1, -1]) {
-    const tag = side > 0 ? 'sol' : 'sag';
-    const tlAt = [-2.16, 0.85, side * 0.64];
-    part({
-      id: `stop-${tag}`,
-      info: 'stop-lambasi',
-      system: 'govde',
-      variants: V.ALL,
-      at: tlAt,
-      meshes: [mesh(toLocal(buildTaillight(side), tlAt), M.stop)],
-      detach: [-0.68, 0.12, side * 0.22],
-      explode: [-0.85, 0.22, side * 0.36],
-    });
-  }
-
-  // 30. Yakıt / şarj dolum kapağı (D.dolumKapagi = [-1.52, 0.86, -0.87]) — 1 mesh
-  const flapAt = [...D.dolumKapagi];
-  const flapFn = (u, v, out) => {
-    const x = flapAt[0] + u * 0.082;
-    const y = flapAt[1] + v * 0.068;
-    const z = -(flankHalfZ(x, y) + 0.0025);
-    out.set(x, y, z);
-  };
-  const flapGeo = thickPatch(flapFn, linspace(-1, 1, 6), linspace(-1, 1, 6), 0.005, { flip: true });
-  part({
-    id: 'yakit-kapagi',
-    info: 'yakit-kapagi',
-    system: 'govde',
-    variants: V.ALL,
-    at: flapAt,
-    meshes: [mesh(toLocal(flapGeo, flapAt), M.boya)],
-    detach: [0, 0.05, -0.78],
-    explode: [-0.45, 0.28, -0.92],
+  // 30. Yakıt / şarj dolum kapağı (D.dolumKapagi, sağ arka çamurluk)
+  const [fx, fy] = D.dolumKapagi;
+  const flap = S.panel({
+    surf: mirror(offShell(0.0022), -1),
+    map: (u, v) => {
+      // köşeleri yuvarlatılmış kare
+      const k = 1 - 0.13 * (u * v) ** 2;
+      return [lAtX(fx + u * k * 0.078), fy + v * k * 0.072];
+    },
+    us: linspace(-1, 1, 10),
+    vs: linspace(-1, 1, 10),
+    thickness: 0.006,
+    hem: 0.003,
+    outward,
   });
+  add('yakit-kapagi', 'yakit-kapagi', [...D.dolumKapagi], [[flap, M.boya]], [0, 0.05, -0.78], [-0.45, 0.28, -0.92]);
 }

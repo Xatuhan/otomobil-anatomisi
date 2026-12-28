@@ -1,6 +1,12 @@
-# Kaldığımız yer (2026-11-29)
+# Kaldığımız yer (2026-12-28)
 
-Ayrıntılı rapor: Obsidian `Otomobil\FAZ 1.md`; ertelenenler: `Otomobil\Ertelenen Isler.md`.
+Ayrıntılı rapor: Obsidian `Otomobil\FAZ 1.md` ve `FAZ 2.md`; ertelenenler: `Otomobil\Ertelenen Isler.md`.
+
+## Görsellik ve gerçekçilik (2026-12-28)
+- Kaporta tek sürekli yüzeyden yeniden kuruldu; vernikli boya, stüdyo yansımaları, gerçek gölge, seramik bantlı
+  camlar, mercekli farlar, yeni jant ve lastik kabartması. Kenar çizgileri varsayılan kapalı.
+- 131 test, ilk JS 208 KB gzip. Intel UHD 1280×800: 10–14 ms/kare, 291 çizim çağrısı (önce 549).
+- Checkpoint (görsel iş öncesi): `9206dde`.
 
 ## Bitti ve commitlendi (HEAD `34eedfd`)
 - Tüm modeller (dört tür), metinler, Motor Atölyesi, Arıza Laboratuvarı, tembel yükleme.

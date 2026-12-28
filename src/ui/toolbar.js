@@ -20,7 +20,7 @@ export function createToolbar(bar, viewportEl, h) {
     on: { input: (e) => h.onExplode(Number(e.target.value) / 100) },
   });
   const xray = el('input', { type: 'checkbox', on: { change: (e) => h.onXray(e.target.checked) } });
-  const edges = el('input', { type: 'checkbox', checked: true, on: { change: (e) => h.onEdges(e.target.checked) } });
+  const edges = el('input', { type: 'checkbox', on: { change: (e) => h.onEdges(e.target.checked) } });
   const reset = el('button', { class: 'tool', on: { click: () => h.onReset() } }, 'Tümünü tak');
   const views = VIEWS.map(([id, label]) => el('button', { class: 'tool', on: { click: () => h.onView(id) } }, label));
 

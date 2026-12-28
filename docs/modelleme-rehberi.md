@@ -21,6 +21,9 @@ Araç modellerini yazan herkes için (insan ya da ajan) ortak kurallar.
   yayda sarım, cıvata başlarında altıgen. Ölçüleri gerçek bir C segmenti araçtan türetin.
 - Aynı malzemeyi paylaşan alt şekilleri `S.merge` ile **tek mesh**'e birleştirin. Bir parça çoğunlukla
   1–3 mesh'tir. Modül başına mesh bütçesi görevde yazar; tüm araç tür başına < 300 mesh.
+- Dış yüzeye oturan her şey `body-surface.js` yüzeyinden `S.panel` ile kesilir: `us`/`vs` düğümleri kenar ve
+  hatlarda sıklaştırılır, delikler `mask` ile açılır, `thickness: 0` cam içindir. Derzin arkasına siyah fitil (`seal`) konur.
+- İç parça dış kabuğu delmemeli: `tests/models/panel.test.js` (tavan, camlar) ve `tests/clearance.test.js` (kaput) denetler.
 - Üçgen sayısı makul: küçük parça birkaç yüz, büyük parça birkaç bin üçgen. `segments` değerlerini
   büyüklüğe göre seçin (küçük cıvata 6–12, jant 64).
 - Çakışan eş düzlemli yüzey (z-fighting) bırakmayın; birbirine değen parçalar arasında 1–2 mm boşluk.

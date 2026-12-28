@@ -146,11 +146,11 @@ function buildSeatbelt(S, side) {
 function buildDashboard(S) {
   const parts = [];
   // Ana üst gövde (ön cam altına doğru eğimli)
-  parts.push(S.xf(S.roundedBox(0.36, 0.11, 1.44, 0.032, 3), { r: [0, 0, -0.10], p: [0.74, 0.945, 0] }));
+  parts.push(S.xf(S.roundedBox(0.3, 0.11, 1.44, 0.032, 3), { r: [0, 0, -0.10], p: [0.7, 0.945, 0] }));
   // Orta göğüs alın bandı (kabin tarafına bakan yumuşak yüzey)
   parts.push(S.xf(S.roundedBox(0.18, 0.17, 1.44, 0.028, 3), { p: [0.64, 0.85, 0] }));
   // Sürücü gösterge siperliği (gosterge-tablosu'nu çevreleyen kavisli başlık)
-  parts.push(S.xf(S.roundedBox(0.24, 0.135, 0.42, 0.038, 3), { p: [0.65, 1.015, 0.37] }));
+  parts.push(S.xf(S.roundedBox(0.19, 0.135, 0.42, 0.038, 3), { p: [0.632, 1.012, 0.37] }));
   // Yolcu tarafı alt torpido gözü gövdesi (HVAC ve yolcu hava yastığı boşluğu korunur)
   parts.push(S.xf(S.roundedBox(0.20, 0.19, 0.54, 0.022, 2), { r: [0, 0, 0.18], p: [0.68, 0.70, -0.39] }));
   // Sürücü diz altı kaplama paneli (direksiyon kolonu yanları)
@@ -316,11 +316,11 @@ export function build(ctx) {
     curtainParts.push(
       S.tube(
         [
-          [0.24, 1.24, side * 0.60],
-          [0.02, 1.37, side * 0.565],
-          [-0.36, 1.40, side * 0.58],
-          [-0.84, 1.36, side * 0.555],
-          [-1.12, 1.24, side * 0.61],
+          [0.24, 1.22, side * 0.605],
+          [0.02, 1.32, side * 0.565],
+          [-0.36, 1.355, side * 0.55],
+          [-0.82, 1.31, side * 0.585],
+          [-1.08, 1.21, side * 0.64],
         ],
         0.024,
         { segments: 20, radial: 8 },
@@ -329,8 +329,8 @@ export function build(ctx) {
     // Soğuk gaz tüpü (C direği civarı)
     curtainParts.push(
       S.xf(S.cyl(0.018, 0.018, 0.22, 12), {
-        r: [0, 0, 0.42],
-        p: [-1.02, 1.29, side * 0.58],
+        r: [0, 0, -1.2],
+        p: [-0.98, 1.215, side * 0.62],
       }),
     );
   }

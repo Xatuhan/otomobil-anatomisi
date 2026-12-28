@@ -187,13 +187,13 @@ export function build(ctx) {
     const seams = [-0.1, 0.1].map((x) => S.xf(S.torus(0.0975, 0.0018, 5, 40), { r: [0, PI2, 0], p: [x, 0, 0], s: [1, 0.75, 1.3] }));
     const neck = S.xf(S.cyl(0.028, 0.028, 0.08, 14), { r: [0, 0, PI2], p: [0.27, 0, 0] });
     const lugs = [-0.09, 0.09].map((z) => S.xf(S.box(0.12, 0.012, 0.03), { p: [0.0, -0.085, z * 1.3] }));
-    const tailPts = rel([[-2.2, 0.27, -0.36], [-2.21, 0.27, -0.43], [-2.228, 0.27, -0.48], [-2.246, 0.27, -0.511]], at);
+    const tailPts = rel([[-2.18, 0.27, -0.36], [-2.19, 0.27, -0.43], [-2.206, 0.27, -0.48], [-2.225, 0.27, -0.512]], at);
     const tail = S.tube(tailPts, 0.0255, { segments: 24, radial: 14 });
     // egzoz ucu: D.egzozUcu merkezinde, hafif dışa açılı krom boru
     const dir = new Vector3(-1, 0, -0.25).normalize();
     const tipCenter = rel([D.egzozUcu], at)[0];
     const tipG = S.merge([
-      S.xf(S.lathe([[0.03, -0.045], [0.032, -0.04], [0.0345, -0.03], [0.0345, 0.04], [0.0325, 0.045], [0.0305, 0.043], [0.0305, -0.04]], 28), {}),
+      S.xf(S.lathe([[0.03, -0.035], [0.032, -0.032], [0.0345, -0.024], [0.0345, 0.03], [0.0325, 0.035], [0.0305, 0.033], [0.0305, -0.03]], 28), {}),
       S.xf(S.cyl(0.0345, 0.0345, 0.006, 28, true), { p: [0, 0.0, 0] }),
     ]);
     tipG.applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir));

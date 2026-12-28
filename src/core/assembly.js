@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import { ghostOf, tintOf, EDGE, EDGE_GHOST } from './materials.js';
+import { ghostOf, tintOf, EDGE, EDGE_GHOST, edgeState } from './materials.js';
 
 const EPS = 0.001;
 const RATE = 9; // üstel yaklaşma hızı (1/s)
@@ -44,6 +44,7 @@ export function createAssembly(registry) {
     p.object.traverse((o) => {
       if (o.userData.edge) {
         o.material = ghosted ? EDGE_GHOST : EDGE;
+        o.visible = ghosted || edgeState.on;
         return;
       }
       if (!o.isMesh) return;

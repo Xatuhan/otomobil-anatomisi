@@ -31,6 +31,12 @@ npm run build    # dist/ — ilk JS ≤ 250 KB gzip, Vite uyarısı 0
   metin paketi tembel yüklenir (`models/index.js` → `ensureVariant`, `data/content.js` → `loadContent`).
 - Sahne isteğe bağlı çizilir (boşta rAF yok). Montaj durumu (`core/assembly.js`) tek gerçek kaynak:
   söküm, patlatma, hayalet, ton, geçici öteleme (titreşim) hep oradan; parçaların konumuna dışarıdan yazılmaz.
+- Dış kabuk tek sürekli yüzeydir (`src/models/body-surface.js`: `shell`, `roof`, `rail`, `hoodY`, `deckY`).
+  Kaporta paneli, cam, far ve stop bu yüzeyden `S.panel` ile kesilir; panele özel ayrı eğri yazılmaz (derzler kayar).
+- Işık: `core/studio.js` ortamı bir kez pişirilir. Gölge haritası yalnızca sahne değişince, harekette en çok
+  120 ms'de bir yenilenir: sahne değişince `requestRender()`; yalnızca kamera değişince viewer içindeki `redraw()`.
+- Dokular tuvalde çizilir (`core/textures.js`); DOM yoksa `null` döner, malzeme dokusuz çalışmalıdır.
+- Kenar çizgileri varsayılan kapalı ("Çizgiler" kutusu); hayalet parçanın çizgisi her zaman görünür.
 - Modlar (`atolye`, `ariza`) dinamik `import()` ile yüklenir ve kendi kaplarına çizilir; araç bileşenlerinin
   kabı yalnızca gizlenir (`app.js` → `setMode`).
 - Arıza benzetimi saf JS (`src/faults/sim.js`, DOM/three yok), belirlenimci; arızalar yalnızca bağ/sağlık
@@ -59,7 +65,7 @@ npm run build    # dist/ — ilk JS ≤ 250 KB gzip, Vite uyarısı 0
 - Alt ajanlar Sonnet ile çalışır, yalnızca işi yapıp kısa rapor verir; kontrol ve birleştirme ana oturumda.
 - Mimari görüş: Fable 5.2 (salt okunur). Antigravity/Gemini işleri yalnızca kullanıcı düzeyindeki
   `antigravity-delegate` skill'i üzerinden (Hydrogen: eş zamanlı rutin işler; Argon/Neon: ayrıntılı iş ve inceleme).
-- Belgeleme: Obsidian `Otomobil\FAZ N.md` + `Ertelenen Isler.md` (FAZ 1 yazıldı, 2026-11-29).
+- Belgeleme: Obsidian `Otomobil\FAZ N.md` + `Ertelenen Isler.md` (FAZ 1: 2026-11-29, FAZ 2: 2026-12-28).
 
 ## Git ve GitHub
 

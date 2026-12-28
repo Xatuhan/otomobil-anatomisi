@@ -105,15 +105,15 @@ describe('kaporta ve iç mekân (body + interior)', () => {
     }
   });
 
-  it('toplam mesh sayısı bütçe içinde (≤ 62)', () => {
+  it('toplam mesh sayısı bütçe içinde (≤ 78; araç geneli sınırı < 300 sözleşme testinde)', () => {
     let totalAll = 0;
     for (const p of registry.all()) p.object.traverse((o) => o.isMesh && totalAll++);
-    expect(totalAll).toBeLessThanOrEqual(62);
+    expect(totalAll).toBeLessThanOrEqual(78);
 
     for (const v of VARIANTS) {
       let n = 0;
       for (const p of registry.forVariant(v)) p.object.traverse((o) => o.isMesh && n++);
-      expect(n, v).toBeLessThanOrEqual(62);
+      expect(n, v).toBeLessThanOrEqual(78);
     }
   });
 

@@ -6,25 +6,28 @@ import {
   WebGLRenderer,
   Scene,
   PerspectiveCamera,
-  HemisphereLight,
   DirectionalLight,
   PMREMGenerator,
   Box3,
   Vector3,
   EdgesGeometry,
   LineSegments,
-  GridHelper,
+  BufferGeometry,
+  Float32BufferAttribute,
+  LineBasicMaterial,
   Mesh,
   PlaneGeometry,
   MeshBasicMaterial,
+  ShadowMaterial,
+  PCFShadowMap,
   CanvasTexture,
   SRGBColorSpace,
   NeutralToneMapping,
   Color,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { EDGE, EDGE_GHOST } from './materials.js';
+import { createStudio } from './studio.js';
+import { EDGE, EDGE_GHOST, edgeState } from './materials.js';
 
 const VIEWS = {
   izometrik: { dir: [1, 0.55, 1.05], target: [0, 0.55, 0] },
@@ -39,14 +42,38 @@ function contactShadowTexture() {
   c.width = c.height = 128;
   const g = c.getContext('2d');
   const grd = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-  grd.addColorStop(0, 'rgba(0,0,0,0.42)');
-  grd.addColorStop(0.55, 'rgba(0,0,0,0.16)');
+  grd.addColorStop(0, 'rgba(0,0,0,0.62)');
+  grd.addColorStop(0.5, 'rgba(0,0,0,0.4)');
+  grd.addColorStop(0.75, 'rgba(0,0,0,0.13)');
   grd.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = grd;
   g.fillRect(0, 0, 128, 128);
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   return t;
+}
+
+/** Merkezden dışa doğru saydamlaşan zemin ızgarası (0,25 m; metre çizgileri koyu). */
+function fadingGrid(half = 7, step = 0.25) {
+  const pos = [];
+  const col = [];
+  const n = Math.round(half / step);
+  const fade = (x, z) => Math.max(0, 1 - Math.hypot(x, z) / half) ** 1.4;
+  const seg = (x0, z0, x1, z1, a) => {
+    pos.push(x0, 0, z0, x1, 0, z1);
+    col.push(1, 1, 1, a * fade(x0, z0), 1, 1, 1, a * fade(x1, z1));
+  };
+  for (let i = -n; i <= n; i++) {
+    const a = i % 4 === 0 ? 1 : 0.45;
+    for (let j = -n; j < n; j += 2) {
+      seg(i * step, j * step, i * step, (j + 2) * step, a);
+      seg(j * step, i * step, (j + 2) * step, i * step, a);
+    }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new Float32BufferAttribute(col, 4));
+  return new LineSegments(g, new LineBasicMaterial({ color: 0xa9a496, vertexColors: true, transparent: true, depthWrite: false }));
 }
 
 export function createViewer(canvas, { onContextLost } = {}) {
@@ -67,32 +94,50 @@ export function createViewer(canvas, { onContextLost } = {}) {
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const studio = createStudio();
+  const envTex = pmrem.fromScene(studio.scene, 0.012).texture;
+  studio.dispose();
   scene.environment = envTex;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.85;
   pmrem.dispose();
 
-  scene.add(new HemisphereLight(0xffffff, 0x8a8478, 0.9));
-  const key = new DirectionalLight(0xffffff, 1.6);
-  key.position.set(4, 7, 5);
+  const key = new DirectionalLight(0xfff6ea, 2.1);
+  key.position.set(3.2, 7.5, 4.2);
   scene.add(key);
-  const rim = new DirectionalLight(0xdfe8ff, 0.6);
+  const rim = new DirectionalLight(0xdfe8ff, 0.7);
   rim.position.set(-5, 3, -4);
   scene.add(rim);
 
-  // Zemin: ince ızgara + yumuşak temas gölgesi (gerçek gölge hesabı yok → ucuz)
-  const grid = new GridHelper(14, 56, 0x8c877c, 0xc9c5ba);
-  grid.material.transparent = true;
-  grid.material.opacity = 0.45;
-  grid.material.depthWrite = false;
+  // Gölge haritası yalnızca sahne değişince yenilenir (parça hareketi, görünürlük, ton); kamera
+  // dönerken yalnızca okunur, bu yüzden tümleşik GPU'da döndürme ucuz kalır.
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PCFShadowMap;
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.autoUpdate = false;
+  // Hareket sürerken en çok SHADOW_MS'de bir yenilenir; hareket bitince son hâliyle bir kez daha.
+  const SHADOW_MS = 120;
+  let shadowDirty = true;
+  let shadowAt = -Infinity;
+  Object.assign(key.shadow.camera, { left: -3.6, right: 3.6, top: 3.2, bottom: -3.2, near: 2, far: 16 });
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.bias = -0.0004;
+  key.shadow.normalBias = 0.012;
+  key.shadow.radius = 2.5;
+
+  const grid = fadingGrid();
   scene.add(grid);
-  const shadow = new Mesh(
-    new PlaneGeometry(5.4, 2.6),
+  const contact = new Mesh(
+    new PlaneGeometry(5.3, 2.5),
     new MeshBasicMaterial({ map: contactShadowTexture(), transparent: true, depthWrite: false }),
   );
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.002;
-  scene.add(shadow);
+  contact.rotation.x = -Math.PI / 2;
+  contact.position.y = 0.002;
+  const cast = new Mesh(new PlaneGeometry(14, 14), new ShadowMaterial({ opacity: 0.26, depthWrite: false }));
+  cast.rotation.x = -Math.PI / 2;
+  cast.position.y = 0.001;
+  cast.receiveShadow = true;
+  scene.add(cast, contact);
 
   const camera = new PerspectiveCamera(30, 1, 0.05, 60);
   const controls = new OrbitControls(camera, canvas);
@@ -106,7 +151,6 @@ export function createViewer(canvas, { onContextLost } = {}) {
   controls.screenSpacePanning = true;
 
   const animators = new Set();
-  let edgesVisible = true;
   let raf = 0;
   let last = 0;
   let frames = 0;
@@ -133,7 +177,14 @@ export function createViewer(canvas, { onContextLost } = {}) {
     let keep = false;
     if (camTween) keep = stepCamera(dt) || keep;
     if (controls.update(dt)) keep = true;
-    for (const fn of animators) if (fn(dt)) keep = true;
+    for (const fn of animators) {
+      if (fn(dt)) keep = shadowDirty = true;
+    }
+    if (shadowDirty && now - shadowAt >= SHADOW_MS) {
+      key.shadow.needsUpdate = true;
+      shadowDirty = false;
+      shadowAt = now;
+    }
     renderer.render(scene, camera);
     frames++;
     // Uyarlanır kalite: sürekli çizilen karelerde ortalama ~28 fps altına inerse piksel oranı bir kademe
@@ -146,12 +197,19 @@ export function createViewer(canvas, { onContextLost } = {}) {
         probe.sum = 0;
       }
     }
-    if (keep) raf = requestAnimationFrame(frame);
+    if (keep || shadowDirty) raf = requestAnimationFrame(frame);
     else last = 0;
   }
 
-  function requestRender() {
+  /** Yalnızca kamera değişti: gölge haritası geçerli kalır. */
+  function redraw() {
     if (!raf) raf = requestAnimationFrame(frame);
+  }
+
+  /** Sahne değişti: gölgeler de yenilenir. */
+  function requestRender() {
+    shadowDirty = true;
+    redraw();
   }
 
   function stepCamera(dt) {
@@ -170,7 +228,7 @@ export function createViewer(canvas, { onContextLost } = {}) {
       camTween = null;
       camera.position.copy(position);
       controls.target.copy(target);
-      requestRender();
+      redraw();
       return;
     }
     camTween = {
@@ -181,7 +239,13 @@ export function createViewer(canvas, { onContextLost } = {}) {
       k: 0,
       dur,
     };
-    requestRender();
+    redraw();
+  }
+
+  /** Araç boyundaki temas gölgesi; Atölye'de tek motor gösterilirken kapatılır. */
+  function setContactShadow(on) {
+    contact.visible = Boolean(on);
+    redraw();
   }
 
   function setView(name, distance = 9.2, immediate = false) {
@@ -233,9 +297,10 @@ export function createViewer(canvas, { onContextLost } = {}) {
         }
         edgeCache.set(o.geometry, eg);
       }
-      const l = new LineSegments(eg, EDGE);
+      const ghosted = Boolean(o.userData.ghosted);
+      const l = new LineSegments(eg, ghosted ? EDGE_GHOST : EDGE);
       l.userData.edge = true;
-      l.visible = edgesVisible;
+      l.visible = ghosted || edgeState.on;
       l.raycast = () => {};
       o.add(l);
     });
@@ -265,11 +330,11 @@ export function createViewer(canvas, { onContextLost } = {}) {
   }
 
   function setEdgesVisible(on) {
-    edgesVisible = Boolean(on);
+    edgeState.on = Boolean(on);
     scene.traverse((o) => {
-      if (o.userData.edge) o.visible = edgesVisible;
+      if (o.userData.edge) o.visible = edgeState.on || o.material === EDGE_GHOST;
     });
-    requestRender();
+    redraw();
   }
 
   function setTheme(dark) {
@@ -277,7 +342,8 @@ export function createViewer(canvas, { onContextLost } = {}) {
     EDGE.color.copy(ink);
     EDGE_GHOST.color.copy(ink);
     EDGE.opacity = dark ? 0.35 : 0.55;
-    grid.material.color = new Color(dark ? 0x3a3d42 : 0xc9c5ba);
+    grid.material.color.set(dark ? 0x4a4e54 : 0xa9a496);
+    cast.material.opacity = dark ? 0.5 : 0.26;
     requestRender();
   }
 
@@ -298,7 +364,7 @@ export function createViewer(canvas, { onContextLost } = {}) {
     requestRender();
   });
   ro.observe(canvas);
-  controls.addEventListener('change', requestRender);
+  controls.addEventListener('change', redraw);
 
   const lost = (e) => {
     e.preventDefault();
@@ -316,6 +382,7 @@ export function createViewer(canvas, { onContextLost } = {}) {
     camera,
     controls,
     renderer,
+    setContactShadow,
     requestRender,
     addAnimator(fn) {
       animators.add(fn);
